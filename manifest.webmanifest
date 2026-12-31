@@ -1,0 +1,11 @@
+{
+ "name":"ShinobiWORLD · The Last Lantern",
+ "short_name":"ShinobiWorld",
+ "description":"Raise a shinobi, make allies and choose the fate of the two river villages.",
+ "id":"./","start_url":"./","scope":"./",
+ "display":"standalone","background_color":"#162b26","theme_color":"#162b26",
+ "icons":[
+  {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+  {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+ ]
+}
