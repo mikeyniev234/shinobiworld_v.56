@@ -7534,9 +7534,12 @@ function makeScene(canvas,c,e){
  const held22=e.social13?{}:rec?.weapon22?stock11.find(v=>v.name===rec.weapon22)||tool11(c):tool11(c);
  const flying22=rec?.move==='Tool'&&held22.art===0;
  const weapon13=actor||e.social13||melee22.has(rec?.move)||e.group22===2&&!rec?null:weaponArt13(held22);
- // What falls from the sky starts at the edge of the screen: while a jutsu flies, the fighters' layer is as high as the view.
- if(canvas.over51)canvas.over51.top=(rec?.move==='Jutsu'||rec?.strike31?.kind==='jutsu')&&canvas.view51&&saved9.perf!=='Battery saver'?Math.max(58,Math.min(high63,Math.ceil((2-canvas.view51.top)/16)*16)):58,
-  canvas.over51.bottom=portrait&&rec?.move==='Jutsu'&&t<.52&&canvas.view51?Math.max(46,Math.min(high63,Math.ceil((canvas.view51.bottom-106)/16)*16)):46; // and a close-up fills the screen down to its edge
+ // The fighters' layer is only as large as the moment needs: a close-up fills the screen in coarse dots, a jutsu from the sky reaches up to its edge.
+ if(canvas.over51){
+  const o=canvas.over51,v=canvas.view51,q=rec?.strike31,cast=rec?.move==='Jutsu',card=!!portrait&&cast&&t<.52&&!!v,low=saved9.perf==='Battery saver',step=n=>Math.min(high63,Math.ceil(n/16)*16);
+  const plan=cast&&!card?plan53(rec.art||'Jutsu',rec.element,rec.tier||0):q?.kind==='jutsu'&&q.spell?plan53(q.spell,moves14[q.spell]?.[0]||q.element||'Fire',moves14[q.spell]?.[1]||2):null;
+  o.top=v&&(card||!low&&plan&&reach63(plan.r,rec.tier||0))?Math.max(58,step(2-v.top)):58;o.bottom=card?Math.max(46,step(v.bottom-106)):46;o.ss=card||low||canvas.lean51?1:2
+ }
  if(canvas.over51)fitSurface51(canvas);g.imageSmoothingEnabled=false;stageReset51(g,canvas);
  const O=canvas.over51||{x:0,top:0,bottom:0,ss:1},tint51=(canvas.tintLast63=canvas.tint51||[],canvas.skyLast63=canvas.sky63,canvas.sky63=null,canvas.cardLast63=canvas.card63,canvas.card63=false,canvas.tint51=[]), // the backdrop is painted first and takes what the last picture asked for
  
@@ -27169,6 +27172,8 @@ function pen53(g){
 
 let high63=208, // how far above the stage the fighters' layer may reach while a jutsu flies
  tilt63=1; // how much the camera of a close-up leans (the Roblox version paints with the processor and keeps it straight)
+// Which techniques need that height: what comes from above, what towers, and the greatest ones.
+const reach63=(r,tier=0)=>tier>2||/^(serp|erupt|fall|self|call|dream|ball|guard|seal|body)$/.test(r.form)||/^(dive|drop|sky|lob|rise)$/.test(r.way||'');
 /* ---- Sheets and dyes ---- */
 const raw63={},dyed63=new Map(),most63=typeof limit63==='number'?limit63:110;
 function load63(n){let m=raw63[n];if(!m){m=raw63[n]=new Image();m.decoding='async';m.src=art63[n]}return m.complete&&m.naturalWidth?m:null}
@@ -27569,7 +27574,9 @@ function rays63(W,H,U,hx,hy,face,ink,base,n,turn){
  const key=[W,H,hx,hy,face,ink,base,n,turn].join();let cv=rayed63.get(key);if(cv)return cv;
  if(rayed63.size>5){const k=rayed63.keys().next().value;cv=rayed63.get(k);rayed63.delete(k)}else cv=document.createElement('canvas');
  cv.width=Math.ceil(W);cv.height=Math.ceil(H);const g=cv.getContext('2d'),P=pen53(g),c=inks53[ink],far=Math.hypot(W,H),dim=mix53(c[0],c[1],.55);g.fillStyle=base;g.fillRect(0,0,cv.width,cv.height);
- for(let i=0;i<n;i++){const b=i*TAU/n+Math.sin(i*91)*.08+turn*.05,w=.018+(i*7%5)*.011,d=(face?46:58)*U*(1+(i*13%7)*.09);P.P([hx+Math.cos(b)*d,hy+Math.sin(b)*d,hx+Math.cos(b-w)*far,hy+Math.sin(b-w)*far,hx+Math.cos(b+w)*far,hy+Math.sin(b+w)*far],i%3?dim:i%2?c[1]:c[2])}
+ const wedge=(p,c)=>{let a=1e9,b=-1e9;for(let i=1;i<6;i+=2){a=Math.min(a,p[i]);b=Math.max(b,p[i])}g.fillStyle=c; // two dots high, and only what is on the canvas
+  for(let y=Math.max(0,Math.floor(a/2)*2),z=Math.min(H,Math.ceil(b));y<z;y+=2){let l=1e9,r=-1e9;for(let i=0;i<6;i+=2){const x0=p[i],y0=p[i+1],x1=p[(i+2)%6],y1=p[(i+3)%6];if(y0<=y+1!==y1<=y+1){const x=x0+(y+1-y0)/(y1-y0)*(x1-x0);l=Math.min(l,x);r=Math.max(r,x)}}l=Math.max(0,Math.round(l));r=Math.min(W,Math.round(r));if(r>l)g.fillRect(l,y,r-l,2)}};
+ for(let i=0;i<n;i++){const b=i*TAU/n+Math.sin(i*91)*.08+turn*.05,w=.018+(i*7%5)*.011,d=(face?46:58)*U*(1+(i*13%7)*.09);wedge([hx+Math.cos(b)*d,hy+Math.sin(b)*d,hx+Math.cos(b-w)*far,hy+Math.sin(b-w)*far,hx+Math.cos(b+w)*far,hy+Math.sin(b+w)*far],i%3?dim:i%2?c[1]:c[2])}
  P.glow(hx,hy,150*U,c[1],face?.35:.75);rayed63.set(key,cv);return cv
 }
 // The close-up inside the wide battle canvas (enemy turns, auto-seals and replays).
@@ -27580,9 +27587,9 @@ function card53(g,canvas,rec,c,e,v,t,O){
  // On its own small canvas, one dot per stage unit: as coarse as the fighters, and a quarter of the work.
  const cv=card53.cv??=document.createElement('canvas'),w2=Math.ceil(W),h2=Math.ceil(H);if(cv.width!==w2||cv.height!==h2){cv.width=w2;cv.height=h2}
  closeup53(cv.getContext('2d'),w2,h2,{who:p,age:p.age,plan,p:v,t});g.imageSmoothingEnabled=false;g.drawImage(cv,0,0);canvas.card63=g.globalAlpha>=1;
- const c4=inks53[plan.ink],y=H-Math.min(26,H*.2),slide=(1-sat53(v*7))*W;g.translate(slide,0);
+ const c4=inks53[plan.ink],y=Math.round(H-Math.min(26,H*.2)),slide=Math.round((1-sat53(v*7))*W);g.translate(slide,0);
  pen53(g).P([0,y-10,W,y-15,W,y+11,0,y+14],'#0b0614');pen53(g).P([0,y-12,W,y-17,W,y-15,0,y-10],c4[2]);
- g.textAlign='left';g.font='15px LanternLevel,monospace';g.fillStyle='#ffffff';g.fillText((rec.art||'Jutsu').toUpperCase(),10,y+7,W-20);g.font='8px LanternLevel,monospace';g.fillStyle=c4[2];g.fillText((rec.element||'Chakra').toUpperCase()+' / '+p.name.toUpperCase(),10,y-5,W-20);g.restore()
+ g.textAlign='left';g.font='16px LanternLevel,monospace';g.fillStyle='#ffffff';g.fillText((rec.art||'Jutsu').toUpperCase(),10,y+7,W-20);g.font='8px LanternLevel,monospace';g.fillStyle=c4[2];g.fillText((rec.element||'Chakra').toUpperCase()+' / '+p.name.toUpperCase(),10,y-5,W-20);g.restore()
 }
 // A copy of a fighter under a veil of colour: the face stays readable.
 function ghost53(g,p,pose,x,y,s,o){const q=poses53[pose]||poses53.guard,tint=o.tint;actor53(g,p,p.age,q,x,y,s,{...o,tint:''});if(tint)actor53(g,p,p.age,q,x,y,s,{...o,tint,alpha:o.alpha*.45})}
