@@ -27588,7 +27588,7 @@ function battle53(g,rec,u,land,x1,y1,x2,y2,c,e,canvas,t,flood,back=false){
 // One struck frame: the picture snaps to two inks at contact. Off with Reduce flashes or reduced motion.
 function snap53(g,rec,u,x2,y2,O,flood){
  const k=u-CONTACT51;if(k<0||k>.036||!rec.dealt||rec.grade==='Miss'||quiet23()||saved9.mix46?.flash||(rec.tier||0)<1)return;
- const c=inks53[plan53(rec.art||'',rec.element,rec.tier||0).ink],P=pen53(g),y=y2-27,first=k<.018;flood(first?'#fffef4':mix53(c[0],'#05030c',.4),1);
+ const c=inks53[plan53(rec.art||'',rec.element,rec.tier||0).ink],P=pen53(g),y=y2-27,first=k<.018;flood(first?c[3]:mix53(c[0],'#05030c',.4),first?.34:.8); // a tint, not a white flash over the whole screen
  // Spikes taper to a point inside the fighter surface, so its edge never shows.
  for(let i=0;i<34;i++){const a=i*TAU/34+.1,m=Math.cos(a),n=Math.sin(a),room=Math.min(n<0?(y+O.top-3)/-n:n>0?(105+O.bottom-y)/n:999,m<0?(x2+O.x-3)/-m:m>0?(317+O.x-x2)/m:999),r=Math.min(room,95+i*37%90)*(.72+i%4*.09),w=5+i%3*3;P.P([x2+m*24-n*w,y+n*24+m*w,x2+m*r,y+n*r,x2+m*24+n*w,y+n*24-m*w],first?c[i%2]:c[i%2?3:2])}
 }
