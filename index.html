@@ -7534,8 +7534,11 @@ function makeScene(canvas,c,e){
  const held22=e.social13?{}:rec?.weapon22?stock11.find(v=>v.name===rec.weapon22)||tool11(c):tool11(c);
  const flying22=rec?.move==='Tool'&&held22.art===0;
  const weapon13=actor||e.social13||melee22.has(rec?.move)||e.group22===2&&!rec?null:weaponArt13(held22);
+ // What falls from the sky starts at the edge of the screen: while a jutsu flies, the fighters' layer is as high as the view.
+ if(canvas.over51)canvas.over51.top=(rec?.move==='Jutsu'||rec?.strike31?.kind==='jutsu')&&canvas.view51&&saved9.perf!=='Battery saver'?Math.max(58,Math.min(high63,Math.ceil((2-canvas.view51.top)/16)*16)):58;
  if(canvas.over51)fitSurface51(canvas);g.imageSmoothingEnabled=false;stageReset51(g,canvas);
- const O=canvas.over51||{x:0,top:0,bottom:0,ss:1},tint51=canvas.tint51=[],
+ const O=canvas.over51||{x:0,top:0,bottom:0,ss:1},tint51=(canvas.tintLast63=canvas.tint51||[],canvas.skyLast63=canvas.sky63,canvas.sky63=null,canvas.tint51=[]), // the backdrop is painted first and takes what the last picture asked for
+ 
   // Full-frame washes belong to the backdrop layer, so they never show the edge of the fighter surface.
   flood=(col,alpha=1)=>{if(canvas.over51){tint51.push([col,alpha]);return}g.fillStyle=col;g.fillRect(0,0,W,H)};
  if(canvas.wide30)g.clearRect(-O.x,-O.top,W+2*O.x,H+O.top+O.bottom);else g.drawImage(base,0,0);
@@ -7683,7 +7686,7 @@ if(portrait&&rec?.move==='Jutsu'){
  if(!e.social13&&e.mark24&&!seek63&&(!rec||rec.art!==e.mark24.art||t>1.04))mark63(g,e.mark24,x2,y2,time);
  if(dr63)dreamBody63(g,c,dr63,x2,y2,x1,y1,time,false,mul53['-1']);
  if(cast&&u<.997)battle53(g,rec,u,land,x1,y1,x2,y2,c,e,canvas,t,flood,true);
- if(q&&q.kind==='jutsu'&&q.spell)mirror53(g,q,flood);
+ if(q&&q.kind==='jutsu'&&q.spell)mirror53(g,q,flood,canvas.wide30?canvas.sky63??=[]:null);
  if(cast)snap53(g,rec,u,x2,y2,O,flood);
  if(!q&&(cast||close>28)){
  g.save();g.globalAlpha=push*(cast?.39:.12);flood('#0c0924',push*(cast?.39:.12));g.globalAlpha=push*(cast?.55:.34);
@@ -20260,7 +20263,8 @@ function panorama30(d,c,e,box,actors){
   if(e.op48&&postPaint48(g,W,H,tick,beat,(lens.y+59*lens.z)*H/h))return;
   paint(g,tick,Math.round((dx+focus*11+(bounds39?.yaw53||0)*70)*W/w),beat,rec?.element||hit?.element,Math.round((lens.x+(hit?hit.contact:rec?.move==='Charge'?90:216)*lens.z)*W/w),lens.z/z);
   world63(g,W,H,Math.round(H*frame.b),tick,actors);
-  for(const [col,alpha] of actors.tint51||[]){g.save();g.globalAlpha=Math.min(1,alpha);g.fillStyle=col;g.fillRect(0,0,W,H);g.restore()}
+  for(const [col,alpha] of actors.tintLast63||[]){g.save();g.globalAlpha=Math.min(1,alpha);g.fillStyle=col;g.fillRect(0,0,W,H);g.restore()}
+  if(actors.skyLast63?.length)sky63(g,W,H,w,h,lens,actors.skyLast63);
   if(beat&&waterfall){
    g.fillStyle='rgba(250,225,170,'+(.13*beat)+')';g.fillRect(0,0,W,H)
   }
@@ -27161,6 +27165,7 @@ function pen53(g){
  return {g,R,O,P,L,T,ring,glow,bolt,flame}
 }
 
+let high63=208; // how far above the stage the fighters' layer may reach while a jutsu flies
 /* ---- Sheets and dyes ---- */
 const raw63={},dyed63=new Map(),most63=typeof limit63==='number'?limit63:110;
 function load63(n){let m=raw63[n];if(!m){m=raw63[n]=new Image();m.decoding='async';m.src=art63[n]}return m.complete&&m.naturalWidth?m:null}
@@ -27244,17 +27249,29 @@ function rest63(g,d,kind,ink,s){
  else if(kind==='night')put63(g,'hands',ink,Math.min(5,Math.floor(k*8)),x,gy,.72*s,{a:o})
 }
 /* ---- The whole stage. Behind the fighters ---- */
+// A wash over the real place, then what stands in the sky. In a fight the sky belongs to the backdrop (sky63), so it reaches the edges of the screen.
+const wash63={dark:['#07040f',.62],red:['#3d0512',.66],heat:['#5a1606',.42],storm:['#0a1030',.66],night:['#070b26',.7],void:['#020106',.86],sun:['#5a2606',.4],moon:['#1a0716',.74],wood:['#0c1a0c',.4],white:['#f4f8ff',.5]};
 function stage63(g,p,d,kind,ink){
- const o=Math.min(1,d.f*3.2)*(1-sat53((d.k-.72)*3.6)),F=(c,a)=>d.flood?.(c,a*o),c=dyes63[ink]||dyes63.Yang,top=d.top,t=d.t;if(o<=0||!kind)return;
- if(kind==='dark')F('#07040f',.62);else if(kind==='red')F('#3d0512',.7);else if(kind==='heat'){F('#5a1606',.42);put63(g,'embers','Fire',round63('embers',t,8),d.x1+40,d.gy+4,1.2,{a:o*.8});put63(g,'embers','Fire',round63('embers',t+.3,8),d.x2+10,d.gy+4,1.2,{a:o*.8})}
- else if(kind==='storm'){F('#0a1030',.66);for(let i=0;i<7;i++)put63(g,'smoke','Night',3+i%2,-30+i*62+Math.sin(t+i)*6,top+4+i%2*9,1.25,{a:o});for(let i=0;i<22;i++){const y=((i*53+t*420)%(d.gy-top+30));p.L(i*19-30+y*-.12,top+y,i*19-33+y*-.12,top+y+13,'#9fc4f4',1)}}
- else if(kind==='night'){F('#070b26',.7);for(let i=0;i<26;i++)p.R((i*97)%400-40,top+(i*41)%70,1+i%7/6,1+i%7/6,i%3?'#aebcf0':'#ffffff')}
- else if(kind==='void'){F('#020106',.86);put63(g,'swirl',ink,0,d.x2,d.y2,1.9*o,{a:.5*o,rot:t*1.4})}
- else if(kind==='sun'){F('#5a2606',.4);const X=lerp53(d.x1,d.x2,.5),Y=top+12;g.save();g.globalAlpha*=.13*o;for(let i=0;i<14;i++){const a=i*TAU/14+t*.16,w=i%2?.05:.1;p.T([0,-.01,1,-w,1,w,0,.01],X,Y,250,a,c[3])}g.restore();put63(g,'nova',ink,3,X,Y+2,.9*o);put63(g,'ring',ink,3+Math.floor(t*6)%2,X,Y+2,.62*o)}
- else if(kind==='moon'){F('#1a0716',.74);p.O(d.x2+6,top+30,27,c[1]);p.O(d.x2+6,top+30,25,c[2]);p.O(d.x2,top+24,18,c[3]);for(let i=0;i<3;i++)p.ring(d.x2+6,top+30,(7+i*6),c[1],1.6,1,t*(i%2?1.6:-1.6),t*(i%2?1.6:-1.6)+4.8)}
- else if(kind==='sea'){F(c[0],.36);for(let i=-1;i<5;i++)put63(g,'wave',ink,round63('wave',t+i*.2,5)%3,i*92+((t*40)%92),d.gy+6,.62,{a:.55*o})}
- else if(kind==='wood'){F('#0c1a0c',.4);for(let i=0;i<3;i++)put63(g,'forest',ink,5,20+i*130,d.gy+2,.95,{a:.6*o})}
- else if(kind==='white')F('#f4f8ff',.5*(1-sat53(d.k*5)))
+ const o=Math.min(1,d.f*3.2)*(1-sat53((d.k-.72)*3.6))*(kind==='white'?1-sat53(d.k*5):1);if(o<=0||!kind)return;
+ const w=kind==='sea'?[(dyes63[ink]||dyes63.Water)[0],.36]:wash63[kind];if(w)d.flood?.(w[0],w[1]*o);
+ if(d.sky){d.sky.push([kind,ink,o,{x1:d.x1,x2:d.x2,y2:d.y2,gy:d.gy,t:d.t}]);return}
+ drape63(g,p,d,kind,ink,o)
+}
+function drape63(g,p,d,kind,ink,o){
+ const c=dyes63[ink]||dyes63.Yang,top=d.top,t=d.t,L=d.left??-64,wide=(d.right??384)-L,n=Math.ceil(wide/62)+1;
+ if(kind==='heat')for(const [x,u] of [[d.x1+40,0],[d.x2+10,.3]])put63(g,'embers','Fire',round63('embers',t+u,8),x,d.gy+4,1.2,{a:o*.8});
+ else if(kind==='storm'){for(let i=0;i<n;i++)put63(g,'smoke','Night',3+i%2,L+i*62+Math.sin(t+i)*6,top+6+i%2*9,1.35,{a:o});for(let i=0;i<30;i++){const H=d.gy-top+30,y=(i*53+t*420)%H;p.L(L+i*wide/30+y*-.12,top+y,L+i*wide/30-3+y*-.12,top+y+13,'#9fc4f4',1)}}
+ else if(kind==='night')for(let i=0;i<34;i++)p.R(L+(i*97)%wide,top+(i*41)%Math.max(60,d.gy-top-50),1+i%7/6,1+i%7/6,i%3?'#aebcf0':'#ffffff');
+ else if(kind==='void')put63(g,'swirl',ink,0,d.x2,d.y2,1.9*o,{a:.5*o,rot:t*1.4});
+ else if(kind==='sun'){const X=lerp53(d.x1,d.x2,.5),Y=top+Math.min(34,(d.gy-top)*.16);g.save();g.globalAlpha*=.13*o;for(let i=0;i<14;i++){const a=i*TAU/14+t*.16,w=i%2?.05:.1;p.T([0,-.01,1,-w,1,w,0,.01],X,Y,340,a,c[3])}g.restore();put63(g,'nova',ink,3,X,Y+2,.9*o);put63(g,'ring',ink,3+Math.floor(t*6)%2,X,Y+2,.62*o)}
+ else if(kind==='moon'){const X=d.x2+6,Y=top+Math.max(30,(d.gy-top)*.24);p.O(X,Y,27,c[1]);p.O(X,Y,25,c[2]);p.O(X-6,Y-6,18,c[3]);for(let i=0;i<3;i++)p.ring(X,Y,7+i*6,c[1],1.6,1,t*(i%2?1.6:-1.6),t*(i%2?1.6:-1.6)+4.8)}
+ else if(kind==='sea')for(let i=-1;i<Math.ceil(wide/92)+1;i++)put63(g,'wave',ink,round63('wave',t+i*.2,5)%3,L+i*92+((t*40)%92),d.gy+6,.62,{a:.55*o});
+ else if(kind==='wood')for(let i=0;i<Math.ceil(wide/130);i++)put63(g,'forest',ink,5,L+62+i*130,d.gy+2,.95,{a:.6*o})
+}
+// The backdrop calls this with its camera: the same drawing, from edge to edge.
+function sky63(g,W,H,w,h,lens,list){
+ const k=W/w;g.save();g.imageSmoothingEnabled=false;g.translate(lens.x*k,lens.y*H/h);g.scale(lens.z*k,lens.z*H/h);
+ for(const [kind,ink,o,d] of list)drape63(g,pen53(g),{...d,top:-lens.y/lens.z,left:-lens.x/lens.z,right:(w-lens.x)/lens.z},kind,ink,o);g.restore()
 }
 
 /* ---- Small helpers ---- */
@@ -27562,7 +27579,7 @@ function battle53(g,rec,u,land,x1,y1,x2,y2,c,e,canvas,t,flood,back=false){
  if(u<start&&!plan.touch){warm63(plan);if(!back)charge63(g,pen53(g),plan.ink,x1+15,y1-30,7*sat53(u/start),t,inks53[plan.ink]);return true}
  const i=rec.actor23??0,p=i?c.people[e.party23?.[i-1]?.id]:c,op=c.people[rec.target23??e.id],far=1.01;
  // A miss sails past: same flight, nothing breaks on the target.
- const d={x1:x1+17,y1:y1-29,x2:x2+(miss?58:0),y2:y2-27+(miss?-16:0),gy:(y1+y2)/2,W:320,H:108,top:Math.max(-(canvas.over51?.top||0),canvas.view51?.top??0),f,k:miss?0:k,t,s:1,art:rec.art,hit:!!rec.dealt,flood:back?flood:null,back,
+ const d={x1:x1+17,y1:y1-29,x2:x2+(miss?58:0),y2:y2-27+(miss?-16:0),gy:(y1+y2)/2,W:320,H:108,top:Math.max(-(canvas.over51?.top||0),canvas.view51?.top??0),f,k:miss?0:k,t,s:1,art:rec.art,hit:!!rec.dealt,flood:back?flood:null,sky:back&&canvas.wide30?canvas.sky63??=[]:null,back,
   me:(x,y,s,tint,alpha=1,side=1,pose='guard')=>p&&ghost53(g,p,pose,x,y,s*far,{side,tint,alpha,mood:/run|kick|reach|high/.test(pose)?'shout':'focus'}),
   foe:(x,y,s,tint,alpha=1)=>op&&ghost53(g,op,'guard',x,y,s*far,{side:-1,tint,alpha,mood:'shock'})};
  if(miss&&k>0){g.save();g.globalAlpha*=1-sat53(k*3);const done=fx53(g,plan,d);g.restore();return done}
@@ -27582,15 +27599,15 @@ function film53(cv,box,c,rec,p){
  closeup53(cv.getContext('2d'),w,h,{who:c,age:Math.max(14,c.age),plan:plan53(rec.art,rec.element,rec.tier||0),p,t:p*1.4})
 }
 // The same techniques when an enemy throws them. The caller has mirrored the stage; q.flash falls from 1 after contact.
-function foe53(g,q,x1,y1,x2,y2,back=false,flood=null){
+function foe53(g,q,x1,y1,x2,y2,back=false,flood=null,sky=null){
  const plan=plan53(q.spell,moves14[q.spell]?.[0]||q.element||'Fire',moves14[q.spell]?.[1]||2),hit=!q.grade||q.grade==='Miss',k=q.grade?sat53(1-Math.sqrt(Math.max(0,q.flash))):0,f=q.grade?1:sat53((q.phase-.16)/.42),t=performance.now()/1000;
  if(f<=0){warm63(plan);if(!back)charge63(g,pen53(g),plan.ink,x1+15,y1-30,7*sat53(q.phase/.16),t,inks53[plan.ink]);return true}
  // A guarded or dodged technique still breaks, but smaller and against the guard.
- return fx53(g,plan,{x1:x1+17,y1:y1-29,x2:x2-(hit?0:12),y2:y2-27,gy:(y1+y2)/2,W:320,H:108,top:-40,f,k,t,s:hit?1:.72,art:q.spell,hit:true,back,flood:back?flood:null})
+ return fx53(g,plan,{x1:x1+17,y1:y1-29,x2:x2-(hit?0:12),y2:y2-27,gy:(y1+y2)/2,W:320,H:108,top:Math.max(-(g.canvas.over51?.top||40),g.canvas.view51?.top??-40),f,k,t,s:hit?1:.72,art:q.spell,hit:true,back,flood:back?flood:null,sky:back?sky:null})
 }
 
 // Enemy jutsus run from right to left: the stage is turned around and the same pictures play. flood: the layer behind the fighters.
-function mirror53(g,q,flood=null){g.save();g.translate(320,0);g.scale(-1,1);foe53(g,q,320-q.ex,q.ey,320-q.ax,q.ay,!!flood,flood);g.restore()}
+function mirror53(g,q,flood=null,sky=null){g.save();g.translate(320,0);g.scale(-1,1);foe53(g,q,320-q.ex,q.ey,320-q.ax,q.ay,!!flood,flood,sky);g.restore()}
 
 // The player's own pixel eyes as a wide story panel. Same sprite, same iris, no second drawing style.
 function eyes53(c,mood='focused'){
