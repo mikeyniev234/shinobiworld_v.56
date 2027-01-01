@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ShinobiWORLD · The Last Lantern · v0.59-Claude</title><link rel="preload" as="image" href="./art/40a035252929-kurama.webp" fetchpriority="high"><link rel="preload" as="image" href="./art/471550d2ad1c-ink29.webp" fetchpriority="high"><link rel="preload" as="image" href="./art/a04e503e00b8-night28.webp" fetchpriority="high">
+<title>ShinobiWORLD · The Last Lantern · v0.60-Claude</title><link rel="preload" as="image" href="./art/40a035252929-kurama.webp" fetchpriority="high"><link rel="preload" as="image" href="./art/471550d2ad1c-ink29.webp" fetchpriority="high"><link rel="preload" as="image" href="./art/a04e503e00b8-night28.webp" fetchpriority="high">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#162b26">
 <meta name="shinobi-build" content="lantern50">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2951,7 +2951,7 @@ html body #app #rollScreen.active{display:block!important;position:fixed!importa
 .tiles28 img{width:100%;height:100%;image-rendering:pixelated;object-fit:contain}
 .tiles28 small{font-size:14px;line-height:1.04;padding:2px 0}
 .dyes28>div:last-child{display:flex;flex-wrap:wrap;padding:5px}
-#app #rollScreen #fate28 [data-paint]{width:10%;min-width:26px;height:38px;padding:0;clip-path:none;border:4px solid #140e1a;background:var(--dot28);box-shadow:inset 0 0 0 1px #ffe4c577}
+#app #rollScreen #fate28 :is([data-paint],[data-tone60]){width:10%;min-width:26px;height:38px;padding:0;clip-path:none;border:4px solid #140e1a;background:var(--dot28);box-shadow:inset 0 0 0 1px #ffe4c577}
 #app #rollScreen #fate28 [data-paint][aria-pressed=true]{box-shadow:inset 0 0 0 3px #ffd454}
 #paper28{justify-items:center}
 #papers28{width:min(100%,670px);border:4px double #43312a;box-shadow:0 0 0 2px #fdd793,0 15px 44px #1a0b14aa;background:linear-gradient(125deg,#fff4d8,#e1c295);color:#271722;line-height:1.2;padding:9px}
@@ -3056,7 +3056,7 @@ html body #app #rollScreen.active{display:block!important;position:fixed!importa
  #app #rollScreen #fate28 #categories28 button{font-size:15px;padding:3px 8px;min-height:30px}
  #categories28 small{display:none}
  .tiles28{max-height:calc(100dvh - 236px);min-height:85px}
- #app #rollScreen #fate28 [data-paint]{height:27px}
+ #app #rollScreen #fate28 :is([data-paint],[data-tone60]){height:27px}
  #app #rollScreen #fate28 .foot28 button:not(#short28){font-size:18px;min-height:38px}
  #hint28{font-size:14px}
 }
@@ -3191,6 +3191,14 @@ html body #app #titleScreen#titleScreen :is(.title-content,.covermenu){animation
  html body #app #titleScreen#titleScreen .covermenu button svg{display:none}
  html body #app #titleScreen#titleScreen .ribbon24{margin-top:6px}
 }
+/* v0.60 what is picked is easy to see, also when several pieces are on */
+#app #rollScreen #fate28 .tiles28 button[aria-pressed=true]{outline:3px solid #ffd76a!important;outline-offset:-3px;background:#8f2f2a!important}
+#app #rollScreen #fate28 [data-tone60][aria-pressed=true]{outline:3px solid #ffd76a}
+/* v0.60 colours to pick from show their colour again */
+#app :is(#creatorScreen,#rollScreen) .swatch{border:3px solid #140e1a;border-radius:0;box-shadow:0 0 0 1px #ffe4c577}
+#app :is(#creatorScreen,#rollScreen) .swatch.active{box-shadow:0 0 0 3px #ffd454}
+#app #rollScreen #fate28 :is([data-paint],[data-tone60])[aria-pressed=true]{background:var(--dot28)!important}
+#app #creatorScreen #controlPanel :is(label,p,.note,.look23,.field>span){color:#d8cdec!important}
 
 /* The Last Lantern • title and performance */
 html body #app #titleScreen#titleScreen.active{display:flex;isolation:isolate;min-height:100svh;min-height:100dvh;align-items:center;justify-content:flex-start;padding:calc(26px + var(--safeTop)) 0 calc(26px + var(--safeFoot));background:#070716!important}
@@ -4600,7 +4608,7 @@ html{font-synthesis:none}
 :is(#z#z#z#z#z#z,#creatorScreen,#rollScreen) :is(.panel-head,.creator-bottom,.roll-bottom){background:var(--p-low)!important;color:var(--p-gold)!important;border:0!important;box-shadow:inset 0 -3px #8f7440,inset 0 3px #8f7440!important}
 :is(#z#z#z#z#z#z,#creatorScreen,#rollScreen) :is(p,small,span,label,div,h2,h3,b,strong){color:var(--p-text);font-weight:400!important}
 :is(#z#z#z#z#z#z,#creatorScreen,#rollScreen) :is(h2,h3){color:var(--p-gold)!important}
-:is(#z#z#z#z#z#z,#creatorScreen,#rollScreen) button{background:var(--p-raise)!important;color:var(--p-text)!important;border:0!important;box-shadow:var(--p-btn)!important;clip-path:var(--p-cut)!important}
+:is(#z#z#z#z#z#z,#creatorScreen,#rollScreen) button:not(.swatch,[data-paint],[data-tone60]){background:var(--p-raise)!important;color:var(--p-text)!important;border:0!important;box-shadow:var(--p-btn)!important;clip-path:var(--p-cut)!important}
 :is(#z#z#z#z#z#z,#creatorScreen,#rollScreen) button:is(.primary,.active,.on,.selected){--p-raise:#b43a2f;--p-lit:#ff8a5c;--p-low:#6d1c22}
 :is(#z#z#z#z#z#z,#sheet10.menuMap) article>div:not(.pan14,.map14) *:not(button,button *,input,.map14 *){color:var(--p-text)}
 :is(#z#z#z#z#z#z,#sheet10.menuMap) article :is(.trade25,.legend14,p,.note,.line9){color:var(--p-text)!important;background-color:transparent!important}
@@ -5127,6 +5135,29 @@ html body #app #titleScreen .ribbon24 button{white-space:nowrap}
 :is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58) .fitting26>img,:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58) .try59>img{height:200px!important;width:auto!important;max-width:46%!important;object-fit:contain!important;image-rendering:pixelated!important;position:static!important;margin:0!important;animation:none!important}
 :is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58) .live59{display:block!important;position:static!important;inset:auto!important;transform:none!important;opacity:1!important;flex:none!important;width:min(56%,230px)!important;height:auto!important;max-height:none!important;margin:0!important;image-rendering:pixelated!important;background:none!important;border:0!important}
 :is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58) .counter25{position:relative!important;min-height:216px!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58) .counter25>.try59{position:absolute!important;left:0!important;right:0!important;bottom:6px!important;z-index:2!important;min-height:0!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58) .counter25>.try59>img{height:190px!important}
+/* The tab you are on */
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58) :is(.nav26,.tabs22) .hot26{--p-raise:#a8332c;--p-lit:#e0705c;--p-low:#64191a;background:#a8332c!important}
+/* Accessory shelf */
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .gear60{display:block!important;margin:0!important;padding:0!important}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .top60{position:relative!important;z-index:3!important;margin:0 -12px!important;padding:6px 12px 0!important;background:#130e24!important}
+@media(min-height:700px){:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .top60{position:sticky!important;top:-10px!important}}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .mirror60{display:flex!important;align-items:flex-end!important;justify-content:center!important;gap:2px!important;height:182px!important;margin:0 0 8px!important;background:linear-gradient(#232a4a,#151229 76%,#2a2036 76%)!important;box-shadow:0 0 0 2px var(--p-ink),0 0 0 4px #8f7440!important;overflow:hidden!important}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .mirror60>.front60{height:172px!important;width:auto!important;image-rendering:pixelated!important;margin:0!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .mirror60>.live59{width:min(182px,46vw)!important;height:min(182px,46vw)!important;margin:0!important}
+@media(orientation:landscape) and (max-height:500px){:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .mirror60{height:128px!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .mirror60>.front60{height:120px!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .mirror60>.live59{width:128px!important;height:128px!important}}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .gear60 :is(button,small,em,b){text-transform:none!important;letter-spacing:0!important}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) :is(.slots60,.ways60>div){display:flex!important;gap:6px!important;overflow-x:auto!important;scrollbar-width:none!important;margin:0 -12px 8px!important;padding:2px 12px!important}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) :is(.slots60,.ways60) button{flex:none!important;width:auto!important;min-width:0!important;min-height:38px!important;margin:0!important;padding:4px 11px!important;font-size:13px!important;position:relative!important}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .tie60 button{background:var(--p-raise)!important;color:var(--p-text)!important;border:0!important;border-radius:0!important;box-shadow:inset 0 2px var(--p-lit),inset 0 -3px var(--p-low),0 0 0 2px var(--p-ink)!important}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) :is(.slots60,.ways60,.grid60) button[aria-pressed=true]{--p-raise:#a8332c;--p-lit:#e0705c;--p-low:#64191a;background:#a8332c!important}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .slots60 button i{display:inline-block!important;width:6px!important;height:6px!important;margin-left:6px!important;background:var(--p-mint)!important;vertical-align:middle!important}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .tones60 button[data-tone60]{width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;background:var(--c60)!important;box-shadow:inset 0 0 0 3px var(--p-ink),0 0 0 2px #ffffff24!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .tones60 button[data-tone60][aria-pressed=true]{background:var(--c60)!important;box-shadow:inset 0 0 0 3px var(--p-ink),0 0 0 3px var(--p-gold)!important}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .grid60{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(78px,1fr))!important;gap:8px!important;margin:0!important}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .grid60 button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:3px!important;width:auto!important;min-height:112px!important;height:auto!important;margin:0!important;padding:5px 3px 6px!important;text-align:center!important;position:relative!important}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .grid60 button canvas,:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58) .grid60 .none60{display:block!important;position:static!important;width:64px!important;height:64px!important;image-rendering:pixelated!important;background:#0c081759!important;flex:none!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .grid60 .none60{background:linear-gradient(45deg,transparent 47%,#8f7440 47%,#8f7440 53%,transparent 53%),#0c081759!important}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .grid60 button small{display:block!important;font-size:11px!important;line-height:1.15!important;color:var(--p-text)!important;max-width:100%!important;overflow-wrap:anywhere!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .grid60 button em{display:block!important;white-space:nowrap!important;text-transform:none!important;letter-spacing:0!important;font-size:11px!important;line-height:1.1!important;color:var(--p-gold)!important;font-style:normal!important;background:none!important;padding:0!important;margin:0!important}
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .deal60:empty{display:none!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .deal60{position:sticky!important;bottom:0!important;z-index:4!important;display:flex!important;align-items:center!important;gap:10px!important;margin:10px 0 0!important;padding:8px 8px 8px 12px!important;background:var(--p-panel)!important;box-shadow:0 0 0 2px var(--p-ink),inset 3px 0 var(--p-gold)!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .deal60 span{flex:1!important;min-width:0!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .deal60 b{display:block!important;font-size:14px!important;font-weight:400!important;color:var(--p-text)!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .deal60 small{display:block!important;font-size:12px!important;color:var(--p-dim)!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .deal60 button{flex:none!important;width:auto!important;min-height:44px!important;margin:0!important;padding:4px 14px!important}
+/* Graduation: how you tie it */
+:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .tie60{margin:12px 0!important;padding:10px 12px!important;background:var(--p-panel)!important;box-shadow:0 0 0 2px var(--p-ink),inset 0 2px var(--p-gold)!important;overflow:hidden!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .tie60>b{display:block!important;margin:0 0 8px!important;font-size:15px!important;font-weight:400!important;color:var(--p-gold)!important}:is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58,#desk20) .tie60 .ways60>div:last-child{margin-bottom:0!important}
 /* Story scenes: one thin line instead of two big buttons above the picture */
 :is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#desk20) .eventBar36{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:40px!important;height:auto!important;margin:0!important;padding:3px 8px 3px 12px!important;background:var(--p-ink)!important;border:0!important;border-radius:0!important;box-shadow:inset 0 -2px #8f7440!important;box-sizing:border-box!important}
 :is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#desk20) .eventBar36>span{display:block!important;flex:1!important;min-width:0!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;font-size:12px!important;letter-spacing:0!important;text-transform:none!important;color:var(--p-dim)!important}
@@ -5297,7 +5328,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 <div class="covermenu"><button id="titlePlay">Play</button><button id="titleLoad">Load game</button><button id="chronicleBtn54">Chronicle</button><button id="titleCredits">Settings</button></div>
 <div class="ribbon24"><button id="trialBtn18">Combat trial</button><button id="invite24">Share &amp; install</button><button id="credits29">Credits</button></div>
-</div><div class="version">v0.59-Claude</div></section>
+</div><div class="version">v0.60-Claude</div></section>
 <section class="screen" id="saveScreen" aria-labelledby="archiveHead32">
  <canvas id="bridge32" aria-hidden="true"></canvas>
  <div id="vault32">
@@ -5958,6 +5989,291 @@ function living33OpenArt(k){
 }
 
 
+// content/gear60.js
+// v0.60 Everything you can put on besides clothes. One piece per slot, any combination.
+// A row: slot | id | name | price in ryō. Price 0 is free for everyone. The drawing for an id is in views/gear60.js.
+const slots60=[['band','Headband'],['hat','Head'],['eyes','Eyes'],['mask','Mask'],['face','Face paint'],['ears','Ears'],['neck','Neck'],['arms','Arms'],['legs','Legs'],['waist','Waist'],['back','Back']];
+const gear60=`band|cloth|Plain cloth headband|0
+band|leaf|Hidden Leaf plate|90
+band|sand|Hidden Sand plate|90
+band|mist|Hidden Mist plate|90
+band|stone|Hidden Stone plate|90
+band|cloud|Hidden Cloud plate|90
+band|rain|Hidden Rain plate|120
+band|sound|Hidden Sound plate|140
+band|grass|Hidden Grass plate|110
+band|fall|Hidden Waterfall plate|110
+band|star|Hidden Star plate|130
+band|spring|Hot Springs plate|100
+band|iron|Land of Iron plate|150
+band|allied|Allied Forces plate|180
+band|horned|Horned sage plate|320
+hat|wrap|Bandaged head|0
+hat|kasa|Straw kasa|80
+hat|redkasa|Kasa with ribbons and bell|260
+hat|kage|Kage hat|600
+hat|hood|Travel hood|90
+hat|beanie|Winter cap|60
+hat|helm|Samurai helmet|420
+hat|happuri|Steel face guard|160
+hat|flower|Fresh flower|20
+hat|paper|Paper flower|140
+hat|sticks|Lacquer hair sticks|70
+hat|feather|Crow feather|25
+hat|bow|Silk bow|50
+hat|ears|Festival fox ears|90
+hat|leaf|Leaf balance charm|0
+hat|pup|Puppy on the head|300
+hat|toad|Toad on the head|300
+eyes|round|Round glasses|0
+eyes|square|Square glasses|60
+eyes|shades|Dark round glasses|110
+eyes|slim|Instructor sunglasses|120
+eyes|goggles|Goggles|80
+eyes|gogglesup|Goggles on the forehead|80
+eyes|patch|Eye patch|70
+eyes|bandage|Bandaged eye|0
+eyes|blind|Blindfold|40
+eyes|scope|Scope|240
+eyes|visor|Lacquer visor|160
+mask|cloth|Cloth face mask|40
+mask|half|Steel half mask|120
+mask|bandage|Bandaged mouth|0
+mask|dosu|Bandaged face|30
+mask|medic|Medic mask|20
+mask|air|Breathing mask|260
+mask|stitched|Stitched mask|240
+mask|jaw|Puppet jaw|280
+mask|tobi|Tobi's spiral mask|480
+mask|war|Tobi's war mask|620
+mask|fox|ANBU fox|360
+mask|cat|ANBU cat|360
+mask|dog|ANBU hound|360
+mask|hawk|ANBU hawk|360
+mask|bear|ANBU bear|360
+mask|monkey|ANBU monkey|360
+mask|boar|ANBU boar|360
+mask|rabbit|ANBU rabbit|360
+mask|hunter|Mist hunter mask|380
+mask|oni|Oni half mask|300
+mask|hannya|Hannya|440
+mask|skull|Skull mask|320
+mask|clay|Plain clay mask|150
+mask|senbon|Senbon between the teeth|30
+mask|dango|Dango stick|15
+mask|straw|Grass stalk|0
+face|scar|Scar across the cheek|0
+face|eyescar|Scar over the eye|0
+face|cross|Crossed scar|0
+face|cheeks|Cheek stripes|0
+face|whiskers|Whisker marks|0
+face|fangs|Red fangs|30
+face|tears|Red tear lines|30
+face|stage|Purple stage paint|40
+face|rings|Dark eye rings|30
+face|diamond|Forehead seal|120
+face|curse|Curse mark|200
+face|stitches|Stitched scars|60
+face|war|War stripes|20
+face|shadow|Violet eye shadow|30
+face|liner|Red eyeliner|20
+face|plum|Violet cheek marks|10
+face|freckles|Freckles|0
+face|blush|Rouge|10
+face|mole|Beauty mark|0
+ears|studs|Studs|20
+ears|hoops|Gold hoops|60
+ears|drops|Drop earrings|0
+ears|wraps|Ear wraps|20
+ears|magatama|Magatama earrings|110
+ears|tags|Paper tag earrings|90
+ears|bars|Black receivers|300
+ears|cords|Braided cords|50
+neck|scarf|Scarf in your sash colour|40
+neck|redscarf|Long red scarf|90
+neck|greenscarf|Green scarf|60
+neck|stripescarf|Striped winter scarf|80
+neck|bandage|Bandaged neck|0
+neck|crystal|First Hokage's crystal|700
+neck|beads|Prayer beads|70
+neck|tags|Identity tags|40
+neck|ring|Circle pendant|160
+neck|bell|Bell choker|50
+neck|whistle|Hound whistle|40
+neck|fur|Fur collar|140
+neck|lei|Flower garland|30
+arms|bandage|Bandaged forearms|0
+arms|full|Bandages to the shoulder|20
+arms|gloves|Fingerless gloves|40
+arms|plates|Gloves with plates|110
+arms|long|Long gloves|70
+arms|beads|Bead bracelets|30
+arms|sweat|Wrist bands|20
+arms|pads|Elbow pads|40
+arms|ring|Red cloud ring|260
+arms|strings|Puppeteer rings|160
+arms|seals|Storage seal bands|130
+arms|claws|Sand claws|240
+legs|holster|Kunai holster|30
+legs|bandage|Bandaged shins|0
+legs|weights|Training weights|120
+legs|knees|Knee guards|50
+legs|mesh|Mesh stockings|40
+legs|bells|Ankle bells|40
+waist|pouch|Tool pouch|20
+waist|twin|Two pouches and a strap|60
+waist|bells|Two silver bells|80
+waist|sake|Sake gourd|60
+waist|scrolls|Two small scrolls|70
+waist|tags|Explosive tag belt|120
+waist|medkit|Medic bag|80
+waist|book|A well-read novel|45
+waist|lantern|Small lantern|55
+waist|sword|Short sword at the hip|210
+waist|flute|Bamboo flute|50
+back|scroll|Giant summoning scroll|380
+back|gourd|Sand gourd|520
+back|katana|Katana on the back|240
+back|twin|Twin blades|360
+back|wrapped|Wrapped great blade|480
+back|gunbai|Mountain fan|560
+back|ironfan|Folded iron fan|340
+back|puppet|Puppet bundle|420
+back|quiver|Bow and quiver|220
+back|pack|Travel pack|90
+back|umbrella|Paper umbrella|80
+back|lute|Travelling lute|180
+back|staff|Long staff|120`.split('\n').map(r=>{const [slot,id,name,price]=r.split('|');return {slot,id,name,price:+price,key:slot+':'+id}});
+const byGear60=new Map(gear60.map(g=>[g.key,g]));
+// Ten characters wide, four high. They sit on the steel plate of a forehead protector.
+const plates60={leaf:'...###..../..#.#.##../..#..#.##./...##...#.',sand:'..######../....##..../....##..../..######..',mist:'.#.#.#.#../..#.#.#.#./.#.#.#.#../..#.#.#.#.',stone:'.....##.../....####../.##.#####./####.#####',cloud:'...###..../..#####.#./.########./..######..',rain:'.#.#.##.#./.#.#.##.#./.#.#.##.#./.#.#.##.#.',sound:'.....##.../.....#.#../...###..../...##.....',grass:'.#...#..#./..#..#.#../...#.##.../....##....',fall:'..#.##.#../..#.##.#../.#..##..#./#...##...#',star:'....##..../.########./...####.../..##..##..',spring:'..#..#..#./.#..#..#../..#..#..#./.########.',iron:'.#...#...#/.##.###.##/..#######./...#####..',allied:'.########./....##..../...#..#.../..#....#..',horned:'...####.../..#.##.#../..#.##.#../...#..#...'};
+// The colour of the cloth. The first follows the outfit, the second the sash.
+const tones60=[['Outfit',''],['Sash',''],['Navy','#2c3a66'],['Black','#26232e'],['Red','#a52a30'],['Green','#3f6b48'],['White','#e4e0d8'],['Violet','#5b4380'],['Orange','#c9692a'],['Blue','#3b6ea5']];
+const spots60=[['brow','Forehead'],['tilt','Over one eye'],['high','High'],['hair','In the hair'],['bandana','Bandana'],['neck','Neck'],['arm','Arm'],['waist','Waist']];
+// How the well-known people wear it. slot:id, and for a headband @place, #tone and ! for a plate that was cut through. After a bar: below that age.
+const icons60=Object.entries({
+ 'Obito Uchiha':'','Obito':'mask:tobi arms:gloves|18:band:leaf@brow#9 eyes:goggles','Tobi':'mask:tobi arms:gloves','Kakashi':'band:leaf@tilt#2 mask:cloth arms:plates|14:band:leaf@brow#2 mask:cloth','Rin':'face:plum band:leaf@brow#9',
+ 'Naruto':'band:leaf@brow#3 face:whiskers|15:band:leaf@brow#9 face:whiskers','Sasuke':'|15:band:leaf@brow#9','Sakura':'band:leaf@hair#4','Iruka':'band:leaf@brow#2 face:scar','Zabuza':'band:mist@tilt#2 mask:bandage back:wrapped','Haku':'band:mist@brow#2','Gaara':'face:rings back:gourd','Kankur':'face:stage hat:hood back:puppet','Temari':'band:sand@neck#3 back:ironfan','Baki':'band:sand@bandana#6 face:stage',
+ 'Hinata':'band:leaf@neck#2','Kiba':'band:leaf@brow#9 face:fangs hat:pup','Shino':'band:leaf@brow#2 eyes:shades','Neji':'band:leaf@brow#3 arms:bandage','Lee':'band:leaf@waist#4 arms:full legs:weights','Guy':'band:leaf@waist#4 legs:weights','Tenten':'band:leaf@brow#2 back:scroll','Ino':'band:leaf@waist#7 ears:hoops','Shikamaru':'band:leaf@arm#2 ears:hoops','Choji':'band:leaf@brow#6 face:cheeks','Chōji':'band:leaf@brow#6 face:cheeks','Asuma':'band:leaf@brow#2 waist:pouch','Kurenai':'band:leaf@brow#2',
+ 'Jiraiya':'band:horned@brow#3 face:tears back:scroll|20:band:leaf@brow#2 face:tears','Tsunade':'face:diamond neck:crystal|18:','Orochimaru':'ears:magatama face:shadow','Kabuto':'band:leaf@brow#2 eyes:round waist:medkit','Anko':'band:leaf@brow#2 arms:pads mask:dango','Ibiki':'band:leaf@bandana#3 face:cross','Genma':'band:leaf@bandana#2 mask:senbon','Ebisu':'band:leaf@bandana#2 eyes:slim','Yamato':'hat:happuri','Danz':'eyes:bandage arms:full|40:band:leaf@brow#2','Shisui':'band:leaf@brow#2 back:katana','Sakumo':'band:leaf@brow#2 back:katana','Minato':'band:leaf@brow#2','Tobirama':'hat:happuri neck:fur|16:','Hiruzen':'hat:kage|50:band:leaf@brow#3',
+ 'Itachi':'band:leaf@brow#3! neck:ring arms:ring|15:band:leaf@brow#2','Kisame':'band:mist@brow#3! back:wrapped arms:ring','Deidara':'band:stone@brow#3! eyes:scope arms:ring','Sasori':'arms:strings back:puppet','Hidan':'band:spring@neck#3! neck:ring arms:ring','Kakuzu':'band:fall@brow#3! mask:stitched arms:ring','Konan':'hat:paper arms:ring|16:hat:paper','Nagato':'ears:bars|16:','Pain':'band:rain@brow#3! ears:bars arms:ring','Yahiko':'band:rain@brow#3! ears:bars|18:band:rain@brow#2',
+ 'Hanz':'mask:air','Dosu':'mask:dosu band:sound@brow#3','Zaku':'band:sound@brow#3','Bee':'band:cloud@brow#6 eyes:slim back:twin','Killer B':'band:cloud@brow#6 eyes:slim back:twin','Mifune':'band:iron@bandana#2 waist:scrolls','Chiyo':'arms:strings'
+});
+// Names of the old single accessory, and where each one went.
+const was60={'Leaf forehead protector':'band:home','Cloth headband':'band:cloth@brow#1','Face mask':'mask:cloth','Half mask':'mask:half','Neck scarf':'neck:scarf','Goggles':'eyes:goggles','Ear wraps':'ears:wraps','Earrings':'ears:drops','Kasa hat':'hat:kasa','Round glasses':'eyes:round','Cheek markings':'face:cheeks','Scar':'face:scar'};
+
+
+// engine/gear60.js
+// v0.60 What a person has on, slot by slot. Old saves have one accessory; it is read as the slot it belongs to.
+// c.look60 = {band, at, tone, cut, hat, eyes, mask, …, acc}. acc is the old single accessory it was last matched with.
+// c.own60 = keys that were bought. c.band60 = how the headband was chosen before birth, kept until graduation.
+function parse60(text){
+ const l={};for(const w of text.split(' ')){if(!w)continue;const m=/^(\w+):(\w+)(?:@(\w+))?(?:#(\d))?(!)?$/.exec(w);if(!m)continue;l[m[1]]=m[2];if(m[1]==='band'){l.at=m[3]||'brow';l.tone=+(m[4]||0);l.cut=!!m[5]}}return l
+}
+const homes60=['leaf','sand','mist','stone','cloud'],beasts60=['fox','cat','dog','hawk','bear','monkey','boar','rabbit'];
+function plate60(p){ // the plate of the village somebody belongs to
+ let n=p.home??p.uniform35??p.place;
+ if(n==null)return homes60.find(k=>String(p.village||'').toLowerCase().includes(k))||'leaf';
+ if(n>=5&&typeof region17==='function')n=region17(n);return homes60[n]||'leaf'
+}
+const student60=c=>c.age<10||/Student|child|Newborn/i.test(c.rank||'');
+// The name alone decides, so somebody who lives on into your next life still looks the same.
+const seed60=p=>{let h=2166136261;for(const k of String(p.name||''))h=Math.imul(h^k.charCodeAt(0),16777619)>>>0;return h};
+function legacy60(p){
+ const a=p.accessory||'None',l=parse60(was60[a]||'');
+ if(l.band==='home'){l.at='brow';l.tone=0}
+ if(/lacquer visor$/.test(a))l.eyes='visor';if(/braided cords$/.test(a))l.ears='cords';
+ if(p.band28&&a!=='Kasa hat'){l.band=p.band28===1?'cloth':'home';l.at=p.band28===3?'high':'brow';l.tone=p.band28===1?1:0;l.cut=false}
+ if(p.guest23===0)l.face='whiskers';if(p.guest23===14)l.mask='tobi';
+ return l
+}
+const famed60=new Map();
+function icon60(name,age=20){ // the well-known people. After a bar comes how they looked below that age.
+ if(!name)return null;
+ if(!famed60.has(name)){const hit=icons60.find(([k])=>name===k||name.startsWith(k+' ')||name.endsWith(' '+k)||k.length>4&&name.split(' ').some(w=>w.startsWith(k)));if(famed60.size>400)famed60.clear();famed60.set(name,hit?hit[1].split('|').map((t,i)=>{const m=i&&/^(\d+):(.*)$/.exec(t);return m?[+m[1],parse60(m[2])]:[0,parse60(t)]}):null)}
+ const v=famed60.get(name);return v&&((v.slice(1).find(([n])=>age<n)||v[0])[1])
+}
+const bandits60=['eyes:patch','mask:half','mask:bandage','mask:oni','mask:skull','face:eyescar','face:cross','face:war','hat:wrap','hat:redkasa','neck:fur','neck:redscarf','arms:bandage','back:katana','back:twin','back:wrapped','waist:sake','eyes:bandage','mask:air','arms:claws'];
+function dress60(p,l){ // everyone else. It follows from the name, so the same person always looks the same.
+ const h=seed60(p),age=p.age??20,n=h%100,k=(h>>>12)%100,fem=p.gender==='female',add=t=>{const [a,b]=t.split(':');l[a]??=b};if(age<10)return l;
+ if(p.role==='Rogue'){
+  if(age<14)return l;
+  if(l.band||n<45){l.band=homes60[(h>>>6)%5];l.at=n%4?'brow':'tilt';l.tone=3;l.cut=true}
+  add(bandits60[(h>>>9)%bandits60.length]);if(k<50)add(bandits60[(h>>>14)%bandits60.length]);return l
+ }
+ if((p.military||p.uniform35!=null)&&age>11){
+  if(/anbu/i.test([p.job,p.rank,p.rank20].join(' ')))add('mask:'+beasts60[(h>>>9)%8]);
+  if(l.band||n<82){l.band='home';l.at=n<50?'brow':n<57?'tilt':n<65?'neck':n<71?fem?'hair':'bandana':n<75?'arm':n<79?'waist':'brow';l.tone=[0,2,2,3,2,9][(h>>>8)%6];l.cut=false}
+  if(k<8)add('arms:bandage');else if(k<16)add('legs:holster');else if(k<22)add('arms:gloves');else if(k<28)add('waist:pouch');else if(k<32)add('legs:bandage');else if(k<35)add('mask:cloth');else if(k<38)add('back:katana');else if(k<41)add('neck:greenscarf');else if(k<43&&age>35)add('eyes:patch');
+  return l
+ }
+ if(k<8)add(fem?'ears:hoops':'ears:studs');else if(k<13)add('eyes:round');else if(k<16)add('eyes:square');else if(k<22&&fem)add('hat:flower');else if(k<25&&fem)add('hat:sticks');else if(k<29)add('neck:greenscarf');else if(k<33)add('face:freckles');else if(k<37&&age>45)add('hat:kasa');
+ return l
+}
+function worn60(p){
+ let l=p.look60;
+ if(l){
+  if(l.acc!==p.accessory){ // another part of the game handed over something else since the last visit to the wardrobe
+   const s=was60[l.acc]?.split(':')[0];l={...l};if(s){delete l[s];if(s==='band'){delete l.at;delete l.tone;delete l.cut}}Object.assign(l,legacy60(p))
+  }
+ }else{
+  l=legacy60(p);
+  const own=(p.people||p.parents22)&&p.guest23==null||p.modular34; // the player, and people who were dressed by hand in the studio
+  if(!own){
+   const plain=p.id!=null&&p.guest23==null&&typeof names!=='undefined'&&names.includes(String(p.name||'').split(' ')[0]),f=plain?null:icon60(p.name,p.age);
+   if(f){l={...l,...f};if(p.age<11)delete l.band}else if(p.id!=null)l=dress60(p,l)
+  }
+ }
+ return l.band==='home'?{...l,band:plate60(p)}:l
+}
+function has60(c,key){
+ const g=byGear60.get(key);if(!g)return false;if(!g.price||(c.own60||[]).includes(key))return true;
+ const old=c.gear||[];if(old.some(n=>was60[n]===key||key==='eyes:visor'&&/lacquer visor$/.test(n)||key==='ears:cords'&&/braided cords$/.test(n)))return true;
+ return key==='band:'+plate60(c)&&!student60(c)||c.front25?.army===4&&g.slot==='mask'&&beasts60.includes(g.id)||key==='hat:kage'&&!!c.leader||key==='arms:ring'&&!!c.front25?.aka
+}
+const lock60=(c,key)=>key.startsWith('band:')&&key!=='band:cloth'&&student60(c)&&!(c.own60||[]).includes(key)?'After graduation':'';
+function set60(c,change){
+ const l={...worn60(c),...change};for(const k of Object.keys(l))if(l[k]===''||l[k]==null)delete l[k];
+ if(l.band){l.at??='brow';l.tone??=0;l.cut=!!l.cut}else{delete l.at;delete l.tone;delete l.cut}
+ // Older parts of the game still ask for one accessory by name.
+ c.accessory=l.band?l.band==='cloth'?'Cloth headband':'Leaf forehead protector':Object.entries(was60).find(([,v])=>{const [s,i]=v.split(':');return l[s]===i})?.[0]||'None';
+ c.band28=0;l.acc=c.accessory;c.look60=l;return l
+}
+function wear60(c,key){const g=byGear60.get(key);if(!g||!has60(c,key)||lock60(c,key))return false;const on=worn60(c)[g.slot]===g.id;set60(c,{[g.slot]:on?'':g.id});return true}
+function buy60(c,key,way={}){
+ const g=byGear60.get(key);if(!g||has60(c,key)||lock60(c,key)||c.money<g.price||c.loc>=5)return false;
+ c.money-=g.price;(c.own60??=[]).push(key);set60(c,{[g.slot]:g.id,...(g.slot==='band'?way:{})});return true
+}
+function begin60(c,look){ // a life begins in what was picked before birth. The plate itself waits for graduation.
+ const l={...look},own=c.own60??=[];delete l.acc;
+ for(const [s] of slots60)if(s!=='band'&&l[s]&&byGear60.get(s+':'+l[s])?.price&&!own.includes(s+':'+l[s]))own.push(s+':'+l[s]);
+ if(l.band&&l.band!=='cloth'&&student60(c)){c.band60={at:l.at,tone:l.tone};delete l.band}
+ c.look60=null;c.accessory='None';c.band28=0;set60(c,l)
+}
+function inherit60(from,to){ // the next player starts in what they had on, and a parent keeps what you wore
+ const l=worn60(from);to.look60={...l,acc:to.accessory};to.own60=slots60.filter(([s])=>l[s]&&byGear60.get(s+':'+l[s])?.price).map(([s])=>s+':'+l[s]);return to
+}
+function award60(c,quiet){ // graduation: the headband of the village, tied the way it was chosen
+ const key='band:'+plate60(c),own=c.own60??=[],w=c.band60||{};if(own.includes(key))return;own.push(key);
+ if(!worn60(c).band)set60(c,{band:plate60(c),at:w.at||'brow',tone:w.tone||0});delete c.band60;
+ if(!quiet)log('The headband of '+villages[c.home??0]+' is yours. Wear it your way in the Bag: Clothes · Accessories.')
+}
+function dressed60(c,look){ // put a saved outfit back on, as far as it is still owned
+ const l={};for(const [s] of slots60)l[s]=look[s]&&has60(c,s+':'+look[s])&&!lock60(c,s+':'+look[s])?look[s]:'';
+ if(l.band)Object.assign(l,{at:look.at,tone:look.tone,cut:look.cut});set60(c,l)
+}
+// A restored file may only hold pieces that exist. Anything else is left out, the life itself stays whole.
+function check60(c){
+ if(c.own60!=null)c.own60=Array.isArray(c.own60)?[...new Set(c.own60)].filter(k=>byGear60.has(k)):[];
+ if(c.band60!=null)c.band60=typeof c.band60==='object'?{at:spots60.some(([k])=>k===c.band60.at)?c.band60.at:'brow',tone:tones60[c.band60.tone]?+c.band60.tone:0}:undefined;
+ for(const p of [c,...(c.people||[])])if(p?.look60!=null){
+  const l=p.look60;if(typeof l!=='object'||Array.isArray(l)){delete p.look60;continue}
+  const n={};for(const [s] of slots60)if(byGear60.has(s+':'+l[s])||s==='band'&&l[s]==='home')n[s]=l[s];
+  if(n.band){n.at=spots60.some(([k])=>k===l.at)?l.at:'brow';n.tone=tones60[l.tone]?+l.tone:0;n.cut=!!l.cut}n.acc=typeof l.acc==='string'?l.acc:p.accessory;p.look60=n
+ }
+}
+
+
 // views/models.js
 function ageStage(age){return age<13?"child":age<18?"teen":age<60?"adult":"elder"}
 
@@ -5968,9 +6284,10 @@ function sprite(c,age=c.age??6,part="full"){
  const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
  const ink='#100914',wine='#321523',cream='#ffe0bb',steel='#b2afbc',white='#fff5f4',gold='#e8b365';
  const skin=c.skin,shade=mix(skin,'#762531',.38),edge=mix(skin,wine,.57),glow=mix(skin,cream,.53),spark=mix(skin,white,.63);
- const fem=c.gender==='female',acc=c.accessory,style13=c.hairIndex||0,idx=([1,6,2,11,7,4,1,6,2,11,4,7][style13-15]??([5,7,9,4,10,8,12,11,7,4,9][style13-27]??(typeof lore34HairStart!=='undefined'&&style13>=lore34HairStart?lore34HairBasis[style13-lore34HairStart]??0:style13)));
+ // v0.60 What is worn, slot by slot. A hat that covers the crown also hides the hair above it.
+ const L60=worn60(c),acc=['kasa','redkasa','kage','hood','beanie','helm','wrap'].includes(L60.hat)||L60.band&&L60.at==='bandana'?'Kasa hat':'None',fem=c.gender==='female',style13=c.hairIndex||0,idx=([1,6,2,11,7,4,1,6,2,11,4,7][style13-15]??([5,7,9,4,10,8,12,11,7,4,9][style13-27]??(typeof lore34HairStart!=='undefined'&&style13>=lore34HairStart?lore34HairBasis[style13-lore34HairStart]??0:style13)));
  // v0.57 In scenes and fights the head is this same front view, turned a little. Face, hair and headgear stay on their own sheets so hair can swing.
- const turned=part==='three'||part==='fight',body=surface(52,80),rear=surface(52,80),sheets57=[];let head=surface(52,80),tie57=null;sheets57.push({kind:'face',s:head});
+ const turned=part==='three'||part==='fight',body=surface(52,80),rear=surface(52,80),sheets57=[];let head=surface(52,80),tie57=null,neck60At=false;sheets57.push({kind:'face',s:head});
  let g,flip=false;
  function plane(s){g=s.getContext('2d');g.setTransform(1,0,0,1,11,16)}
  function box(x,y,w,h,color){g.fillStyle=color;g.fillRect(flip?30-x-w:x,y,w,h)}
@@ -5987,7 +6304,9 @@ function sprite(c,age=c.age??6,part="full"){
  const pants=c.pants54?c.pants54:bottomStyles[b]?.studio41&&typeof studioColor41==='function'&&studioColor41(c.pants41)?c.pants41:b?bottomStyles[b].base:'#332539',pD=mix(pants,ink,.42),pL=mix(pants,'#ccb3be',.18),pT=bottomStyles[b].trim;
  const belt=uniform?'#253143':c.sash||'#752038',knot=mix(belt,ink,.42),silk=mix(belt,'#ff9391',.29);
  // v0.59 Clothes come from the wardrobe (views/cloth59.js): the same garment here, in fights and in films.
- const W=wear59(c,{t,b,cloth,trim,dark,lit,pants,pD,pL,pT,belt,knot,silk,skin,shade,fem,crest:c.family==='Uchiha'||c.clan==='Uchiha'});
+ const W=wear59(c,{t,b,cloth,trim,dark,lit,pants,pD,pL,pT,belt,knot,silk,skin,shade,fem,on:L60,crest:c.family==='Uchiha'||c.clan==='Uchiha'});
+const load60=L60.back&&!turned?surface(52,80):null,atBody60=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x)+15,Math.round(y)+60,Math.round(w),Math.round(h))};
+ if(load60){plane(load60);back60(pen59(atBody60),W,L60,{hip:-21,lean:0},{still:true,front:true});W.carried=true}
  plane(body);front59((x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x)+15,Math.round(y)+60,Math.round(w),Math.round(h))},W,part==='rearView');
  const iris=iris23(c),I=mix(iris,ink,.4),H=mix(iris,white,.34);
  const shapes={
@@ -6009,6 +6328,7 @@ function sprite(c,age=c.age??6,part="full"){
  Happy:'......./..###../.#####./##...##/#.....#'};
  const browRows={Soft:[1,0,0,0,1,1],Straight:[1,1,1,1,1,1],Angled:[0,0,0,1,1,2],Heavy:[0,0,0,1,1,1],Thin:[0,0,1,1,2],Furrowed:[0,0,1,1,2,3],Arched:[1,0,0,1,2,2],Relaxed:[2,1,1,1,0,0],Worried:[2,2,1,1,0,0]};
  const mouths={Neutral:'.eee..',Smile:'e...e./.eee..',Frown:'.eee../e...e.',Smirk:'....e./.eee..',Open:'..ee../.e##e./..rr..',Grin:'ewwwwe/.eeee.',Shout:'.####./#wwww#/#rrrr#/.####.',Grit:'.####./#wwww#/.####.',Talk:'.####./.#rr#./..##..',Laugh:'#wwww#/#rrrr#/.####.'};
+ const K60={skin,box,dot,line,stamp,both,band,plate,ink,shade,W,o:turned?2:0,home:plate60(c),clear(y,deep=0){const rim=()=>{g.clearRect(-11,-16,13,16+deep);g.clearRect(28,-16,13,16+deep)};for(const q of sheets57)if(q.kind==='hair'){plane(q.s);g.clearRect(-11,-16,52,16+y);if(deep)rim()}if(!turned){plane(head);g.clearRect(-11,-16,52,17);g.clearRect(-11,0,12,deep||y);g.clearRect(29,0,12,deep||y)}plane(rear);g.clearRect(-11,-16,52,16+y);if(deep)g.clearRect(-11,-16,52,96);plane(head)}};
  // One face. A mood swaps the brow, the lids or the mouth for a moment; everything else is the person’s own.
  // A mood that ends in ~ is the same expression with the eyes shut: a blink in the middle of a smile.
  function visage57(mood=''){
@@ -6042,15 +6362,10 @@ function sprite(c,age=c.age??6,part="full"){
  if(c.mark23===2)both(()=>{line('#a62e3f',5,19,8,21,10,20);dot(6,21,'#d34d42')});
  if(c.mark23===3)stamp(13,12,'.vv./vwwv/.vv.',{v:'#714b86',w:'#c185dc'});
  if(c.mark23===4)both(()=>{line('#393359',6,19,8,19,7,21);dot(9,20,'#413459')});
- if(c.mark23===1||acc==="Scar"){line("#873541",22,19,18,23)}
- if(acc==="Cheek markings")both(()=>{line('#ad2947',5,18,8,20);line('#ad2947',6,20,8,21)});
+ if(c.mark23===1){line("#873541",22,19,18,23)}
+ paint60(K60,L60);eyes60(K60,L60);
  if(turned)g.restore();
- if(acc.endsWith('mask')){[9,8,7,5,5].forEach((w,i)=>{band(20+i,w,ink);band(20+i,w-1,acc==='Face mask'?dark:knot)});line(lit,7,20,14,21,22,20);if(acc==='Half mask')for(let x of [12,14,16])box(x,21,1,3,steel)}
- if(['Goggles','Round glasses'].includes(acc)){
- if(turned){g.save();g.beginPath();g.rect(3,-16,24,60);g.clip();g.translate(2,0)}
- box(13,16,4,1,ink);both(()=>{stamp(4,13,'..######./.#......#/#.......#/#.......#/#.......#/.#......#/..######.',{'#':ink});if(acc==='Goggles'){plate(4,14,10,6,'#4d647b',steel,'#28304d');line(white,6,17,8,15);dot(11,16,steel)}});
- if(turned)g.restore()
- }
+ mask60({...K60,iris},L60,turned?2:0);
  }
  plane(head);visage57();layer('hair');
  // Each haircut has a crown, a fringe and optionally a layer behind the ears.
@@ -6119,17 +6434,8 @@ function sprite(c,age=c.age??6,part="full"){
  if(style13===25){both(()=>{for(let i=0;i<3;i++)tuft(3+i*4,-6-i*2,'#....../##...../#m##.../#lmm##./#llmmm#/dmmmmmm/dmmmmmm/#dmmmmm/.#dmmmm/..#dmmm')})}
  if(style13===26){plane(rear);for(let i=0;i<10;i++){ball(1+i%2,8+i*4,[2,4,4,3,2]);box(0,9+i*4,3,1,light)}box(0,46,4,2,belt);plane(head);line(light,5,6,13,3,19,3)}
  layer('gear');
- if(c.band28&&acc!=='Kasa hat'||acc==='Cloth headband'||acc.includes('forehead protector')){
- const plain=acc==='Cloth headband'||c.band28===1;
- const high=c.band28===3?5:7,o=turned?2:0;tie57=plain?[belt,silk,ink]:[cloth,lit,ink];
- plate(2,high,26,5,plain?belt:cloth,plain?silk:lit,dark);
- if(c.band28===3){line(ink,2,11,27,6);line(silk,3,10,27,5)}
- if(!plain){plate(9+o,high-1,12,6,steel,white,'#786e86');dot(11+o,high+2,ink);dot(18+o,high+2,ink);line(ink,13+o,high+2,15+o,high,16+o,high+1,14+o,high+3)}
- }
- if(acc==='Kasa hat'){for(let i=0;i<16;i++){const w=2+Math.floor(i*1.3);band(i-8,w,ink);band(i-8,w-2,i%3?'#c58a4e':'#ab633d');for(let j=-2;j<=2;j++)dot(15+Math.round(j*i*.52),i-8,'#864832')}for(const q of sheets57){plane(q.s);g.clearRect(-10,-16,50,7)}band(8,21,ink);band(7,20,gold)}
- if(c.guest23===0)both(()=>{for(let j=0;j<3;j++)line('#613629',6+j,18+j,9+j,19+j)});
- if(c.guest23===14){for(let y=1;y<=24;y++){let w=Math.floor(Math.sqrt(144-(y-12)**2)*.9);band(y,w+1,ink);band(y,w,'#e47625')};for(let n=0;n<74;n++)dot(Math.round(16+n*.125*Math.cos(n*.21)),Math.round(13+n*.13*Math.sin(n*.21)),'#693120');box(17,13,4,4,ink);dot(19,14,'#ff2e2b')}
- {const n=c.kit22?.worn?.Head;if(n){const col=c.front25?.dyed?.[n]||'#657889',v=mix(col,white,.38),d=mix(col,ink,.38);layer('gear');plate(2,7,26,5,col,v,d);plate(9+(turned?2:0),7,12,5,steel,white,ink)}}
+ {const soft=['wrap','beanie','hood','happuri'].includes(L60.hat);if(soft)hat60(K60,L60,K60.o);const r=band60(K60,L60,K60.o);if(r){tie57=r.cols;neck60At=!!r.neck}else if(L60.hat==='wrap')tie57=['#eadfc8','#fff8e8',ink];if(!soft)hat60(K60,L60,K60.o)}
+ {const n=c.kit22?.worn?.Head;if(n&&!L60.hat&&!(L60.band&&['brow','high','tilt','bandana'].includes(L60.at))){const col=c.front25?.dyed?.[n]||'#657889',v=mix(col,white,.38),d=mix(col,ink,.38);layer('gear');plate(2,7,26,5,col,v,d);plate(9+(turned?2:0),7,12,5,steel,white,ink)}}
  if(part!=='rearView'){layer('gear');collar59(box,W)}
  layer('hair');
  if(style13===35){
@@ -6144,8 +6450,6 @@ function sprite(c,age=c.age??6,part="full"){
   if([2,4,7].includes(j))both(()=>{ball(3,-4,[2,4,5,5,4,3,2]);box(1,1,6,2,gold)})
  }
  layer('gear');
- if(acc.endsWith('lacquer visor')){plate(3,10,24,6,cloth25[accessoryNames.indexOf(acc)%12],steel,ink);box(5,13,20,1,lit)}
- if(acc.endsWith('braided cords'))both(()=>{let n=accessoryNames.indexOf(acc)%12;for(let y=11;y<25;y+=2)box(3+y%4, y,3,3,y%4?cloth25[n]:gold)});
  if(typeof lore34HairStart!=='undefined'&&style13>=lore34HairStart&&idx&&acc!=='Kasa hat'){
   const j=style13-lore34HairStart;layer('hair');
   for(let i=0;i<3+j%4;i++)line(i%2?light:low,5+i*3,2+(j+i)%4,9+i*3,6+(j+i)%3);
@@ -6157,7 +6461,9 @@ function sprite(c,age=c.age??6,part="full"){
   plane(head);
   for(let y=-1;y<24;y++){let w=[5,7,9,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,10,9,8,7,5,5][y+1];band(y,w+1,ink);band(y,w,idx?low:shade);band(y,w-1,idx?hair:skin)}
   if(idx){both(()=>{line(light,6,4,9,1,12,2);line(low,5,9,8,13,9,18);line(light,9,6,12,10,13,14)});if([7,8,9,10,12].includes(idx))for(let y=16;y<32;y++){band(y,9,ink);band(y,8,low);band(y,6,hair);line(light,10,y,10,y)}}
-  if(c.band28||acc.includes('headband')||acc.includes('protector')){band(8,11,ink);band(9,10,belt);box(10,10,5,3,knot)}
+  if(L60.band&&['brow','high','tilt'].includes(L60.at)){const [q]=tone60(L60,W);band(8,11,ink);band(9,10,q);box(10,10,5,3,ink)}
+  if(whole60.has(L60.mask)){band(13,11,ink);band(14,11,'#5a3640')}
+  if(L60.band&&L60.at==='bandana')band60({...K60,rear:true},L60,0);if(L60.hat)hat60({...K60,rear:true},{hat:L60.hat},0);
   plane(head)
  }
  // New articulated silhouettes are drawn on the existing head, rear hair and body planes.
@@ -6170,12 +6476,12 @@ function sprite(c,age=c.age??6,part="full"){
   if(shape==='braids'||shape==='mantle'){plane(rear);both(()=>{for(let y=12;y<37;y++){const x=shape==='braids'?3+(y%4>1?1:0):1+Math.floor((y-12)/7);const w=shape==='braids'?4:8-Math.floor((y-12)/8);box(x,y,w+2,1,ink);box(x+1,y,w,1,y%4?hair:low);dot(x+1,y,light)}});plane(head)}
  }
  if(turned){
-  if(acc==='Earrings'||acc==='Ear wraps'){layer('gear');if(acc==='Earrings'){dot(2,19,gold);box(2,20,1,3,steel);box(1,22,3,2,gold);dot(2,22,cream)}else{box(1,15,3,4,steel);box(1,16,3,1,white);box(1,18,3,1,'#766579')}}
+  if(L60.ears){layer('gear');ears60(K60,L60,f=>f())}
   // One flat copy for cards and thumbnails. The sheets are for anything that moves.
   const flat=surface(52,80),fg=flat.getContext('2d');for(const q of sheets57)fg.drawImage(q.s,0,0);head=flat
  }
- if(turned)return {sheets57,tie57,mood57(m){const keep=head;head=surface(52,80);plane(head);visage57(m);const out=head;head=keep;return out},wear59:W,scarf59:W.scarf,head,rear,body,ink,skin,shade,cloth,lit,dark,pants,pL,pD,belt,silk,steel,short:Math.round((18-Math.min(age,18))*.4)};
- if(acc==='Earrings'||acc==='Ear wraps')both(()=>{if(acc==='Earrings'){dot(2,19,gold);box(2,20,1,3,steel);box(1,22,3,2,gold);dot(2,22,cream)}else{box(1,15,3,4,steel);box(1,16,3,1,white);box(1,18,3,1,'#766579')}});
+ if(turned)return {sheets57,tie57,tieNeck:neck60At,mood57(m){const keep=head;head=surface(52,80);plane(head);visage57(m);const out=head;head=keep;return out},wear59:W,scarf59:W.scarf,head,rear,body,ink,skin,shade,cloth,lit,dark,pants,pL,pD,belt,silk,steel,short:Math.round((18-Math.min(age,18))*.4)};
+ if(L60.ears)ears60(K60,L60,both);
  const out=surface(256,400),p=out.getContext('2d');p.imageSmoothingEnabled=false;
  const maturity=Math.min(18,age)/18;
  const width=Math.round(236+(.5-maturity)*-22+(c.build-50)*.84-(fem?12:0));
@@ -6184,12 +6490,13 @@ function sprite(c,age=c.age??6,part="full"){
  const neck=394-height,headW=fem?238:244;
  const put=(s,w,h,y,offset=0)=>p.drawImage(s,0,offset,52,80-offset,128-Math.floor(w/2),y,w,h);
  if(part==='eyes'){out.width=184;out.height=88;p.imageSmoothingEnabled=false;p.drawImage(head,14,25,24,12,0,0,184,88)}
- else if(part==='face'){out.height=230;p.imageSmoothingEnabled=false;put(rear,256,394,0);put(body,256,394,0);put(head,256,394,0)}
+ else if(part==='face'){out.height=230;p.imageSmoothingEnabled=false;if(load60)put(load60,256,394,0);put(rear,256,394,0);put(body,256,394,0);put(head,256,394,0)}
  else if(part==='top'||part==='bottom'){out.height=186;p.imageSmoothingEnabled=false;p.drawImage(body,9,part==='top'?39:52,34,25,0,0,256,186)}
  else{
  const rearDraw=()=>put(rear,headW,376,neck-188),bodyDraw=()=>put(body,width,Math.round(height*40/37),neck,40),headDraw=()=>put(head,headW,376,neck-188);
- if(part!=='bodyOnly'&&part!=='headOnly')rearDraw();
- if(part!=='rearOnly'&&part!=='headOnly')bodyDraw();
+ const rows=Math.round(height*40/37)/40,loadDraw=()=>load60&&put(load60,width,Math.round(rows*80),Math.round(neck-rows*40));
+ if(part!=='bodyOnly'&&part!=='headOnly'){if(part!=='rearView')loadDraw();rearDraw()}
+ if(part!=='rearOnly'&&part!=='headOnly')bodyDraw();if(part==='rearView')loadDraw();
  if(part!=='rearOnly'&&part!=='bodyOnly')headDraw()
  }
  return out
@@ -6323,7 +6630,7 @@ function wear59(c,p){
  if(w.kind==='anbu')w.under=p.cloth; // the dark suit under the plate is the garment
  w.sash=['kimono','tunic','mantle','binds','shirt'].includes(w.kind);
  return Object.assign(w,p,{ink:I,underD:grade59(w.under,I,.45),underL:grade59(w.under,'#dbc5d4',.2),legs:w.kind==='suit'?'warm':legs,chest:plate(tint(k.Chest)),armN:plate(tint(k.Arms)),armF:plate(tint(k.ArmsR||k.Arms)),legN:plate(tint(k.Legs)),legF:plate(tint(k.LegsR||k.Legs)),
-  p:w.kind==='suit'?p.cloth:p.pants,pD:w.kind==='suit'?p.dark:p.pD,pL:w.kind==='suit'?p.lit:p.pL,pT:w.kind==='suit'?p.trim:p.pT||'#8a8fa3',scarf:w.x.has('scarf')||c.accessory==='Neck scarf'?[p.belt,p.silk,p.knot]:null})
+  p:w.kind==='suit'?p.cloth:p.pants,pD:w.kind==='suit'?p.dark:p.pD,pL:w.kind==='suit'?p.lit:p.pL,pT:w.kind==='suit'?p.trim:p.pT||'#8a8fa3',scarf:scarves60[p.on?.neck]?.(p)||(w.x.has('scarf')?[p.belt,p.silk,p.knot]:null)})
 }
 // R draws one block in figure space. B is a limb: outline, body, a lit edge and a shaded edge.
 function pen59(R){
@@ -6374,6 +6681,7 @@ function torso59(P,W,rear=false){
  if(x.has('fur')){R(-9,-18,18,5,ink);for(let i=-8;i<8;i++)R(i,-17+(i&1),1,3-(i&1),i&1?'#d8cfc4':'#fbf6ec')}
  if(x.has('hood')){R(-9,-18,18,4,ink);R(-8,-17,16,3,d);R(-8,-17,16,1,c)}
  if(W.chest){const q=W.chest;R(-8,-14,16,13,ink);R(-7,-13,14,11,q.c);R(-7,-13,14,1,q.l);R(-7,-13,2,11,q.d);for(const y of [-9,-5])R(-7,y,14,1,q.d);R(-1,-13,2,11,q.d);R(-5,-16,3,4,q.c);R(2,-16,3,4,q.c)}
+ if(W.on)neck60(P,W,W.on);
  if(W.scarf){const [a,b,e]=W.scarf;R(-9,-19,18,7,ink);R(-8,-18,16,5,a);R(-8,-18,16,1,b);R(-8,-14,16,1,e);R(-5,-16,8,1,e)}
 }
 function chestPic59(W,rear=false){
@@ -6381,7 +6689,8 @@ function chestPic59(W,rear=false){
  torso59(pen59((x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x)+24,Math.round(y)+30,Math.round(w),Math.round(h))}),W,rear);return W[k]=v
 }
 /* ---- Cloth that hangs. lag is how far the hair is trailing, so cloth and hair answer the same movement. ---- */
-function hang59(P,W,J,m,part){
+function hang59(P,W,J,m,part){if(part==='cape'&&W.on&&!W.carried)back60(P,W,W.on,J,m);drape59(P,W,J,m,part);if(part==='front'&&W.on)waist60(P,W,W.on,J,m)}
+function drape59(P,W,J,m,part){
  const {R}=P,{ink,cloth:c,dark:d,lit:l,trim:t,x}=W,h=J.hip,lean=J.lean*.55,lag=m.still?0:m.lag||0;
  const sway=(k,n,s=1)=>lag*s*Math.pow(k/n,1.5)+(m.still?0:Math.sin((m.time||0)*3.1+k*.42)*k*.06*s);
  if(part==='cape'){if(!W.cape)return;const q=W.cape,lo=grade59(q,ink,.45),hi=grade59(q,'#ffe0bb',.22);for(let k=0;k<33;k++){const y=h-15+k,a=8+Math.min(6,k*.3),s=Math.round(J.lean*(1-k/33)+sway(k,33,1.25));R(s-a-1,y,a*2+2,1,ink);R(s-a,y,a*2,1,lo);R(s-a,y,3,1,q);R(s+a-3,y,3,1,q);if(k===31)R(s-a,y,a*2,1,hi)}return}
@@ -6427,6 +6736,7 @@ function leg59(P,W,root,mid,end,{high=false,front=false,near=true}={}){
  else{B(root,mid,7,p,l,d);B(mid,end,5,d,l,0);if(k==='wrap')for(const f of [.25,.5,.75])ring(f,5,wrap)}
  const plate=guard||(k==='guard'?{c:t,l:grade59(t,'#ffffff',.4),d:grade59(t,ink,.45)}:null);
  if(plate){const a=at59(mid,end,.18),b=at59(mid,end,.78);B(a,b,5,plate.c,plate.l,plate.d);const [x,y]=a;R(x-3,y-3,7,5,ink);R(x-2,y-2,5,3,plate.l)}
+ if(W.on)legs60(P,W,W.on,root,mid,end,near);
  const [a,b]=end,boot=['guard','tabi','cargo'].includes(k)||!!guard,sole=boot?'#15121f':d,top=boot?'#34304a':l;
  if(high){R(a-2,b-7,7,12,ink);R(a,b-6,4,10,top);R(a,b-6,4,3,boot?top:skin);return}
  if(front){R(a-4,b,8,6,ink);R(a-3,b+1,6,3,boot?top:skin);if(!boot){R(a-3,b+1,6,1,top);R(a-1,b+1,2,3,top)}R(a-3,b+4,6,1,sole);return}
@@ -6453,14 +6763,16 @@ function arm59(P,W,root,mid,end,{near=true,m={}}={}){
  if(W.kind==='mantle'){for(let i=0;i<9;i++){const q=5+(i>>2);R(rx-q,ry-4+i,q*2,1,ink);R(rx-q+1,ry-4+i,q*2-2,1,i<2?l:c)}for(let i=-5;i<5;i++)R(rx+i,ry+4+(i&1),1,1,t)}
  if(x.has('pads')||x.has('pad1')&&near)for(let i=0;i<3;i++){R(rx-6,ry-5+i*3,12,5,ink);R(rx-5,ry-4+i*3,10,3,i%2?d:c);R(rx-5,ry-4+i*3,10,1,l);R(rx+2,ry-3+i*3,1,1,'#e8b365')}
  const [a,b]=end;R(a-3,b-3,7,7,ink);if(x.has('glove')){R(a-2,b-2,5,5,'#2b2739');R(a+1,b-1,2,3,skin);R(a-2,b-2,4,1,'#4d4664')}else{R(a-2,b-2,5,5,skin);R(a-2,b+1,4,2,shade);R(a-2,b-2,4,1,hi)}
+ if(W.on)arms60(P,W,W.on,root,mid,end,near,m)
 }
 /* ---- The same clothes, standing in front of a mirror ---- */
 function front59(R,W,rear=false){
- const P=pen59(R),M=pen59((x,y,w,h,c)=>R(-x-w,y,w,h,c)),still={still:true},J={hip:-21,lean:0,rear:{mid:[-5,-12]},lead:{mid:[5,-12]}};
- hang59(P,W,J,still,'cape');hang59(P,W,J,still,'back');
+ const P=pen59(R),M=pen59((x,y,w,h,c)=>R(-x-w,y,w,h,c)),still={still:true,front:true},J={hip:-21,lean:0,rear:{mid:[-5,-12]},lead:{mid:[5,-12]}};
+ if(!rear)hang59(P,W,J,still,'cape');hang59(P,W,J,still,'back');
  for(const [q,near] of [[M,false],[P,true]])leg59(q,W,[-4,-20],[-5,-12],[-5,-6],{front:true,near});
  torso59(pen59((x,y,w,h,c)=>R(x,y-21,w,h,c)),W,rear);hang59(P,W,J,still,'front');
- for(const [q,near] of [[M,false],[P,true]])arm59(q,W,[-9,-32],[-12,-25],[-12,-18],{near,m:still})
+ for(const [q,near] of [[M,false],[P,true]])arm59(q,W,[-9,-32],[-12,-25],[-12,-18],{near,m:still});
+ if(rear)hang59(P,W,J,still,'cape') // from behind, the cloak and the load are in front
 }
 // A tall collar stands in front of the chin. The mouth stays free.
 function collar59(box,W){
@@ -6479,8 +6791,231 @@ const live59=(()=>{
   }
   on=requestAnimationFrame(loop)
  }
- return model=>{const v=document.createElement('canvas');v.className='live59';v.width=264;v.height=264;v.setAttribute('role','img');v.setAttribute('aria-label','Your outfit in motion');v.look=sprite(model,Math.max(8,model.age),'three');v.from=performance.now();all.add(v);if(!on)on=requestAnimationFrame(loop);return v}
+ const start=v=>{all.add(v);if(!on)on=requestAnimationFrame(loop);return v};
+ return Object.assign(model=>{const v=document.createElement('canvas');v.className='live59';v.width=264;v.height=264;v.setAttribute('role','img');v.setAttribute('aria-label','Your outfit in motion');v.look=sprite(model,Math.max(8,model.age),'three');v.from=performance.now();return start(v)},{again:start})
 })();
+
+
+// views/gear60.js
+// v0.60 How accessories are drawn. Head pieces use the sprite grid of models.js (face 4..25, eyes on rows 15-19, mouth on 21-23).
+// Body pieces use the figure space of cloth59.js, so they are the same in the mirror, in a fight and in a film.
+// K is the set of drawing helpers of the head that is being painted. o is how far a turned face has moved.
+const ink60='#100914',gauze60=['#eadfc8','#c9b797','#a3906f'],steel60=['#b2afbc','#fff5f4','#786e86'],face60=[5,7,9,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,10,9,8,7,5,4];
+const tone60=(l,W)=>{const c=tones60[l.tone||0]?.[1]||(l.tone===1?W.belt:W.cloth);return [c,grade59(c,'#dbc5d4',.22),grade59(c,ink60,.46)]};
+function emblem60(box,x,y,id,cut){ // the steel plate with its engraving, 12 x 6
+ box(x,y,12,6,ink60);box(x+1,y+1,10,4,steel60[0]);box(x+1,y+1,10,1,steel60[1]);box(x+1,y+4,10,1,steel60[2]);
+ (plates60[id]||'').split('/').forEach((r,j)=>[...r].forEach((k,i)=>{if(k==='#'&&i<10)box(x+1+i,y+1+j,1,1,'#2b2536')}));if(cut){box(x+1,y+3,10,1,'#fff');box(x+1,y+2,4,1,'#5b5468');box(x+7,y+4,4,1,'#5b5468')}
+}
+/* ---- On the face: under the hair, moves with the features ---- */
+function paint60(K,l){
+ const {box,dot,line,stamp,both,ink,shade}=K,red='#b02a38',far=(fn)=>fn();
+ switch(l.face){
+  case 'scar':line('#873541',22,19,18,23);break;
+  case 'eyescar':line('#873541',19,11,21,22);line('#c9787a',20,11,22,22);break;
+  case 'cross':line('#873541',5,18,11,23);line('#873541',11,18,6,23);break;
+  case 'cheeks':both(()=>{line(red,5,18,8,20);line(red,6,20,8,21)});break;
+  case 'whiskers':both(()=>{for(const [x,y,w] of [[3,18,3],[5,20,3],[7,22,2]])box(x,y,w,1,'#7a4630')});break;
+  case 'fangs':both(()=>stamp(6,19,'rrr/.rr/.r.',{r:red}));break;
+  case 'tears':both(()=>{box(9,19,1,5,red);box(8,20,1,2,red)});break;
+  case 'stage':both(()=>{stamp(5,18,'pp...p/.ppppp/..p.p.',{p:'#5f3f86'});line('#5f3f86',7,10,9,13)});box(14,20,2,1,'#5f3f86');stamp(14,8,'p./pp/p.',{p:'#5f3f86'});break;
+  case 'rings':both(()=>{const k='#1f1726';box(4,11,9,4,K.skin);box(7,15,6,1,k);box(6,16,1,3,k);box(7,19,6,1,k);box(13,16,1,3,k);box(5,17,1,1,'#7a5560');box(8,20,4,1,'#7a5560');box(7,14,5,1,'#7a5560')});break;
+  case 'shadow':both(()=>{const k='#7b3f96';box(7,15,6,1,k);box(13,16,1,4,k);box(12,20,1,1,k);box(6,16,1,1,k)});break;
+  case 'liner':both(()=>{box(7,20,6,1,red);box(5,18,2,1,red);box(6,19,1,1,red);box(4,17,1,1,red)});break;
+  case 'plum':both(()=>box(5,20,3,2,'#84479c'));break;
+  case 'curse':for(const [x,y] of [[20,18],[21,16],[19,20],[22,20],[23,17],[20,22],[21,14],[22,12]])stamp(x,y,'.k/kk',{k:'#2b1c33'});break;
+  case 'stitches':both(()=>{line('#8a4a50',4,20,9,22);for(const [x,y] of [[5,19],[5,21],[7,20],[7,22]])box(x,y,1,1,'#2b1c28')});break;
+  case 'war':both(()=>{box(5,19,5,1,'#26232e');box(6,21,4,1,'#26232e')});box(13,12,3,1,'#26232e');break;
+  case 'freckles':both(()=>{for(const [x,y] of [[6,20],[8,19],[10,20],[7,21],[11,19]])dot(x,y,shade)});break;
+  case 'blush':both(()=>{box(6,19,4,2,'#e08a86');box(7,19,2,1,'#f2b0a6')});break;
+  case 'mole':dot(20,20,ink);break
+ }
+}
+function eyes60(K,l){
+ const {box,dot,line,both,stamp,plate,W}=K;
+ const lens=(rows,pal)=>both(()=>stamp(4,13,rows,pal)),strap=(c)=>{box(4,15,2,1,c);box(24,15,2,1,c)};
+ switch(l.eyes){
+  case 'round':box(13,16,4,1,ink60);lens('..######./.#......#/#.......#/#.......#/#.......#/.#......#/..######.',{'#':ink60});both(()=>dot(6,15,'#ffffff'));break;
+  case 'square':box(13,15,4,1,ink60);lens('#########/#.......#/#.......#/#.......#/#.......#/#########',{'#':'#3a2d4a'});both(()=>dot(6,15,'#ffffff'));break;
+  case 'shades':box(13,16,4,1,ink60);lens('..######./.#kkkkkk#/#kklkkkk#/#klkkkkk#/#kkkkkkk#/.#kkkkkk#/..######.',{'#':ink60,k:'#1d1a28',l:'#6b7a9c'});break;
+  case 'slim':box(13,16,4,1,ink60);lens('........./#########/#kklkkkk#/#klkkkkk#/.#######.',{'#':ink60,k:'#1d1a28',l:'#7f8db0'});break;
+  case 'goggles':strap('#2b2739');box(13,16,4,1,ink60);both(()=>{plate(4,13,10,7,'#e08a2c','#ffd08a','#8a4a1c');line('#fff6dc',6,17,8,14)});break;
+  case 'patch':line(ink60,2,9,18,13);line(ink60,24,12,27,9);stamp(16,13,'.#######./#kkkkkkk#/#kkkkkkk#/#kkkkkkk#/.#kkkkk#./..#####..',{'#':ink60,k:'#2b2739'});break;
+  case 'bandage':for(let y=6;y<20;y++){const x=14+Math.round((19-y)*.1);box(x,y,26-x,1,y%3===2?gauze60[1]:gauze60[0])}for(let y=6;y<12;y++)box(4,y,11,1,y%3===2?gauze60[1]:gauze60[0]);line(gauze60[2],14,12,25,19);break;
+  case 'blind':for(let y=14;y<20;y++)box(4,y,22,1,y===14?W.silk:y===19?W.knot:W.belt);line(W.knot,6,18,23,16);break;
+  case 'scope':plate(17,13,9,7,'#4a5568','#aab6ca','#232a38');box(19,15,5,3,'#63d0e0');dot(20,15,'#ffffff');box(25,11,2,5,ink60);break;
+  case 'visor':plate(4,13,22,6,'#8f2a38','#ff9a8a','#3d1018');box(6,15,18,1,'#ffd0c0');break
+ }
+}
+/* ---- Masks. whole: covers the face; otherwise from the nose down. ---- */
+const whole60=new Set(['dosu','tobi','war','fox','cat','dog','hawk','bear','monkey','boar','rabbit','hunter','hannya','skull','clay']);
+function mask60(K,l,o){
+ if(!l.mask)return;const {box,dot,line,stamp,both,W,iris}=K,s=o?1:0;
+ const shell=(c,hi,lo,from=1,to=24)=>{for(let y=from;y<=to;y++){const w=face60[y];box(15-w+s-1,y,w*2+2,1,ink60);box(15-w+s,y,w*2,1,c);box(15-w+s,y,y>17?2:3,1,lo);box(15+w+s-2,y,1,1,hi)}box(15-face60[to]+s,to,face60[to]*2,1,ink60);if(from>1)box(15-face60[from]+s,from,face60[from]*2,1,hi)};
+ const wraps=(from,to)=>{shell(gauze60[0],'#fbf4e4',gauze60[1],from,to);for(let y=from;y<to;y++){const w=face60[y];if(y%3===1)box(15-w+s,y,w*2,1,gauze60[1])}line(gauze60[2],7+s,to-2,22+s,from+1)};
+ const holes=(c='#1d1725',h=2)=>{for(const x of [7,18]){box(x+o-1,15,7,h+2,ink60);box(x+o,16,5,h,c)}box(10+o,16,2,h,iris);box(18+o+1,16,2,h,iris)};
+ const red='#c0303a',white=()=>shell('#f4f1ea','#ffffff','#cdc6ba');
+ switch(l.mask){
+  case 'cloth':shell(W.dark,W.lit,ink60,19);line(W.cloth,8+s,20,14+s,21,21+s,20);break;
+  case 'half':shell('#8f95a6','#dfe3ee','#5b6076',19);for(const x of [11,14,17])box(x+o,21,1,3,ink60);break;
+  case 'bandage':wraps(19,24);break;
+  case 'dosu':wraps(1,24);box(6+o,15,8,5,ink60);box(8+o,16,4,3,'#fff5f4');box(10+o,16,2,3,iris);break;
+  case 'medic':shell('#b9d6e0','#e8f6fa','#86a9b8',19);for(const y of [20,22])box(8+s,y,14,1,'#96b8c6');break;
+  case 'air':shell('#4b5060','#9aa2b6','#2a2d3a',19);for(const x of [5,19]){box(x+s,19,6,6,ink60);box(x+s+1,20,4,4,'#7d8498');box(x+s+2,21,2,2,ink60)}for(const y of [20,22])box(13+s,y,4,1,'#1b1d27');break;
+  case 'stitched':shell('#2b2833','#55506a','#17141d',19);both(()=>{line('#8b8698',6,22,11,21)});for(let i=0;i<5;i++)box(9+i*3+s,20,1,3,'#8b8698');break;
+  case 'jaw':shell('#9c7448','#d1a873','#6b4a2c',19);box(7+s,20,16,1,ink60);box(10+s,20,1,5,ink60);box(19+s,20,1,5,ink60);for(let i=0;i<4;i++)box(12+i*2+s,21,1,2,'#efe3c8');break;
+  case 'tobi':{shell('#ee7d22','#ffb566','#c05c1c');const cx=10+o,cy=17,seen=new Set();for(let a=.6;a<24;a+=.03){const r=2.4+a*.66,x=Math.round(cx+Math.cos(a)*r),y=Math.round(cy-Math.sin(a)*r);if(y>0&&y<24&&Math.abs(x+.5-15-s)<face60[y]&&!seen.has(x+','+y)){seen.add(x+','+y);dot(x,y,'#8a340c')}}box(cx-2,15,5,5,ink60);box(cx-1,16,3,3,'#3a0c12');box(cx,16,2,2,'#e0262e');dot(cx,16,'#ffc4b8');break}
+  case 'war':{shell('#e6e3ee','#ffffff','#b5b0c6');for(const r of [4,7.5,11,14.5,18])for(let a=0;a<6.28;a+=.05){const x=Math.round(14.5+s+Math.cos(a)*r),y=Math.round(9+Math.sin(a)*r);if(y>1&&y<24&&Math.abs(x-14.5-s)<face60[y]-.5)dot(x,y,'#8d87a8')}for(const [x,y] of [[13,4],[11,8],[16,8]]){box(x+s,y,2,2,'#4a4466')}box(6+o,15,7,4,ink60);box(8+o,16,4,2,'#e0262e');dot(9+o,16,ink60);box(17+o,15,7,4,ink60);box(18+o,16,4,2,'#b59be0');dot(20+o,16,'#5d4a86');break}
+  case 'fox':white();holes();both(()=>{for(let j=0;j<3;j++)line(red,5,20+j,9,19+j)});for(const x of [12,14,16])box(x+s,7,1,4,red);box(13+o,20,3,2,red);line(ink60,11+o,22,14+o,23,18+o,22);break;
+  case 'cat':white();holes();both(()=>{line('#3f8f86',5,20,9,20);line('#3f8f86',5,22,9,21)});both(()=>line('#3f8f86',8,11,11,13));box(13+o,20,3,1,'#d8687a');line(ink60,12+o,22,14+o,21,17+o,22);break;
+  case 'dog':white();holes();both(()=>{box(8,19,2,4,red)});stamp(12+o,19,'.###./#####/.###.',{'#':'#2b2230'});line(ink60,14+o,22,14+o,23);break;
+  case 'hawk':white();holes();both(()=>{line('#7a4a2a',5,13,12,15);line('#7a4a2a',5,11,11,13)});stamp(12+o,18,'.yyy./yyyyy/yyyyy/.yyy./..y..',{y:'#e0a63a'});line('#8a5a1c',12+o,20,16+o,20);break;
+  case 'bear':white();holes();stamp(11+o,18,'.ddddd./ddkkkdd/ddddddd/.ddddd.',{d:'#c9b9a2',k:'#2b2230'});both(()=>box(5,20,3,1,'#4a6fa0'));break;
+  case 'monkey':shell('#f4f1ea','#ffffff','#cdc6ba');both(()=>{box(6,12,7,2,red);box(5,14,1,7,red);box(6,20,6,1,red)});holes();box(12+o,20,2,1,ink60);box(15+o,20,2,1,ink60);line(red,10+o,22,18+o,22);break;
+  case 'boar':white();holes();stamp(11+o,18,'.ddddd./ddkdkdd/.ddddd.',{d:'#b58a7c',k:'#2b2230'});both(()=>stamp(8,20,'w./ww/.w',{w:'#fff6dc'}));both(()=>line('#6b4a3a',6,11,11,13));break;
+  case 'rabbit':white();holes('#3a1420');stamp(13+o,20,'ppp/.p.',{p:'#e58a9a'});box(13+o,22,1,2,'#ffffff');box(15+o,22,1,2,'#ffffff');both(()=>line(red,5,21,8,22));break;
+  case 'hunter':white();holes();for(let x=6;x<24;x++)dot(x+s,20+Math.round(Math.sin(x*.8)*1.2),red);for(const x of [11,14,17])stamp(x+s,6,'#./.#/#.',{'#':'#4a6fa0'});break;
+  case 'oni':shell('#b5322e','#ef7a5a','#6f1716',19);line(ink60,9+o,21,14+o,22,20+o,21);both(()=>stamp(9,20,'w./ww/w.',{w:'#fff6dc'}));box(13+o,19,3,1,'#6f1716');break;
+  case 'hannya':shell('#e9dcc4','#fff6e0','#bfa988');both(()=>line(ink60,5,12,12,15));holes('#e0b43a');for(let i=0;i<6;i++)box(9+i*2+o,21,1,2,i%5?'#fff6dc':'#e0b43a');box(8+o,20,13,1,red);box(8+o,23,13,1,red);break;
+  case 'skull':shell('#e6dfcd','#fffaf0','#b3a88f');both(()=>{box(5,14,8,6,ink60);box(6,15,6,4,'#241b2b')});box(10+o,16,2,2,iris);box(19+o,16,2,2,iris);stamp(13+o,19,'.#./###',{'#':ink60});for(let i=0;i<5;i++)box(10+i*2+o,22,1,2,ink60);break;
+  case 'senbon':line(ink60,15+o,22,25+o,20);line('#f2f5fb',15+o,21,25+o,19);break;
+  case 'dango':line('#c9a05a',15+o,22,27+o,17);for(const [x,y,c] of [[18,19,'#8fb56a'],[21,17,'#f7f3ea'],[24,15,'#e890a8']]){box(x+o,y,4,4,ink60);box(x+o+1,y+1,2,2,c)}break;
+  case 'straw':line('#5c8a3a',15+o,22,21+o,23);line('#8fb85a',21+o,23,26+o,20);box(25+o,18,2,3,'#d8c46a');break;
+  case 'clay':shell('#d9d2c6','#f6f1e8','#a89f90');holes();line('#8a8072',20+s,2,18+s,8,21+s,12);break
+ }
+}
+/* ---- Over the hair: headbands, hats, ears ---- */
+function band60(K,l,o){
+ if(!l.band||['arm','waist','neck'].includes(l.at)&&l.at!=='neck')return null;const {box,line,plate,clear}=K,[c,hi,lo]=tone60(l,K.W),steel=l.band!=='cloth'&&!K.rear;
+ if(l.at==='neck'){plate(4,24,22,5,c,hi,lo);if(steel)emblem60(box,9+o,24,l.band,l.cut);return {cols:[c,hi,ink60],neck:true}}
+ if(l.at==='hair'){for(let x=2;x<28;x++){const y=Math.round(1-Math.sqrt(Math.max(0,1-((x-14.5)/13)**2))*6);box(x,y-1,1,6,ink60);box(x,y,1,4,c);box(x,y,1,1,hi)}if(steel)emblem60(box,9+o,-5,l.band,l.cut);return null}
+ if(l.at==='bandana'){clear(8);for(let y=-5;y<10;y++){const w=[6,9,11,12,13][Math.min(4,y+5)];box(15-w,y,w*2,1,ink60);if(y>-5)box(16-w,y,w*2-2,1,y>6?lo:c)}line(hi,6,0,12,-3,18,-3);line(lo,20,-2,24,4);if(steel)emblem60(box,9+o,4,l.band,l.cut);return {cols:[c,hi,ink60]}}
+ if(l.at==='tilt'){for(let x=2;x<28;x++){const y=6+Math.round(Math.max(0,x-9)*.5);box(x,y-1,1,8,ink60);box(x,y,1,6,c);box(x,y,1,1,hi);box(x,y+5,1,1,lo)}if(steel)for(let i=0;i<4;i++)for(let k=0;k<11;k++){const x=9+o+k,y=7+Math.round(Math.max(0,x-9)*.5)+i;box(x,y,1,1,(plates60[l.band]||'').split('/')[i]?.[k]==='#'?'#2b2536':i?steel60[0]:steel60[1])}if(steel&&l.cut)for(let k=0;k<11;k++){const x=9+o+k,y=9+Math.round(Math.max(0,x-9)*.5)-(k>>2);box(x,y,1,1,'#ffffff');box(x,y+1,1,1,'#5b5468')}return {cols:[c,hi,ink60]}}
+ const y=l.at==='high'?4:7;plate(2,y,26,5,c,hi,lo);
+ if(l.band==='horned'){plate(4,y-1,22,7,'#8b90a4','#e8ecf6','#4f5468');const q=box;for(const f of [0,1])for(let i=0;i<6;i++)q(f?24+(i>>1):4-(i>>1),y-2-i,2,1,i>3?'#fff5f4':'#b2afbc');emblem60(box,9+o,y,'horned',l.cut)}
+ else if(steel)emblem60(box,9+o,y-1,l.band,l.cut);
+ return {cols:[c,hi,ink60]}
+}
+function hat60(K,l,o){
+ const {box,dot,line,stamp,both,plate,clear,W,band}=K;
+ // Marks on the forehead lie on top of a fringe, or nobody would ever see them.
+ if(l.face==='diamond')stamp(13+o,8,'.vv./vwwv/.vv.',{v:'#7b3fa0',w:'#e3c2f7'});if(l.face==='rings')stamp(19+o,8,'rrr/.r./rrr',{r:'#c0303a'});
+ // The ears and horns of a mask stand up through the hair.
+ const white={w:'#f4f1ea',r:'#c0303a','#':ink60,y:'#e0b43a',d:'#c9b9a2'};
+ if(['fox','cat'].includes(l.mask))both(()=>stamp(2,-5,'..#...../.#w#..../.#rw#.../#wrrw#../#wrrww#./#wwwwww#',white));
+ if(l.mask==='dog')both(()=>stamp(0,-2,'.####../#dddd#./#dddww#/#dd#.../#dd#.../.##....',white));
+ if(['bear','monkey'].includes(l.mask))both(()=>stamp(2,-3,'.####./#wwww#/#wrrw#/#wwww#/.####.',white));
+ if(l.mask==='rabbit')both(()=>stamp(5,-12,'.##./#ww#/#wr#/#wr#/#wr#/#wr#/#wr#/#ww#/#ww#/####',white));
+ if(l.mask==='hannya')both(()=>stamp(2,-7,'#....../##...../#y#..../#yy#.../.#yy#../..#yyy#/...####',white));
+ if(l.mask==='hawk')both(()=>stamp(3,-3,'#.#.#/w#w#w/#w#w#/.###.',{...white,w:'#7a4a2a'}));
+ const cone=(c1,c2,rim)=>{clear(7);for(let i=0;i<16;i++){const w=2+Math.floor(i*1.3);band(i-8,w,ink60);band(i-8,w-1,i%3?c1:c2);for(let j=-2;j<=2;j++)dot(15+Math.round(j*i*.52),i-8,c2)}band(8,22,ink60);band(7,21,rim)};
+ if(K.rear&&!['wrap','kasa','redkasa','kage','hood','beanie','helm','happuri'].includes(l.hat))return;
+ switch(l.hat){
+  case 'wrap':clear(8);for(let y=-4;y<11;y++){const w=[7,10,12,12,13][Math.min(4,y+4)];box(15-w,y,w*2,1,ink60);if(y>-4)box(16-w,y,w*2-2,1,y%3===1?gauze60[1]:gauze60[0])}line(gauze60[2],4,7,24,-1);line(gauze60[2],6,0,25,6);break;
+  case 'kasa':cone('#c58a4e','#ab633d','#e8b365');break;
+  case 'redkasa':cone('#cfa46a','#a8703f','#b5322e');for(let x=-4;x<35;x+=3)if(x<5||x>24){box(x,9,2,9+(x*7%4+4)%4,ink60);box(x,9,1,8+(x*7%4+4)%4,'#f2ece0')}box(27,9,1,6,'#b5322e');stamp(25,14,'.###./#yyy#/#yky#/.###.',{'#':ink60,y:'#e8b365',k:ink60});break;
+  case 'kage':cone('#f3eee2','#d8d0c0','#b5322e');for(let i=3;i<15;i++){const w=Math.floor(i*.5);box(15-w,i-8,w*2,1,'#b5322e')}if(!K.rear)emblem60(box,9,0,plates60[K.home]?K.home:'leaf',false);both(()=>{box(-5,9,3,13,ink60);box(-4,9,1,12,'#f3eee2')});break;
+  case 'hood':{clear(4,60);const v=o?1:0;for(let y=-6;y<25;y++){const w=y<-2?[7,10,12,13][y+6]:y>19?14-(y-19>>1):14,m=y<4||K.rear?0:y<8?9:11,c=y%7===3?W.dark:W.cloth;if(!m){box(15-w,y,w*2,1,ink60);if(y>-6)box(16-w,y,w*2-2,1,c)}else{const a=15-m+v,b=15+m+v;box(15-w,y,a-15+w,1,ink60);box(16-w,y,a-17+w,1,c);box(b,y,15+w-b,1,ink60);box(b+1,y,13+w-b,1,c)}}line(W.lit,5,1,9,-3,15,-4);break}
+  case 'beanie':clear(7);for(let y=-6;y<8;y++){const w=[6,9,11,12,13][Math.min(4,y+6)];box(15-w,y,w*2,1,ink60);if(y>-6)box(16-w,y,w*2-2,1,y>3?'#e9e2d4':y%2?'#8b3a46':'#a54a55')}for(let x=3;x<27;x+=3)box(x,4,1,3,'#c9bda8');stamp(12,-10,'.ww./wwww/wwww/.ww.',{w:'#f6f1e6'});break;
+  case 'helm':clear(8);for(let y=-6;y<8;y++){const w=[6,9,11,13,14][Math.min(4,y+6)];box(15-w,y,w*2,1,ink60);if(y>-6)box(16-w,y,w*2-2,1,y%3?'#3e4a66':'#2a334a')}line('#8fa0c4',7,-2,13,-5);box(1,7,28,3,ink60);box(2,7,26,1,'#8fa0c4');stamp(7,-12,'#.............#/##...........##/.##.........##./.###.......###./..####...####../...#########.../......###....../......###......',{'#':'#e8b365'});both(()=>{box(-1,9,5,10,ink60);box(0,10,3,2,'#3e4a66');box(0,13,3,2,'#3e4a66');box(0,16,3,2,'#3e4a66')});break;
+  case 'happuri':{const c='#9aa0b2',h='#e6eaf4',d='#5b6076';both(()=>{box(2,9,4,13,ink60);box(3,9,3,12,c);box(3,9,1,12,h);box(5,10,1,11,d);box(4,20,4,4,ink60);box(5,20,3,3,c);box(5,20,1,3,h)});box(2,4,26,7,ink60);box(3,5,24,5,c);box(3,5,24,1,h);box(3,9,24,1,d);if(!K.rear)emblem60(box,9+o,4,plates60[K.home]?K.home:'leaf',false);break}
+  case 'flower':stamp(1,3,'.pp.pp./pppppp./.pyyp../pppppp./.pp.pp.',{p:'#f2a0b8',y:'#ffd76a'});break;
+  case 'feather':stamp(22,-9,'....##/...#s#/..#sk#/..#kk#/.#sk#./.#kk#./.#k#../.##.../..#...',{'#':ink60,k:'#2a2740',s:'#7f86b8'});break;
+  case 'pup':stamp(8,-10,'.##.......##./#bb#######bb#/#bbwwwwwwwbb#/#b#wkwwwkw#b#/.##wwwnwww##./..#wwwwwww#../.#wwwwwwwww#./.###########.',{'#':ink60,w:'#f7f3ea',b:'#c9a07a',k:ink60,n:'#7a3b46'});break;
+  case 'toad':stamp(9,-9,'..##....##../.#ok####ko#./#oooooooooo#/#okkkkkkkko#/#owwwwwwwwo#/#oowwwwwwoo#/.##########.',{'#':ink60,o:'#e0752e',w:'#f3e2b8',k:'#5a1f16'});break;
+  case 'paper':stamp(1,1,'..ww.../.wbbw../wbwwbw./wbwwbww/.wbbww./..www..',{w:'#eef2ff',b:'#7f9be0'});break;
+  case 'sticks':line(ink60,-2,-6,12,2);line('#b5322e',-1,-6,12,1);line(ink60,32,-6,18,2);line('#e8b365',31,-6,18,1);box(-4,-8,4,3,ink60);box(-3,-7,2,1,'#e8b365');box(31,-8,4,3,ink60);box(32,-7,2,1,'#b5322e');break;
+  case 'bow':stamp(-3,-6,'.###...###./#rrr#.#rrr#/#rsrr#rrsr#/#rrrr#rrrr#/#rrr#k#rrr#/.###.#.###.',{'#':ink60,r:W.belt,s:W.silk,k:W.knot});break;
+  case 'ears':both(()=>stamp(2,-6,'..#...../.#o#..../.#wo#.../#owwo#../#owwoo#./#oooooo#',{'#':ink60,o:'#e08a3c',w:'#fff0dc'}));break;
+  case 'leaf':stamp(13,5,'..gg./.glgg/gglg./.gg..',{g:'#5c9a4a',l:'#a8d67a'});break
+ }
+ if(l.eyes==='gogglesup'){box(3,4,24,2,'#2b2739');both(()=>{plate(5,1,9,7,'#4d647b','#cfe2f2','#28304d');line('#ffffff',7,5,9,2)})}
+}
+function ears60(K,l,both){
+ const {box,dot}=K,gold='#e8b365';
+ const draw={studs:()=>{box(1,19,2,2,steel60[1])},hoops:()=>{box(0,20,4,5,ink60);box(1,21,2,3,gold);dot(1,21,'#fff0c0');box(1,22,1,1,ink60)},drops:()=>{dot(2,19,gold);box(2,20,1,3,steel60[0]);box(1,22,3,2,gold);dot(2,22,'#ffe0bb')},wraps:()=>{box(1,15,3,4,steel60[0]);box(1,16,3,1,'#fff');box(1,18,3,1,'#766579')},
+  magatama:()=>{box(0,20,4,5,ink60);box(1,21,2,2,'#69b7a8');box(1,23,1,1,'#3f8f86');dot(2,21,'#d6fff4')},tags:()=>{dot(2,19,gold);box(0,20,4,6,ink60);box(1,20,2,5,'#f2e6c8');box(1,22,2,1,'#b5322e')},bars:()=>{for(let i=0;i<4;i++){box(1,14+i*2,3,1,'#1d1a28');dot(1,14+i*2,'#8d8aa2')}},cords:()=>{for(let y=13;y<26;y+=2)box(2+y%4*.5,y,3,3,y%4===1?gold:'#a52a30')}}[l.ears];if(draw)both(draw);
+ if(l.ears==='bars'){const o=K.o;for(const [a,b] of [[13,18],[16,18],[12,19],[17,19]])dot(a+o,b,'#1d1a28');dot(13+o,24,'#1d1a28');dot(16+o,24,'#1d1a28')}
+}
+/* ---- On the body ---- */
+function neck60(P,W,l){ // on the torso canvas, 0,0 is the hip
+ const {R}=P,cord=(c,drop)=>{for(let i=-5;i<5;i++)R(i,-15+Math.round(drop-Math.abs(i+.5)*drop/5.5),1,1,c)};
+ switch(l.neck){
+  case 'bandage':R(-6,-17,12,4,ink60);for(let y=-16;y<-13;y++)R(-5,y,10,1,y&1?gauze60[1]:gauze60[0]);break;
+  case 'crystal':cord('#3b3550',6);R(-2,-10,4,6,ink60);R(-1,-9,2,4,'#54d8b0');R(-1,-9,1,2,'#d6fff0');break;
+  case 'beads':for(let i=-6;i<=5;i++)if(i&1)R(i,-15+Math.round(7-Math.abs(i+.5)*1.1),2,2,i%3?'#7a4a2a':'#c98a4a');break;
+  case 'tags':cord('#8b90a4',5);R(-2,-10,2,4,steel60[0]);R(0,-9,2,4,steel60[1]);break;
+  case 'ring':cord('#3b3550',6);R(-3,-10,6,6,ink60);R(-2,-9,4,4,'#c9ccd6');R(-1,-8,2,2,ink60);break;
+  case 'bell':R(-6,-16,12,3,ink60);R(-5,-15,10,1,'#a52a30');R(-2,-14,4,4,ink60);R(-1,-13,2,2,'#e8b365');break;
+  case 'whistle':cord('#6b4a35',5);R(-2,-10,5,3,ink60);R(-1,-9,3,1,'#dfe3ee');break;
+  case 'fur':R(-9,-18,18,5,ink60);for(let i=-8;i<8;i++)R(i,-17+(i&1),1,3-(i&1),i&1?'#8a6a4a':'#c9a67a');break;
+  case 'lei':for(let i=-6;i<=5;i++)R(i,-15+Math.round(6-Math.abs(i+.5)*.95),2,2,['#f2a0b8','#ffd76a','#fff6ee'][(i+6)%3]);break
+ }
+}
+const scarves60={scarf:W=>[W.belt,W.silk,ink60],redscarf:()=>['#b5322e','#ef7a5a',ink60],greenscarf:()=>['#3f6b48','#8fc08a',ink60],stripescarf:()=>['#e6e1d4','#a52445',ink60]};
+function arms60(P,W,l,root,mid,end,near,m){
+ const {R,B}=P,on=(a,b,from,to,step,w,c)=>{for(let f=from;f<=to;f+=step){const [x,y]=at59(a,b,f);R(x-(w>>1),y-1,w,1,c)}},tape=(a,b)=>{B(a,b,4,gauze60[0],'#fff8e8',gauze60[1]);on(a,b,.15,.95,.28,4,gauze60[1])},[x,y]=end;
+ switch(l.arms){
+  case 'bandage':tape(at59(mid,end,.12),at59(mid,end,.8));break;
+  case 'full':tape(at59(root,mid,.45),mid);tape(mid,at59(mid,end,.82));break;
+  case 'gloves':case 'plates':R(x-3,y-3,7,7,ink60);R(x-2,y-2,5,5,'#2b2739');R(x+1,y,2,2,W.skin);R(x-2,y-2,4,1,'#4d4664');if(l.arms==='plates'){R(x-2,y-3,4,3,steel60[0]);R(x-2,y-3,4,1,steel60[1])}break;
+  case 'long':B(at59(mid,end,.05),at59(mid,end,.85),4,'#2b2739','#4d4664','#171420');R(x-2,y-2,5,4,'#2b2739');R(x+1,y,2,2,W.skin);break;
+  case 'beads':on(mid,end,.72,.84,.12,5,'#c98a4a');on(mid,end,.78,.78,1,5,'#7a4a2a');break;
+  case 'sweat':{const [a,b]=at59(mid,end,.68);R(a-3,b-2,7,4,ink60);R(a-2,b-1,5,2,W.trim);break}
+  case 'pads':{const [a,b]=mid;R(a-4,b-3,8,7,ink60);R(a-3,b-2,6,5,W.trim);R(a-3,b-2,6,1,'#ffffff');break}
+  case 'ring':if(near){R(x+1,y-1,2,2,'#c0303a');R(x+1,y-1,1,1,'#ffd0c8')}break;
+  case 'strings':for(let i=0;i<3;i++)R(x+i,y-2,1,1,'#8fd8ff');if(!m.still)for(let i=0;i<9;i++)R(x+3+i,y-1-Math.sin(i*.5+(m.time||0)*5)*1.5-i*.3,1,1,'#8fd8ffaa');break;
+  case 'seals':for(const f of [.3,.6]){const [a,b]=at59(mid,end,f);R(a-3,b-1,6,3,ink60);R(a-2,b-1,4,2,'#f2e6c8');R(a-1,b-1,1,2,'#b5322e')}break;
+  case 'claws':for(let i=0;i<3;i++){B([x+1,y-2+i*2],[x+7,y-3+i*2],1,steel60[1],0,0)}R(x-3,y-3,6,6,ink60);R(x-2,y-2,4,4,'#6b4a35');break
+ }
+ if(l.band&&l.at==='arm'&&near){const [a,b]=at59(root,mid,.45),[c,h]=tone60(l,W);R(a-4,b-3,9,6,ink60);R(a-3,b-2,7,4,c);R(a-3,b-2,7,1,h);if(l.band!=='cloth'){R(a-2,b-2,5,4,steel60[0]);R(a-2,b-2,5,1,steel60[1]);R(a-1,b,3,1,'#2b2536');if(l.cut)R(a-2,b,5,1,'#fff')}}
+}
+function legs60(P,W,l,root,mid,end,near){
+ const {R,B}=P,ring=(a,b,f,w,c,h=1)=>{const [x,y]=at59(a,b,f);R(x-(w>>1),y,w,h,c)};
+ switch(l.legs){
+  case 'holster':if(near){ring(root,mid,.5,8,gauze60[0],3);ring(root,mid,.62,8,gauze60[1]);const [x,y]=at59(root,mid,.5);R(x-2,y-1,6,8,ink60);R(x-1,y,4,6,'#4a3a30');R(x-1,y,4,1,'#8d6747');R(x,y-2,1,2,steel60[1]);R(x+2,y-2,1,2,steel60[1])}break;
+  case 'bandage':for(const f of [.12,.34,.56,.78])ring(mid,end,f,6,gauze60[0],2);break;
+  case 'weights':{const a=at59(mid,end,.45),b=at59(mid,end,.85);B(a,b,6,'#5d6478','#aab2c6','#333848');ring(mid,end,.62,6,ink60)}break;
+  case 'knees':{const [x,y]=mid;R(x-4,y-3,8,7,ink60);R(x-3,y-2,6,5,steel60[0]);R(x-3,y-2,6,1,steel60[1])}break;
+  case 'mesh':for(const [a,b] of [[root,mid],[mid,end]])for(let f=.15;f<.95;f+=.14)ring(a,b,f,5,'#6f7488');break;
+  case 'bells':ring(mid,end,.86,7,'#a52a30');{const [x,y]=at59(mid,end,.92);R(x-3,y,2,2,'#e8b365');R(x+1,y,2,2,'#e8b365')}break
+ }
+}
+function waist60(P,W,l,J,m){
+ const {R}=P,h=J.hip,x=Math.round(J.lean*.55),swing=m.still?0:Math.round((m.lag||0)*.18+Math.sin((m.time||0)*4)*.6);
+ const pouch=(a,b=0)=>{R(x+a,h-1+b,8,8,ink60);R(x+a+1,h+b,6,6,'#6b4a35');R(x+a+1,h+b,6,2,'#8d6747');R(x+a+3,h+2+b,2,1,'#e8b365')};
+ switch(l.waist){
+  case 'pouch':pouch(-12);break;case 'twin':pouch(-13);pouch(5);R(x-9,h-2,18,2,'#4a3a30');break;
+  case 'bells':for(const i of [0,4]){R(x+4+i+swing,h+1,1,3,'#a52a30');R(x+3+i+swing,h+3,3,3,ink60);R(x+4+i+swing,h+4,1,1,'#f2f4fa')}break;
+  case 'sake':R(x-12+swing,h,7,8,ink60);R(x-11+swing,h+3,5,4,'#c98a4a');R(x-10+swing,h,3,3,'#e0a860');R(x-9+swing,h-2,1,2,'#a52a30');break;
+  case 'scrolls':for(const b of [0,4]){R(x-13,h+b,9,4,ink60);R(x-12,h+1+b,7,2,b?'#3f6b48':'#a52a30');R(x-12,h+1+b,1,2,'#f2e6c8');R(x-6,h+1+b,1,2,'#f2e6c8')}break;
+  case 'tags':for(let i=-8;i<8;i+=4){R(x+i+swing,h,3,7,ink60);R(x+i+swing,h,2,6,'#f2e6c8');R(x+i+swing,h+2,2,1,'#b5322e')}break;
+  case 'medkit':R(x-14,h-2,10,9,ink60);R(x-13,h-1,8,7,'#efeae0');R(x-10,h,2,5,'#c8323a');R(x-12,h+2,6,1,'#c8323a');break;
+  case 'book':R(x-12,h-1,7,8,ink60);R(x-11,h,5,6,'#d9772f');R(x-11,h,1,6,'#fff6dc');R(x-9,h+2,2,2,'#a52a30');break;
+  case 'sword':P.B([x-3,h-1],[x-19,h+7-swing*.4],2,'#2b2739','#5b5478',0);P.B([x,h-2],[x+6,h-5],2,'#7a2f3a','#c9606a',0);R(x-3,h-4,3,5,'#e8b365');break;
+  case 'flute':P.B([x-14,h+2],[x-2,h-3],2,'#c9a85a','#f0d690',0);for(const i of [0,1,2])R(x-12+i*4,h+1-i*1.7,1,1,ink60);break;
+  case 'lantern':R(x-11+swing,h-1,1,2,ink60);R(x-14+swing,h+1,7,9,ink60);R(x-13+swing,h+2,5,7,'#ff9d55');R(x-12+swing,h+3,3,5,'#ffef9c');break
+ }
+ if(l.band&&l.at==='waist'){const [c,hi]=tone60(l,W);R(x-9,h-4,18,6,ink60);R(x-8,h-3,16,4,c);R(x-8,h-3,16,1,hi);if(l.band!=='cloth')emblem60(R,x-6,h-4,l.band,l.cut)}
+}
+function back60(P,W,l,J,m){ // behind everything: from the hip up past the shoulder that is turned away
+ const {R,B}=P,h=J.hip,x=J.lean*.85-(m.front?1:3),s=m.still?0:(m.lag||0)*.12,lo=[x+8,h+3],hi=[x-13+s,h-26],at=f=>at59(lo,hi,f),disc=(cx,cy,r,c,c2)=>{for(let y=-r;y<=r;y++){const w=Math.round(Math.sqrt(r*r-y*y));R(cx-w-1,cy+y,w*2+2,1,ink60)}for(let y=-r+1;y<r;y++){const w=Math.round(Math.sqrt(r*r-y*y))-1;R(cx-w,cy+y,w*2,1,c);R(cx-w,cy+y,Math.max(1,w>>1),1,c2)}};
+ const blade=(a,b,guard)=>{B(at(0),at(.76),2,a[0],a[1],0);B(at(.86),at(1.2),2,b[0],b[1],0);const [u,v]=at(.8);R(u-3,v-2,6,4,ink60);R(u-2,v-1,4,2,guard)};
+ switch(l.back){
+  case 'scroll':{const a=at(-.05),b=at(.92);B(a,b,9,'#e9dcb8','#fff6dc','#b9a06e');for(const [u,v] of [a,b]){R(u-6,v-6,12,12,ink60);R(u-5,v-5,10,10,'#3f6b48');R(u-5,v-5,10,1,'#8fc08a');R(u-2,v-2,4,4,'#a52a30')}break}
+  case 'gourd':disc(x-10+s,h-5,11,'#c7a06a','#a37d4a');disc(x-9+s*.6,h-20,8,'#d4b07c','#a37d4a');R(x-15,h-14,12,3,ink60);R(x-14,h-13,10,1,'#e9dcb8');R(x-12,h-32,5,5,ink60);R(x-11,h-31,3,4,'#7a4a2a');for(const [a,b] of [[-16,-6],[-9,-1],[-14,-21],[-8,-9]])R(x+a,h+b,3,1,'#7a5a34');break;
+  case 'katana':blade(['#2b2739','#5b5478'],['#7a2f3a','#c9606a'],'#e8b365');break;
+  case 'twin':{blade(['#3b3550','#6d6690'],['#e6e1d4','#ffffff'],'#8b90a4');B([x-5,h+3],[x+10,h-20],2,'#3b3550','#6d6690',0);B([x+12,h-23],[x+17,h-31],2,'#e6e1d4','#ffffff',0);R(x+9,h-23,5,3,'#8b90a4');break}
+  case 'wrapped':B(at(-.1),at(.86),8,gauze60[0],'#fff8e8',gauze60[1]);for(let i=0;i<7;i++){const [a,b]=at(i*.13);R(a-5,b,10,1,gauze60[2])}B(at(.97),at(1.22),3,'#6b4a35','#a87a52',0);{const [a,b]=at(1.25);R(a-3,b-3,6,5,ink60);R(a-2,b-2,4,3,'#3b3550')}break;
+  case 'gunbai':disc(x-13+s,h-21,12,'#c9a87a','#a37d4a');for(const [a,b] of [[-19,-24],[-11,-27],[-14,-16]]){R(x+a+s,h+b,4,3,ink60);R(x+a+s+1,h+b+3,1,2,ink60)}B([x-11,h-8],[x-7,h+9],2,'#5b3a2a','#8d6747',0);break;
+  case 'ironfan':B(at(-.1),at(1.08),5,'#2b2739','#8b90a4','#15121f');for(const k of [.15,.5,.85,1.05]){const [a,b]=at(k);R(a-4,b,8,1,'#c9ccd6')}break;
+  case 'puppet':B(at(.02),at(.86),11,'#d8cbb4','#fff6e0','#a3906f');for(const k of [.15,.4,.65]){const [a,b]=at(k);R(a-7,b,14,1,'#8a7a5c')}{const [a,b]=at(1.05);disc(a,b,6,'#5a3a2a','#3b241a')}break;
+  case 'quiver':B(at(.1),at(.7),6,'#6b4a35','#a87a52','#3b241a');for(const q of [-4,0,4]){const a=at(.78),b=at(1.02);B([a[0]+q,a[1]],[b[0]+q,b[1]],1,'#c9a87a',0,0);R(b[0]+q-1,b[1]-3,3,4,q?'#e6e1d4':'#a52a30')}for(let i=0;i<38;i++){const k=i/37;R(x-17-Math.round(Math.sin(k*Math.PI)*6),h+6-i,2,1,i%9===4?'#e8b365':'#8d6747')}break;
+  case 'pack':R(x-18+s,h-18,15,20,ink60);R(x-17+s,h-17,13,18,'#5d7048');R(x-17+s,h-17,13,2,'#8fa86e');R(x-15+s,h-9,9,7,'#44543a');R(x-15+s,h-9,9,1,'#8fa86e');B([x-17,h-21],[x-5,h-21],5,'#a87a52','#d1a873','#6b4a2c');break;
+  case 'umbrella':B(at(-.1),at(.98),4,'#a52a30','#e0605a','#6f1716');B(at(1.04),at(1.2),1,'#e8b365',0,0);{const [a,b]=at(.5);R(a-4,b,8,1,'#f2ece0')}break;
+  case 'lute':disc(x-12+s,h-8,9,'#b0763c','#8a5526');R(x-15,h-10,5,5,ink60);B([x-15,h-17],[x-19,h-34],2,'#5b3a2a','#8d6747',0);R(x-23,h-38,6,5,ink60);R(x-22,h-37,4,3,'#3b241a');break;
+  case 'staff':B([x+13,h+12],[x-18+s,h-40],2,'#8d6747','#c9a87a','#5b3a2a');for(const k of [.03,.97]){const [a,b]=at59([x+13,h+12],[x-18+s,h-40],k);R(a-2,b-2,5,5,ink60);R(a-1,b-1,3,3,'#e8b365')}break
+ }
+}
 
 
 // views/head57.js
@@ -6563,7 +7098,7 @@ function pose57(img,st,{X=0,Y=0,clock=performance.now(),nod=0,mood='',air=0}={})
  st.img=img;st.mood=mood;st.drawn=clock;
  const [a,b]=st.s,m={still,time:clock*.001,nod:Math.max(-3.4,Math.min(3.4,st.nod)),top:[soft57(a[0]-X,4.2),soft57(a[1]-Y,3)],long:[soft57(b[0]-X,15),soft57(b[1]-Y,9)]};
  const paint=(to,fn)=>{st.buf.fill(0);fn(st.buf);st[to].getContext('2d').putImageData(st.data,0,0)};
- paint('back',out=>{if(img.scarf59)ribbon57(out,m,img.scarf59.map(ink57),true);if(img.tie57)ribbon57(out,m,img.tie57.map(ink57));m.rear=true;lay57(out,pixels57(img.rear),m,true);m.rear=false});
+ paint('back',out=>{if(img.scarf59)ribbon57(out,m,img.scarf59.map(ink57),true);if(img.tie57)ribbon57(out,m,img.tie57.map(ink57),!!img.tieNeck);m.rear=true;lay57(out,pixels57(img.rear),m,true);m.rear=false});
  const face=mood?(img.moods57??={})[mood]??=img.mood57(mood):null; // drawn once per mood, then kept
  paint('front',out=>{for(const q of img.sheets57)lay57(out,pixels57(q.kind==='face'&&face||q.s),m,q.kind==='hair')});
  return st
@@ -6612,7 +7147,7 @@ function feel57(e,motion,side,t){
 // Bound the memory cost of thumbnails. Only fields read by the model belong here.
 const portraits29=new Map();
 function look29(p,age=p.age,pose='full'){
- return JSON.stringify([age,pose,p.gender,p.skin,p.hairIndex,p.hairColor,p.eyeColor,p.dye28,p.lens28,p.mantle28,p.band28,p.accessory,p.topIndex,p.bottomIndex,p.clan,p.family,p.eyes,p.brows,p.mouth,p.nose,p.height,p.build,p.tunic,p.sash,p.cloth41,p.pants41,p.pants54,!!p.world,p.bloodline,p.eye23?.stage,p.mark23,p.coat23,p.guest23,p.kit22?.worn,p.front25?.dyed,p.front25?.aka])
+ return JSON.stringify([age,pose,p.gender,p.skin,p.hairIndex,p.hairColor,p.eyeColor,p.dye28,p.lens28,p.mantle28,p.band28,p.accessory,p.topIndex,p.bottomIndex,p.clan,p.family,p.eyes,p.brows,p.mouth,p.nose,p.height,p.build,p.tunic,p.sash,p.cloth41,p.pants41,p.pants54,!!p.world,p.bloodline,p.eye23?.stage,p.mark23,p.coat23,p.guest23,p.kit22?.worn,p.front25?.dyed,p.front25?.aka,worn60(p)])
 }
 function avatarData(c,age=c.age,pose='full'){
  const key=look29(c,age,pose),hit=portraits29.get(key);
@@ -6653,7 +7188,7 @@ function renderControl(cat){
   const grid=document.createElement("div");grid.className="layer-grid";
   hairNames.forEach((name,i)=>{
    const b=document.createElement("button");b.className="layer-choice"+(character.hairIndex===i?" active":"");
-   b.innerHTML='<span>'+name+'</span>';b.prepend(sprite({...character,hairIndex:i,accessory:"None"},character.age,"face"));b.insertAdjacentHTML('beforeend',living33ReferencePanel(character,'hairIndex',i,name));
+   b.innerHTML='<span>'+name+'</span>';b.prepend(sprite({...character,hairIndex:i,accessory:"None",look60:{acc:"None"}},character.age,"face"));b.insertAdjacentHTML('beforeend',living33ReferencePanel(character,'hairIndex',i,name));
    b.onclick=()=>{character.hairIndex=i;character.hairStyle=name;renderControl(cat);update()};grid.appendChild(b);
   });box.appendChild(grid);
   field("Hair color",`<div class="swatches">${palette.hair.map(c=>`<button class="swatch ${character.hairColor===c?"active":""}" style="background:${c}" data-haircolor="${c}" aria-label="Hair color ${c}"></button>`).join("")}</div><input class="color-picker" id="customHairColor" type="color" value="${character.hairColor}" aria-label="Custom hair color">`);
@@ -6664,7 +7199,7 @@ function renderControl(cat){
  for(let color of character.clan==="Uchiha"?["#16131e"]:["#b52d42","#edc465"]){
  let b=document.createElement("button");b.className="swatch";b.style.background=color;b.ariaLabel=color;b.onclick=()=>{character.hairColor=color;renderControl(cat);update()};sw.append(b)}
  }
- $("#customHairColor").oninput=e=>{character.hairColor=e.target.value;$$(".layer-choice canvas").forEach((el,i)=>el.replaceWith(sprite({...character,hairIndex:i,accessory:"None"},character.age,"face")));update()};
+ $("#customHairColor").oninput=e=>{character.hairColor=e.target.value;$$(".layer-choice canvas").forEach((el,i)=>el.replaceWith(sprite({...character,hairIndex:i,accessory:"None",look60:{acc:"None"}},character.age,"face")));update()};
  }else if(cat==="tunic"){
  box.innerHTML="<h3>Everyday tunic</h3><p>Academy uniform at 7 · Wardrobe at 12</p>";
  for(let key of ["tunic","sash"]){
@@ -6677,7 +7212,7 @@ function renderControl(cat){
   field("Eye color",`<div class="swatches">${palette.eyes.map(c=>`<button class="swatch ${character.eyeColor===c?"active":""}" style="background:${c}" data-eyecolor="${c}" aria-label="Eye color ${c}"></button>`).join("")}</div><input class="color-picker" id="customEyeColor" type="color" value="${character.eyeColor}" aria-label="Custom eye color">`);
   field("Eye expression",`<div class="choice-grid">${["Neutral","Focused","Angry","Sharp","Narrow","Wide","Tired","Sleepy","Calm","Kind","Intense","Surprised","Closed"].map(x=>`<button class="choice ${character.eyes===x?"active":""}" data-eye="${x}">${x}</button>`).join("")}</div>`);
   $$("[data-eyecolor]").forEach(b=>b.onclick=()=>{character.eyeColor=b.dataset.eyecolor;renderControl(cat);update()});
-  $("#customEyeColor").oninput=e=>{character.eyeColor=e.target.value;$$("[data-eye]").forEach(btn=>btn.firstChild.replaceWith(sprite({...character,eyes:btn.dataset.eye,accessory:"None"},character.age,"eyes")));update()};
+  $("#customEyeColor").oninput=e=>{character.eyeColor=e.target.value;$$("[data-eye]").forEach(btn=>btn.firstChild.replaceWith(sprite({...character,eyes:btn.dataset.eye,accessory:"None",look60:{acc:"None"}},character.age,"eyes")));update()};
   $$("[data-eye]").forEach(b=>b.onclick=()=>{character.eyes=b.dataset.eye;renderControl(cat);update()});
  }else if(cat==="brows"||cat==="nose"||cat==="mouth"){
   const key=cat;const list=cat==="brows"?["Soft","Straight","Angled","Heavy","Thin","Furrowed","Arched","Relaxed"]:cat==="nose"?["Small","Straight","Wide","Pointed","Button"]:["Neutral","Smile","Frown","Smirk","Open","Grin"];
@@ -6686,12 +7221,13 @@ function renderControl(cat){
   $$("[data-facepart]").forEach(b=>b.onclick=()=>{character[key]=b.dataset.facepart;renderControl(cat);update()});
  }else if(cat==="accessories"){
   box.innerHTML="<h3>Accessories</h3>";
+  if(character.world){field("Accessory",'<button class="choice" data-shelf60>Open the accessory shelf</button>');$("[data-shelf60]").onclick=shelfPage60;return}
   field("Accessory",`<div class="choice-grid">${(character.world?[...new Set([...everyday,...character.gear])]:everyday).map(x=>`<button class="choice ${character.accessory===x?"active":""}" data-accessory="${x}">${x}</button>`).join("")}</div>`);
   $$("[data-accessory]").forEach(b=>b.onclick=()=>{character.accessory=b.dataset.accessory;renderControl(cat);update()});
  }
  box.querySelectorAll("[data-eye],[data-facepart],[data-accessory]").forEach(btn=>{
   const key=cat==="accessories"?"accessory":cat;
-  const model={...character,accessory:"None",[key]:btn.textContent};
+  const model={...character,accessory:"None",look60:{acc:"None"},[key]:btn.textContent};
   btn.prepend(sprite(model,model.age,cat==="eyes"||cat==="brows"?"eyes":"face"));
  });
 }
@@ -7632,7 +8168,7 @@ function family8(c){
  c.heir=child.name;c.money-=gift;log(child.name+' begins a new family branch. You give them '+gift+' ryo.');saveCurrent();
  character=child;activeSlot=slot;applyOriginStats();child.events=['Born in '+child.village+' to '+c.name+'.'];initWorld(child);background8(child,true);
  child.year=c.year;child.world15=structuredClone(c.world15);child.towns13=[...c.towns13];child.era10=c.era10;child.until10=c.until10;child.region10=c.region10;child.family=c.family;child.house=structuredClone(c.house);child.generation=c.generation+1;child.legacy=[...c.legacy,{name:c.name,rank:c.rank,missions:c.missions}];child.money=gift;child.stats[child.house.skill]+=2;
- let parent=child.people[0];Object.assign(parent,{name:c.name,role:c.gender==='male'?'Dad':'Mom',gender:c.gender,age:c.age,stats:structuredClone(c.stats),job:c.rank,clan:c.clan,hairIndex:c.hairIndex,topIndex:c.topIndex,bottomIndex:c.bottomIndex,tunic:c.tunic,accessory:c.accessory,skin:c.skin,eyeColor:c.eyeColor,hairColor:c.hairColor});
+ let parent=child.people[0];Object.assign(parent,{name:c.name,role:c.gender==='male'?'Dad':'Mom',gender:c.gender,age:c.age,stats:structuredClone(c.stats),job:c.rank,clan:c.clan,hairIndex:c.hairIndex,topIndex:c.topIndex,bottomIndex:c.bottomIndex,tunic:c.tunic,accessory:c.accessory,skin:c.skin,eyeColor:c.eyeColor,hairColor:c.hairColor});inherit60(c,parent);
  if(child.people[1]?.role==='Dad'||child.people[1]?.role==='Mom'){let other=child.people[1];other.role=parent.role==='Dad'?'Mom':'Dad';other.gender=other.role==='Mom'?'female':'male'}
  file20(child);heir55(c,child);branch56(c,child);child.arch.keeps=structuredClone(c.arch?.keeps||[]);child.events.push('You inherit '+gift+' ryo and the family trade.');startView();saveCurrent();renderLife()
  })})
@@ -8160,10 +8696,10 @@ function renderLife(){
  if(!c.arch.dead&&!c.pending&&tab==='Life'&&c.actions&&due&&!(due[0]==='Chunin'&&(c.arch.director29?.exam===c.year||c.arch.director29?.postpone===year25(c)))&&c.called13!==due[0]&&due[1].every(([,v,t])=>v>=t)){c.pending={type:'exam13',rank:due[0]};saveCurrent()}
  
  let h=c.pending&&c.pending.type!=='duel'?openScene20(c,c.pending):'';
- let menu=c.pending||tab==='Life'?'':({World52:atlas52,Acts55:free55,Items56:items56View,Current49:current49,Art33:living33Collection,Roads26:log26,Ward25:ward25,Legends25:mentors25,Hall25:hall25,Pets25:pets26,Square25:square25,Codex23:index23,Teachers23:teachers23,Eyes23:eyes23,Signs23:signs23,Cast23:mentors25,Unit22:squad27,Combat22:radar22,Kit22:market26,Journey:square25,Menu21:menu27,Ending:c=>ending21(c,false),Archive:documents20,Workshop:workshop20,Contracts:contracts20,Home:household20,Practice:studyArts20,News:news17,ACTIVITIES:menu27,WORLD:c=>groupMenu15('WORLD'),PERSONAL:c=>groupMenu15('PERSONAL'),STORY:c=>link13('Journey')+groupMenu15('STORY')+endLink21(c),Chronicle:c=>storyShortcut20(c,0)+diary42(c)+chronicle14(c),Ledger:c=>storyShortcut20(c,1)+journal19(c),Inventory:inventory26,Field:field13,Path:c=>paths13(c,false),Study:academy27,Dojo:dojo11,Revenge:revenge11,Tools:armory11,All:menu10,Fun:outings10,Daily:daily27,People:peoplePanel,Map:travel,Train:train27,Goals:c=>link13('Path')+link13('Revenge')+career(c),Shops:market26,Jutsu:arts10})[tab](c);
+ let menu=c.pending||tab==='Life'?'':({World52:atlas52,Acts55:free55,Items56:items56View,Look60:()=>'<div class="gear60" data-gear60></div>',Current49:current49,Art33:living33Collection,Roads26:log26,Ward25:ward25,Legends25:mentors25,Hall25:hall25,Pets25:pets26,Square25:square25,Codex23:index23,Teachers23:teachers23,Eyes23:eyes23,Signs23:signs23,Cast23:mentors25,Unit22:squad27,Combat22:radar22,Kit22:market26,Journey:square25,Menu21:menu27,Ending:c=>ending21(c,false),Archive:documents20,Workshop:workshop20,Contracts:contracts20,Home:household20,Practice:studyArts20,News:news17,ACTIVITIES:menu27,WORLD:c=>groupMenu15('WORLD'),PERSONAL:c=>groupMenu15('PERSONAL'),STORY:c=>link13('Journey')+groupMenu15('STORY')+endLink21(c),Chronicle:c=>storyShortcut20(c,0)+diary42(c)+chronicle14(c),Ledger:c=>storyShortcut20(c,1)+journal19(c),Inventory:inventory26,Field:field13,Path:c=>paths13(c,false),Study:academy27,Dojo:dojo11,Revenge:revenge11,Tools:armory11,All:menu10,Fun:outings10,Daily:daily27,People:peoplePanel,Map:travel,Train:train27,Goals:c=>link13('Path')+link13('Revenge')+career(c),Shops:market26,Jutsu:arts10})[tab](c);
   renderArchive20(c,h);
  $$('[data-act]').forEach(b=>b.onclick=actions[+b.dataset.act]);
- open10(c,menu);frame58(c);home58(c);if(c.pending?.type==='duel')mount11(c,c.pending);$('#app .top').inert=false;bind20(c);if(c.pending?.type==='watch48')mount48(c,c.pending);mount55(c);reader42(c);living33Observe(c);queueBackground37();
+ open10(c,menu);frame58(c);home58(c);mountGear60(c);if(c.pending?.type==='duel')mount11(c,c.pending);$('#app .top').inert=false;bind20(c);if(c.pending?.type==='watch48')mount48(c,c.pending);mount55(c);reader42(c);living33Observe(c);queueBackground37();
 }
 
 $("#titlePlay").onclick=()=>{renderSlots();screen("saveScreen")};$("#titleLoad").onclick=()=>{renderSlots();screen("saveScreen")};$("#titleCredits").onclick=()=>$('#settingsBtn').click();
@@ -8996,7 +9532,7 @@ function life17(text){
    if(['__proto__','prototype','constructor'].includes(key)||/[<>]/.test(key))throw Error();
    return typeof val==='string'?val.replaceAll('<','‹').replaceAll('>','›'):val
   });
-  const c=data.life;
+  const c=data.life;if(c&&Array.isArray(c.people))check60(c);
   if(!['SW17','SW20','SW21','SW22','SW23'].includes(data.format)||!c?.world||!c.world15?.linked||typeof c.name!=='string'||!Number.isInteger(c.age)||c.age<0||!Number.isInteger(c.loc)||!sites[c.loc]||!Array.isArray(c.events)||!c.events.every(t=>typeof t==='string')||!Array.isArray(c.people)||!c.people.every((p,k)=>p.id===k&&p.stats&&typeof p.name==='string'&&p.memory)||!c.book?.pages||!c.affinities?.length||!c.house||!statNames.every(n=>Number.isFinite(c.stats[n]))||c.pending?.id!=null&&!c.people[c.pending.id])throw Error();
   for(let p of [c,...c.people])if(![p.skin,p.eyeColor,p.hairColor].every(v=>/^#[0-9a-f]{6}$/i.test(v))||typeof p.accessory!=='string')throw Error();
   for(let key of ['tools','gear','legs','outfits','visited','towns13'])if(!Array.isArray(c[key]))throw Error();
@@ -10293,7 +10829,7 @@ function newYear20(c){
  if(c.age===5)log('The practice yard opens. Visit Training or Jutsu.');
  if(c.age===7){c.topIndex=c.coat23??1;c.bottomIndex=1;c.rank='Academy Student';log('School begins. Your uniform is waiting by the door.');certify20(c,'Academy enrollment',villages[c.home]+' · Incoming class of '+c.year)}
  if(c.age===12&&schooling55(c))log(c.loc===c.home?'Your last school year is over. The final exam is today.':'The final exam is waiting for you at home.');
- if(c.age===12&&!schooling55(c)&&c.school55?.out!=='left'){c.rank='Academy Graduate';if(!c.gear.includes('Cloth headband'))c.gear.push('Cloth headband');c.topIndex=c.coat23??12;c.bottomIndex=0;log('Your classroom years end. Earn study credits and mastery to take the Genin test.');certify20(c,'School record','Coursework finished · '+c.study+' credits. Genin certification requires a separate exam.')}
+ if(c.age===12&&!schooling55(c)&&c.school55?.out!=='left'){c.rank='Academy Graduate';if(!c.gear.includes('Cloth headband'))c.gear.push('Cloth headband');award60(c);c.topIndex=c.coat23??12;c.bottomIndex=0;log('Your classroom years end. Earn study credits and mastery to take the Genin test.');certify20(c,'School record','Coursework finished · '+c.study+' credits. Genin certification requires a separate exam.')}
  const gone=c.people.filter(p=>p.alive);year7(c);school(c);term55(c);season55(c);season56(c);circuit55(c);world15(c);tick13(c);census49(c);
  let report=report20(c);if(typeof chronicleYear52==='function')chronicleYear52(c,report);report.results.push(...(register49(c).notes||[]).slice(0,2));ageWounds22(c,report);advanceField20(c,report);
  for(let p of gone.filter(p=>!p.alive)){
@@ -10339,7 +10875,7 @@ function inherit20(c,p){
  if(!p?.alive||!c.arch.dead)return;
  init49(c);
  const child=Object.assign(blank(),{age:p.age,year:c.year,name:p.name.split(' ')[0],village:villages[c.home],clan:c.clan,ancestry:c.ancestry,nature:p.element+' Release',trait:p.trait20||c.trait,style:c.style,bloodline:Object.hasOwn(paths23,c.bloodline)?c.bloodline+' (Dormant)':c.bloodline.endsWith(' Release')?c.bloodline+' Potential':c.bloodline,rank:p.age>=12?p.rank20||'Academy Graduate':'Academy Student'});
- for(let k of ['gender','skin','eyeColor','hairIndex','hairColor','height','build','tunic','sash','accessory','topIndex','bottomIndex','brows','eyes','mouth','nose'])child[k]=p[k];
+ for(let k of ['gender','skin','eyeColor','hairIndex','hairColor','height','build','tunic','sash','accessory','topIndex','bottomIndex','brows','eyes','mouth','nose'])child[k]=p[k];inherit60(p,child);
  character=child;applyOriginStats();initWorld(child);background8(child,true);ensure14(child);
  Object.assign(child,{money:Math.floor(c.money/Math.max(1,c.people.filter(q=>q.alive&&q.role==='Child').length)),house:structuredClone(c.house),stats:{...child.stats,...p.stats,Health:Math.max(40,p.stats.Health),Reputation:Math.floor(c.stats.Reputation/4)},world15:structuredClone(c.world15),towns13:[...c.towns13],family:c.family,generation:c.generation+1,tools:c.tools.slice(),estate:c.estate.slice(),people:[],legacy:[...c.legacy,{name:c.name,rank:c.rank,missions:c.missions}],mastery:Math.floor(p.age*.6),study:Math.min(10,Math.max(0,p.age-7)),missions:p.missions20||0});
  const grand=p.role==='Grandchild',direct=c.people[p.parent20];
@@ -11324,7 +11860,7 @@ function startingAge21(c){
  c.topIndex=c.bottomIndex=1;
  c.money+=age===7?80:320;
  if(age>=12){
-  c.study=4;c.mastery=6;c.gear.push('Cloth headband');c.outfits.push(2);c.legs.push(2);c.topIndex=c.bottomIndex=2;
+  c.study=4;c.mastery=6;c.gear.push('Cloth headband');award60(c,true);c.outfits.push(2);c.legs.push(2);c.topIndex=c.bottomIndex=2;
   certify20(c,'Genin certificate','Started on the morning of your first assignment.');
   c.stats.Reputation=6;c.tools.push('Kunai','Shuriken');c.issued13=true;
 
@@ -12351,6 +12887,7 @@ function birth23(c){
  if(c.startAcc28){
   c.accessory=c.startAcc28;if(!everyday.includes(c.accessory)&&!c.gear.includes(c.accessory))c.gear.push(c.accessory);delete c.startAcc28
  }
+ if(c.start60){begin60(c,c.start60);delete c.start60}
  const old=c.inWorld23&&slots[activeSlot];
  if(old?.arch?.dead&&old.endless23){
   legacy23(old,c);delete c.inWorld23;c.generation=old.generation+1;
@@ -15434,7 +15971,7 @@ function ward25(c){
  (['Tops','Bottoms','Accessories'].includes(k)?tabs22(['Tops','Bottoms','Accessories'],k,openRack25):'')+
  '<h2>'+esc(k)+(k==='Food'?' · '+(c.front25.groceries||0)+' groceries':'')+'</h2>'+
  (filters.length?'<select aria-label="Filter items" id="filter25">'+['All',...filters].map(n=>'<option '+(rack25.filter===n?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>':'')+
- (!all.length?note('Buy dyeable armor first.')+pick20('Visit the smith',()=>openRack25('Armor')):'<div id="show25"></div><div class="range25"><button aria-label="Previous item">‹</button><input aria-label="Browse items" type="range" min="0"><button aria-label="Next item">›</button></div><select aria-label="Choose item" id="jump25"></select><div id="buy25"></div>')+
+ (k==='Accessories'?'<div class="gear60" data-gear60></div>':!all.length?note('Buy dyeable armor first.')+pick20('Visit the smith',()=>openRack25('Armor')):'<div id="show25"></div><div class="range25"><button aria-label="Previous item">‹</button><input aria-label="Browse items" type="range" min="0"><button aria-label="Next item">›</button></div><select aria-label="Choose item" id="jump25"></select><div id="buy25"></div>')+
  (p?pick20('Talk to '+p.name,()=>talk20(c,p,'hello'),'Conversation'):'')+pick20('View inventory',()=>go('Inventory'),'Equip')
 }
 function preview25(c,t){
@@ -15541,7 +16078,7 @@ function square25(c){
  return (c.arch.epilogue||readyFinal21(c)?endLink21(c):'')+scene13(c,null,false,false,{kind:c.loc<5?'market':'trail',act:'walk'})+districtEvent25(c)+note(esc(area25(c))+' · '+esc(sites[c.loc]))+pick20('Explore nearby',()=>playEvent20(c),'1 action',!c.actions||c.age<3)+pick20('Introduce yourself',()=>meet20(c,c.loc<5?'Neighbor':'Traveler'),'Meet someone',c.age<3)+pick20('Local districts',()=>districts25(c),'Walk · 1 action')+pick20('Shinobi mentors',()=>go('Legends25'),'Training')+pick20('Council hall',()=>go('Hall25'),'Service & politics')+pick20('Summoning',()=>go('Pets25'),'Pets')
 }
 function index25(el){
- const groups={'Ninja tools':stock11.map(t=>t.name+' · '+tier25[t.k]+' · '+t.dmg+' DMG'),'Armor':armor22.map(t=>t.slot+' · '+t.name),'Tops':topStyles.map(t=>t.name),'Bottoms':bottomStyles.map(t=>t.name),Accessories:accessoryNames,Hair:hairNames,Mentors:legends23.map(([n,,,,a])=>n+' · '+a),Locations:fields24.map(s=>sites[s.loc]+' · '+s.name),Jutsu:Object.keys(codex23),Missions:offers20.map(t=>t[0]+' · '+t[1]),Properties:properties25.map(t=>t[0]),'Life events':[...seasons23,...scenes20,...roads26,...moments29].map(t=>t.title),Careers:['Army · age 18','ANBU · service, power and confirmed kills','Kage · military or public support','Akatsuki · Outlaw at the hideout'],Summoning:friends26.map(a=>a.name+' · '+a.species+' · '+a.move)};
+ const groups={'Ninja tools':stock11.map(t=>t.name+' · '+tier25[t.k]+' · '+t.dmg+' DMG'),'Armor':armor22.map(t=>t.slot+' · '+t.name),'Tops':topStyles.map(t=>t.name),'Bottoms':bottomStyles.map(t=>t.name),Accessories:gear60.map(g=>slots60.find(([k])=>k===g.slot)[1]+' · '+g.name),Hair:hairNames,Mentors:legends23.map(([n,,,,a])=>n+' · '+a),Locations:fields24.map(s=>sites[s.loc]+' · '+s.name),Jutsu:Object.keys(codex23),Missions:offers20.map(t=>t[0]+' · '+t[1]),Properties:properties25.map(t=>t[0]),'Life events':[...seasons23,...scenes20,...roads26,...moments29].map(t=>t.title),Careers:['Army · age 18','ANBU · service, power and confirmed kills','Kage · military or public support','Akatsuki · Outlaw at the hideout'],Summoning:friends26.map(a=>a.name+' · '+a.species+' · '+a.move)};
  el.innerHTML='<div class="duo24"><select aria-label="Index category">'+Object.keys(groups).map(k=>'<option>'+k+'</option>').join('')+'</select><input type="search" placeholder="Search" aria-label="Search index"></div><div class="listing25"></div>';
  const [sel,input]=el.querySelectorAll('select,input');
  function draw(){let list=groups[sel.value].filter(Boolean).filter(v=>v.toLowerCase().includes(input.value.trim().toLowerCase()));el.lastChild.innerHTML='<h3>'+list.length+' entries</h3>'+list.map(s=>'<p>'+esc(s)+'</p>').join('')}
@@ -15598,7 +16135,7 @@ function apt25(c,p){
 }
 function visitor25(c,i){
  const [name,hair,col,outfit,art,element,age]=legends23[i];
- return {...c,name,guest23:i,age,gender:[2,4,9].includes(i)?'female':'male',hairIndex:hair,hairColor:'#'+col,topIndex:wardrobe23+outfit,bottomIndex:3,accessory:i===3?'Face mask':[0,4,5,7,10,13].includes(i)?'Leaf forehead protector':'None',element,course23:[art],bond:20,skin:'#edb783',eyeColor:[4,13].includes(i)?'#f3edff':[1,10,15].includes(i)?'#ec3449':i===0?'#4093dc':'#3c3251',mark23:i===0?4:i===9?3:0,bloodline:[4,13].includes(i)?'Byakugan':[1,10,15].includes(i)?'Sharingan':'None',front25:null,pose23:null,world:false}
+ return {...c,look60:null,name,guest23:i,age,gender:[2,4,9].includes(i)?'female':'male',hairIndex:hair,hairColor:'#'+col,topIndex:wardrobe23+outfit,bottomIndex:3,accessory:i===3?'Face mask':[0,4,5,7,10,13].includes(i)?'Leaf forehead protector':'None',element,course23:[art],bond:20,skin:'#edb783',eyeColor:[4,13].includes(i)?'#f3edff':[1,10,15].includes(i)?'#ec3449':i===0?'#4093dc':'#3c3251',mark23:i===0?4:i===9?3:0,bloodline:[4,13].includes(i)?'Byakugan':[1,10,15].includes(i)?'Sharingan':'None',front25:null,pose23:null,world:false}
 }
 function mentors25(c){
  const id=c.front25.mentor,p=c.people[id];
@@ -16071,7 +16608,7 @@ function inventory26(c){
  if(!bag26.page)reset26('Inventory');
  const b=bag26;
  const nav='<div class="nav26">'+['Gear','Clothes','Pack','Forge','Jutsu'].map(n=>tab26(n,()=>{if(n==='Jutsu')return go('Jutsu');b.page=n;b.offset=0;renderLife()},b.page===n)).join('')+'</div>';
- if(b.page==='Clothes')return inventoryHeader40(c)+nav+closet26(c);
+ if(b.page==='Clothes')return (b.part==='Accessories'?'':inventoryHeader40(c))+nav+closet26(c);
  if(b.page==='Forge')return inventoryHeader40(c)+nav+workshop47(c);
  if(b.page==='Pack')return inventoryHeader40(c)+nav+supplies26(c);
  const v=battleStats22(c);
@@ -16095,9 +16632,10 @@ function supplies26(c){
 function closet26(c){
  const b=bag26,k=b.part;
  return '<div class="nav26">'+['Tops','Bottoms','Accessories'].map(n=>tab26(n,()=>{b.part=n;b.i=0;renderLife()},k===n)).join('')+'</div>'+
- room26(0,'<div class="fitting26"></div>')+'<div class="body26"><div class="slider26"><button aria-label="Previous garment">‹</button><input type="range" min="0" aria-label="Owned clothing"><button aria-label="Next garment">›</button></div><div class="readout26" aria-live="polite"></div>'+btn('Visit the outfitter',()=>go('Shops'),false,'wide26')+'</div>'
+ (bag26.part==='Accessories'?'<div class="gear60" data-gear60></div>':room26(0,'<div class="fitting26"></div>')+'<div class="body26"><div class="slider26"><button aria-label="Previous garment">‹</button><input type="range" min="0" aria-label="Owned clothing"><button aria-label="Next garment">›</button></div><div class="readout26" aria-live="polite"></div>'+btn('Visit the outfitter',()=>go('Shops'),false,'wide26')+'</div>')
 }
 function fit26(c,d){
+ if(bag26.part==='Accessories')return;
  const b=bag26,k=b.part,[key,arr,all]=k==='Tops'?['topIndex',c.outfits,topStyles]:k==='Bottoms'?['bottomIndex',c.legs,bottomStyles]:['accessory',[...c.gear,...everyday,'None']];
  const items=[...new Set([c[key],...arr])].filter(a=>all?all[a]:accessoryNames.includes(a)||everyday.includes(a)||a==='None');
  const [prev,slider,next]=d.querySelector('.slider26').children,read=d.querySelector('.readout26');
@@ -16493,7 +17031,7 @@ function seedTest26(c){
  }
  if(o.gear){
   c.tools=stock11.map(t=>t.name);kitData22(c).owned=armor22.map(t=>t.name);
-  c.outfits=topStyles.map((_,i)=>i).filter(i=>i!==wardrobe23+8);c.legs=bottomStyles.map((_,i)=>i);c.gear=[...accessoryNames]
+  c.outfits=topStyles.map((_,i)=>i).filter(i=>i!==wardrobe23+8);c.legs=bottomStyles.map((_,i)=>i);c.gear=[...accessoryNames];c.own60=gear60.map(g=>g.key)
  }
  if(o.arts){
   c.lessons=[...new Set([...c.lessons,...Object.keys(codex23).filter(n=>!codex23[n].own)])];
@@ -16662,8 +17200,8 @@ function open27(c,d,h,scroll){
 function menu27(c){
  const set=sub||'Life';
  const tabs=[['Life','Life'],['Ninja','Shinobi'],['World','World']];
- const groups={Life:['Acts55','Items56','Daily','People','Home','Unit22','Square25','Pets25','Shops','Inventory'],Ninja:['Train','Jutsu','Study','Legends25','Contracts','Combat22','Dojo','Goals'],World:['Map','Roads26','Hall25','World52','STORY','Archive','Field','Workshop','News']};
- const fallback={Acts55:['Free time','sun'],Items56:['Belongings','pouch'],World52:['Shinobi world','map'],Art33:['Living art archive','files'],Field:['Field work','map'],Dojo:['Dojo','sword'],Workshop:['Work','pouch'],News:['News','letter'],Roads26:['Field journal','page']};
+ const groups={Life:['Acts55','Items56','Look60','Daily','People','Home','Unit22','Square25','Pets25','Shops','Inventory'],Ninja:['Train','Jutsu','Study','Legends25','Contracts','Combat22','Dojo','Goals'],World:['Map','Roads26','Hall25','World52','STORY','Archive','Field','Workshop','News']};
+ const fallback={Acts55:['Free time','sun'],Items56:['Belongings','pouch'],Look60:['Accessories','people'],World52:['Shinobi world','map'],Art33:['Living art archive','files'],Field:['Field work','map'],Dojo:['Dojo','sword'],Workshop:['Work','pouch'],News:['News','letter'],Roads26:['Field journal','page']};
  const choice=groups[set]||groups.Life;
  return '<div class="menuTitle36"><small>SHINOBI WORLD / DIRECTORY</small><b>'+esc(sites[c.loc])+'</b><span>Choose an activity · '+c.actions+' actions remaining</span></div>'+switch27(tabs,set)+'<label class="find40">Find an activity<input data-find40="activity" type="search" autocomplete="off" placeholder="Search this category"></label><p class="empty40" data-empty40="activity" hidden>No matching activities.</p><div class="grid27">'+choice.map(k=>{
   const item=desks20.find(a=>a[0]===k);
@@ -17529,18 +18067,26 @@ function householdScene28(c,e){
 hairNames.push('Rain curls','High crest','Lotus buns');
 const garment28=[12,0,13,14,17,19,wardrobe23+15,wardrobe23+16,wardrobe23+17,wardrobe23+18].filter(n=>topStyles[n]);
 const rack28={
- hairIndex:['Hair',hairNames],band28:['Headband',['None','Cloth','Plate','Raised']],
- accessory:['Face gear',['None','Face mask','Half mask','Kasa hat','Neck scarf','Goggles','Ear wraps','Earrings','Round glasses'],true],
+ hairIndex:['Hair',hairNames],get band28(){return ['Headband',ways60().map(w=>w[0])]},
+ get accessory(){return ['Accessories',['Nothing',...first60().map(g=>g.name)]]},
  eyes:['Eyes',['Focused','Sharp','Kind','Calm','Intense','Wide','Sleepy','Narrow'],true],
  mark23:['Marks',['None','Scar','Twin stripes','Seal','Ink']],
  gender:['Build',['male','female'],true],topIndex:['Outfit',garment28.map(i=>topStyles[i].name)],mantle28:['Cloak',['None','Night','Maple','Pine']]
 };
-function costume28(c,k,i){
+// v0.60 Before birth: every free piece and the classics, in any combination. Later: what this person owns.
+const classics60=new Set(Object.values(was60).filter(k=>byGear60.has(k)));
+function first60(){const c=draft28.c,own=draft28.editing;return gear60.filter(g=>g.slot!=='band'&&(own?has60(c,g.key):!g.price||classics60.has(g.key)))}
+function ways60(){const l=[['None',null],['Cloth band',{band:'cloth',at:'brow',tone:1}],...spots60.map(([at,n])=>[n,{band:'home',at,tone:0}])];return draft28.editing&&student60(draft28.c)?l.slice(0,2):l}
+const on60=(c,k,i)=>{const l=worn60(c);if(k==='band28'){const w=ways60()[i]?.[1];return w?!!l.band&&(w.band==='cloth'?l.band==='cloth':l.band!=='cloth'&&l.at===w.at):!l.band}const g=first60()[i-1];return g?l[g.slot]===g.id:!slots60.some(([s])=>s!=='band'&&l[s])};
+function put60(c,k,i,show){
+ if(k==='band28'){const w=ways60()[i]?.[1],l=worn60(c);set60(c,w?{...w,tone:l.band&&l.band!=='cloth'&&w.band!=='cloth'?l.tone:w.tone,cut:false}:{band:''});return}
+ const g=first60()[i-1];if(g)set60(c,{[g.slot]:!show&&worn60(c)[g.slot]===g.id?'':g.id});else set60(c,Object.fromEntries(slots60.filter(([s])=>s!=='band').map(([s])=>[s,''])))
+}
+function costume28(c,k,i,show){
+ if(k==='band28'||k==='accessory')return put60(c,k,i,show);
  c[k]=k==='topIndex'?garment28[i]:rack28[k][2]?rack28[k][1][i]:i;
  if(k==='topIndex')c.coat23=c.topIndex;
  if(k==='hairIndex')c.hairStyle=hairNames[i];
- if(k==='accessory'&&c.accessory==='Kasa hat')c.band28=0;
- if(k==='band28'&&i&&c.accessory==='Kasa hat')c.accessory='None'
 }
 function poses28(c){
  const {age,side}=draft28;
@@ -17548,7 +18094,7 @@ function poses28(c){
  $$('#try28 button').forEach((b,n)=>b.onclick=()=>{
   if(n===1)draft28.age=({8:15,15:30,30:70,70:8})[age];
   else if(n<3)draft28.side=(side+(n?2:4))%3-1;
-  else if(n===3){for(const k of Object.keys(rack28))if(allowed28(k))costume28(c,k,rand(rack28[k][1].length))}
+  else if(n===3){for(const k of Object.keys(rack28))if(allowed28(k)){const n=rack28[k][1].length;if(k==='accessory'){costume28(c,k,0);for(let i=rand(4);i>0;i--)costume28(c,k,1+rand(n-1),true)}else costume28(c,k,rand(n))}}
   else Object.assign(c,draft28.initial);
   if(n<3)poses28(c);else wear28(c)
  })
@@ -17559,26 +18105,27 @@ function allowed28(k){
 function wear28(c,reset=false){
  const {k}=draft28,box=$('#picker28'),scroll=reset?0:box.querySelector('.tiles28')?.scrollTop||0;
  const [label,list,literal]=rack28[k],hair=k==='hairIndex',eyes=k==='eyes',cloth=['mantle28','topIndex','gender'].includes(k);
- const position=q=>q==='topIndex'?garment28.indexOf(c[q]):rack28[q][2]?rack28[q][1].indexOf(c[q]):c[q]||0;
- $('#categories28').innerHTML=Object.entries(rack28).filter(([tag])=>allowed28(tag)).map(([tag,[name,items]])=>'<button aria-pressed="'+(tag===k)+'" data-tag="'+tag+'">'+name+'<small>'+esc(items[position(tag)]||'None')+'</small></button>').join('');
+ const worn=k==='band28'||k==='accessory',position=q=>q==='band28'?ways60().findIndex((w,i)=>on60(c,q,i)):q==='accessory'?0:q==='topIndex'?garment28.indexOf(c[q]):rack28[q][2]?rack28[q][1].indexOf(c[q]):c[q]||0;
+ $('#categories28').innerHTML=Object.entries(rack28).filter(([tag])=>allowed28(tag)).map(([tag,[name,items]])=>'<button aria-pressed="'+(tag===k)+'" data-tag="'+tag+'">'+name+'<small>'+esc(tag==='accessory'?slots60.filter(([s])=>s!=='band'&&worn60(c)[s]).length+' on':items[position(tag)]||'None')+'</small></button>').join('');
  $$('#categories28 button').forEach(b=>b.onclick=()=>{draft28.k=b.dataset.tag;wear28(c,true)});
  const key=hair?'dye28':eyes?'lens28':'sash';
  const colors=hair?palette.hair:eyes?palette.eyes:['#752038',...cloth25];
  box.innerHTML='<div class="strip28"><b>'+label+'</b><span>'+list.length+' looks</span></div><div class="tiles28">'+list.map((s,i)=>{
-  const p={...c};costume28(p,k,i);
-  const part=cloth?'full':eyes?'eyes':'face';
-  return '<button data-item="'+i+'" aria-pressed="'+(position(k)===i)+'"><img alt="" src="'+avatarData(p,15,part)+'">'+living33ReferencePanel(c,k,i,s)+'<small>'+esc(s)+'</small></button>'
- }).join('')+'</div>'+(eyes||hair||k==='topIndex'||k==='band28'?'<div class="dyes28"><div class="strip28">'+(hair?'Hair dye':eyes?'Lenses':'Sash')+'<button id="clear28">'+(hair||eyes?'Inherited':'Reset')+'</button></div><div>'+colors.map((col,j)=>'<button title="'+col+'" aria-label="Color '+(j+1)+'" data-paint="'+col+'" aria-pressed="'+(c[key]===col)+'" style="--dot28:'+col+'"></button>').join('')+'</div></div>':'');
+  const p={...c};if(hair||eyes){const l={...worn60(p)};for(const s of hair?['hat']:['mask','eyes','hat'])delete l[s];if(l.at==='bandana'||eyes&&l.at==='tilt')delete l.band;p.look60={...l,acc:p.accessory}}costume28(p,k,i,true);
+  const part=cloth||worn&&(k==='band28'?['arm','waist'].includes(ways60()[i][1]?.at):['neck','arms','legs','waist','back'].includes(first60()[i-1]?.slot))?'full':eyes?'eyes':'face';
+  return '<button data-item="'+i+'" aria-pressed="'+(worn?on60(c,k,i):position(k)===i)+'"><img alt="" src="'+avatarData(p,15,part)+'">'+(worn?'':living33ReferencePanel(c,k,i,s))+'<small>'+esc(s)+'</small></button>'
+ }).join('')+'</div>'+(k==='band28'&&worn60(c).band?'<div class="dyes28"><div class="strip28">Cloth colour</div><div>'+tones60.map(([n,col],j)=>'<button title="'+n+'" aria-label="'+n+'" data-tone60="'+j+'" aria-pressed="'+(worn60(c).tone===j)+'" style="--dot28:'+(col||(j?c.sash||'#752038':sprite(c,15,'three').wear59.cloth))+'"></button>').join('')+'</div></div>':eyes||hair||k==='topIndex'?'<div class="dyes28"><div class="strip28">'+(hair?'Hair dye':eyes?'Lenses':'Sash')+'<button id="clear28">'+(hair||eyes?'Inherited':'Reset')+'</button></div><div>'+colors.map((col,j)=>'<button title="'+col+'" aria-label="Color '+(j+1)+'" data-paint="'+col+'" aria-pressed="'+(c[key]===col)+'" style="--dot28:'+col+'"></button>').join('')+'</div></div>':'');
  box.querySelector('.tiles28').scrollTop=scroll;
  box.querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>{costume28(c,k,+b.dataset.item);wear28(c)});
+ box.querySelectorAll('[data-tone60]').forEach(b=>b.onclick=()=>{set60(c,{tone:+b.dataset.tone60});wear28(c)});
  box.querySelectorAll('[data-paint]').forEach(b=>b.onclick=()=>{c[key]=b.dataset.paint;wear28(c)});
- if($('#clear28'))$('#clear28').onclick=()=>{c[key]=k==='band28'||k==='topIndex'?'#752038':null;wear28(c)};
- $('#hint28').textContent=eyes?'Awakened eyes override lenses.':hair?'Dye changes your look. Your natural color runs in the family.':'Tap the age below your portrait to see yourself grow.';
+ if($('#clear28'))$('#clear28').onclick=()=>{c[key]=k==='topIndex'?'#752038':null;wear28(c)};
+ $('#hint28').textContent=eyes?'Awakened eyes override lenses.':hair?'Dye changes your look. Your natural color runs in the family.':k==='band28'?draft28.editing?'More colours and the rogue slash are in the Bag: Clothes · Accessories.':'This is how you will wear it. You get the plate at graduation.':k==='accessory'?'Combine as many as you like. The rest waits at the outfitter.':'Tap the age below your portrait to see yourself grow.';
  poses28(c)
 }
 function step28(n,c=character){
  if(draft28.c!==c)resetDraft28(c);
- draft28.initial??=Object.fromEntries([...Object.keys(rack28),'hairStyle','sash','coat23','dye28','lens28'].map(k=>[k,c[k]]));
+ draft28.initial??=Object.fromEntries([...Object.keys(rack28),'hairStyle','sash','coat23','dye28','lens28','look60'].map(k=>[k,c[k]]));
  const title=['Your bloodline','Your wardrobe','Your registry'][n];
  draft28.tab=n;$('#fate28').dataset.page=n;$('.mast28 nav').hidden=!!draft28.editing;
  $('#heading28').innerHTML=crest20()+'<span><small>Slot '+(activeSlot+1)+' · New life</small>'+title+'</span>';
@@ -17593,7 +18140,7 @@ function step28(n,c=character){
 }
 function arrive28(c){
  if(c!==character||c.world)return;
- c.name=c.name.trim()||pick(names);c.startAcc28=c.accessory;
+ c.name=c.name.trim()||pick(names);c.startAcc28=c.accessory;c.start60=c.look60||{...worn60(c)};
  beginLife();
  if(saved9.skip||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const d=document.createElement('dialog');d.id='welcome28';
@@ -17690,7 +18237,7 @@ function fitting28(c){
   $('#short28').textContent='Quick start';draft28.editing=false;
   if(action==='more'){openCreator('edit');return}
   if(action==='save'){
-   for(const key of [...Object.keys(rack28),'hairStyle','dye28','lens28','sash','coat23'])if(key!=='gender')c[key]=draft[key];
+   for(const key of [...Object.keys(rack28),'hairStyle','dye28','lens28','sash','coat23','look60'])if(key!=='gender')c[key]=draft[key];
    if(!c.outfits.includes(c.topIndex))c.outfits.push(c.topIndex);
    if(!everyday.includes(c.accessory)&&!c.gear.includes(c.accessory))c.gear.push(c.accessory);
    saveCurrent()
@@ -21097,15 +21644,16 @@ function lore34NPC(p,c){
   if(group>=0){p.topIndex=lore34TopStart+group;p.bottomIndex=lore34BottomStart+group}
  }
 }
-const lore34Fields=['hairIndex','hairStyle','hairColor','dye28','skin','eyeColor','lens28','topIndex','bottomIndex','height','build','accessory','band28','mantle28','sash','tunic','coat23','cloth41','pants41'];
+const lore34Fields=['hairIndex','hairStyle','hairColor','dye28','skin','eyeColor','lens28','topIndex','bottomIndex','height','build','accessory','band28','look60','mantle28','sash','tunic','coat23','cloth41','pants41'];
 function lore34Options(p,c,player){
  const ids=(a)=>a.map((v,i)=>[i,v.name||v]);
  const own=(a,owned)=>ids(a).filter(([i])=>!player||owned?.includes(i)||i===p.topIndex&&a===topStyles||i===p.bottomIndex&&a===bottomStyles);
  return [
  ['hairIndex','Hair',ids(hairNames)],['hairColor','Natural hair',palette.hair.map(x=>[x,x])],['skin','Skin tone',palette.skin.map(x=>[x,x])],
  ['eyeColor','Eyes',palette.eyes.map(x=>[x,x])],['topIndex','Upper garment',own(topStyles,c.outfits)],['bottomIndex','Lower garment',own(bottomStyles,c.legs)],
- ['accessory','Face gear',(player?[...new Set(['None',...everyday,...(c.gear||[]),p.accessory])]:accessoryNames).map(v=>[v,v])],
- ['band28','Headband',['None','Cloth','Plate','Raised'].map((v,i)=>[i,v])],['mantle28','Cloak',['None','Night','Maple','Pine'].map((v,i)=>[i,v])],['sash','Sash',palette.hair.map(v=>[v,v])],
+ ...slots60.map(([k,n])=>['g60_'+k,n,[['','None'],...gear60.filter(g=>g.slot===k&&(!player||has60(c,g.key)&&!lock60(c,g.key))).map(g=>[g.id,g.name])]]),
+ ...(worn60(p).band?[['g60_at','Headband place',spots60],['g60_tone','Headband colour',tones60.map(([n],i)=>[i,n])],['g60_cut','Rogue slash',[[false,'No'],[true,'Yes']]]]:[]),
+ ['mantle28','Cloak',['None','Night','Maple','Pine'].map((v,i)=>[i,v])],['sash','Sash',palette.hair.map(v=>[v,v])],
  ...(typeof studio41Colors!=='undefined'&&topStyles[p.topIndex]?.studio41?[['cloth41','Upper fabric',[[null,'Original'],...studio41Colors.map(x=>[x,x])]]]:[]),...(typeof studio41Colors!=='undefined'&&bottomStyles[p.bottomIndex]?.studio41?[['pants41','Lower fabric',[[null,'Original'],...studio41Colors.map(x=>[x,x])]]]:[]),
  ['height','Height',Array.from({length:9},(_,i)=>[10+i*10,String(10+i*10)])],['build','Build',Array.from({length:9},(_,i)=>[10+i*10,String(10+i*10)])]
  ]
@@ -21113,6 +21661,7 @@ function lore34Options(p,c,player){
 function lore34CopyLook(source,target,c,player){
  const available=Object.fromEntries(lore34Options(target,c,player).map(([k,label,list])=>[k,new Set(list.map(([v])=>v))]));
  for(const k of lore34Fields){
+  if(player&&['accessory','band28'].includes(k))continue;if(k==='look60'){const l=worn60(source);if(player)dressed60(target,l);else set60(target,{...Object.fromEntries(slots60.map(([s])=>[s,''])),...l});continue}
   if(available[k]&&!available[k].has(source[k]))continue;
   if(source[k]!==undefined&&!['coat23','hairStyle'].includes(k))target[k]=source[k]
  }
@@ -21136,8 +21685,8 @@ function lore34Lab(c,p=c){
  const field=d.querySelector('.lore34fields'),fig=d.querySelector('figure img'),caption=d.querySelector('figcaption');
  function draw(){fig.src=lore34Preview(draft,side);caption.textContent=p.name+' · Age '+p.age+' · '+(hairNames[draft.hairIndex]||'Bald');d.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===side))}
  function fields(){
-  field.innerHTML=opt().map(([k,label,list])=>'<label>'+label+'<select data-look="'+k+'">'+list.map(([v,n])=>'<option value="'+esc(String(v))+'" '+(draft[k]===v?'selected':'')+'>'+esc(String(n))+'</option>').join('')+'</select></label>').join('');
-  field.querySelectorAll('[data-look]').forEach(el=>el.onchange=()=>{let k=el.dataset.look,[,,list]=opt().find(a=>a[0]===k),v=list.find(q=>String(q[0])===el.value)?.[0];if(v===undefined)return;draft[k]=v;if(k==='hairColor')draft.dye28=null;if(k==='eyeColor')draft.lens28=null;if(k==='hairIndex')draft.hairStyle=hairNames[v];if(k==='topIndex')draft.coat23=v;if(k==='accessory'&&v==='Kasa hat')draft.band28=0;if(k==='band28'&&v&&draft.accessory==='Kasa hat')draft.accessory='None';if(k==='topIndex'||k==='bottomIndex')fields();else draw()});
+  field.innerHTML=opt().map(([k,label,list])=>'<label>'+label+'<select data-look="'+k+'">'+list.map(([v,n])=>'<option value="'+esc(String(v))+'" '+((k.startsWith('g60_')?worn60(draft)[k.slice(4)]??(k==='g60_cut'?false:''):draft[k])===v?'selected':'')+'>'+esc(String(n))+'</option>').join('')+'</select></label>').join('');
+  field.querySelectorAll('[data-look]').forEach(el=>el.onchange=()=>{let k=el.dataset.look,[,,list]=opt().find(a=>a[0]===k),v=list.find(q=>String(q[0])===el.value)?.[0];if(v===undefined)return;if(k.startsWith('g60_')){set60(draft,{[k.slice(4)]:v});if(k==='g60_band')fields();return draw()}draft[k]=v;if(k==='hairColor')draft.dye28=null;if(k==='eyeColor')draft.lens28=null;if(k==='hairIndex')draft.hairStyle=hairNames[v];if(k==='topIndex')draft.coat23=v;if(k==='accessory'&&v==='Kasa hat')draft.band28=0;if(k==='band28'&&v&&draft.accessory==='Kasa hat')draft.accessory='None';if(k==='topIndex'||k==='bottomIndex')fields();else draw()});
   draw()
  }
  d.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{side=b.dataset.view;draw()});
@@ -22692,8 +23241,9 @@ function stage40Menu(c,k){
  return ''
 }
 // Menu descriptions and state indicators are derived from actual player state, no new action callbacks.
-const menuTips40={World52:'History, nations & clans',Daily:'Rest, meals & errands',People:'Relationships',Home:'Family & household',Unit22:'Squad roster & drills',Square25:'Explore the district',Pets25:'Summons & companions',Shops:'Supplies & outfitter',Inventory:'Equip your belongings',Train:'Develop your attributes',Jutsu:'Learn & equip arts',Study:'Academy progress',Legends25:'Find a mentor',Contracts:'Ranked assignments',Combat22:'Combat profile',Dojo:'Practice your skills',Goals:'Career & ambitions',Map:'Plan a route',Roads26:'Field journal',Hall25:'Service & politics',STORY:'Story paths',Archive:'Life records',Field:'Local field work',Workshop:'Work & trade',News:'Village dispatches'};
+const menuTips40={Look60:'Headband, mask, hat, glasses, scarf, bandages',World52:'History, nations & clans',Daily:'Rest, meals & errands',People:'Relationships',Home:'Family & household',Unit22:'Squad roster & drills',Square25:'Explore the district',Pets25:'Summons & companions',Shops:'Supplies & outfitter',Inventory:'Equip your belongings',Train:'Develop your attributes',Jutsu:'Learn & equip arts',Study:'Academy progress',Legends25:'Find a mentor',Contracts:'Ranked assignments',Combat22:'Combat profile',Dojo:'Practice your skills',Goals:'Career & ambitions',Map:'Plan a route',Roads26:'Field journal',Hall25:'Service & politics',STORY:'Story paths',Archive:'Life records',Field:'Local field work',Workshop:'Work & trade',News:'Village dispatches'};
 function menuState40(c,k){
+ if(k==='Look60'){const l=worn60(c);return slots60.filter(([s])=>l[s]).length+' on'}
  if(k==='Items56')return c.arch?.order56?'Order':c.arch?.hunt56?'Hunt on':c.world15?.items56?mine56(c).length+' things':'';
  if(k==='Acts55')return c.acts55?.invite?.q<=year25(c)?'Invitation':(c.acts55?.free||0)+' left';
  if(k==='People')return (c.people||[]).filter(p=>p.alive&&!p.unmet20).length+' known';
@@ -22707,7 +23257,7 @@ function menuState40(c,k){
  return ''
 }
 function menuCard40(c,k,title,icon,n,board=false){
- const scene={Acts55:'menus/lantern_save_bridge',Items56:'places56/forge',World52:'battle36/iron_summit_hall',Daily:'world/village_market',People:'events/festival_market',Home:'world/village_residential',Unit22:'war/field_camp',Square25:'events/rooftop_rival',Pets25:'world/forest_river',Shops:'world/ramen_shop',Inventory:'menus/shinobi_archives',Train:'lore_battle/hidden_leaf_training_ground',Jutsu:'arena/waterfall',Study:'world/academy_courtyard',Legends25:'lore_battle/ruined_temple_battle',Contracts:'menus/mission_board',Combat22:'events/exam_arena',Dojo:'battle36/iron_summit_hall',Goals:'events/promotion_hall',Map:'nations/cloud_terrace',Roads26:'lore_battle/great_bridge_mist',Hall25:'nations/stone_cliff',STORY:'events/memorial_shrine',Archive:'menus/lantern_save_bridge',Field:'arena/diagonal_forest',Workshop:'nations/sand_canyon',News:'events/war_alert_gate'};
+ const scene={Acts55:'menus/lantern_save_bridge',Items56:'places56/forge',Look60:'places56/back_alley',World52:'battle36/iron_summit_hall',Daily:'world/village_market',People:'events/festival_market',Home:'world/village_residential',Unit22:'war/field_camp',Square25:'events/rooftop_rival',Pets25:'world/forest_river',Shops:'world/ramen_shop',Inventory:'menus/shinobi_archives',Train:'lore_battle/hidden_leaf_training_ground',Jutsu:'arena/waterfall',Study:'world/academy_courtyard',Legends25:'lore_battle/ruined_temple_battle',Contracts:'menus/mission_board',Combat22:'events/exam_arena',Dojo:'battle36/iron_summit_hall',Goals:'events/promotion_hall',Map:'nations/cloud_terrace',Roads26:'lore_battle/great_bridge_mist',Hall25:'nations/stone_cliff',STORY:'events/memorial_shrine',Archive:'menus/lantern_save_bridge',Field:'arena/diagonal_forest',Workshop:'nations/sand_canyon',News:'events/war_alert_gate'};
  const key=scene[k]||stage40Menu(c,k),art=key?living33Decor(n,key):decor27(n),detail=menuTips40[k]||'',badge=menuState40(c,k);
  const label=art+'<span class="cardMain40">'+glyph27(k,icon)+'<span><b>'+esc(title)+'</b><small>'+esc(detail)+'</small></span></span>'+(badge?'<em class="badge40">'+esc(badge)+'</em>':'');
  return btn(label,()=>go(k),false,(board?'art25 ':'')+'gate27 card40').replace('<button ','<button data-menu-search40="'+esc(title+' '+detail+' '+k)+'" ')
@@ -23778,7 +24328,7 @@ function workshop45(c){
   f('stage').value=Math.max(0,places.findIndex(x=>x.key==='world/academy_courtyard'));f('joint').value=points.indexOf('hand');
   const pause=p=>{playing=!p;toggle.textContent=p?'Play':'Pause';last=0};
   function setup(){
-   const who=roster[num('actor')],actor={...c,...who,age:num('age'),founder30:null,pending:null,people:[]};
+   const who=roster[num('actor')],actor={...c,look60:null,...who,age:num('age'),founder30:null,pending:null,people:[]};
    if(num('hair')){actor.hairIndex=num('hair')-1;actor.hairStyle=hairNames[actor.hairIndex]}
    if(num('top'))actor.topIndex=actor.coat23=studio41Top+num('top')-1;
    if(num('weapon')){actor.weapon11=weapons[num('weapon')-1].name;actor.tools=[...new Set([...(c.tools||[]),actor.weapon11])]}
@@ -24250,7 +24800,7 @@ function stageClock46(c,el,shot,kind,opt){
 const lookKeys46='name age gender skin hairIndex hairColor eyeColor dye28 lens28 mantle28 band28 accessory topIndex bottomIndex clan family eyes brows mouth nose height build tunic sash cloth41 pants41 pants54 bloodline mark23 coat23 guest23 modular34 role personality bond'.split(' ');
 function snapshot46(a){
  if(!a)return null;
- const o={};for(const k of lookKeys46)if(a[k]!=null&&typeof a[k]!=='object'&&String(a[k]).length<140)o[k]=a[k];
+ const o={};for(const k of lookKeys46)if(a[k]!=null&&typeof a[k]!=='object'&&String(a[k]).length<140)o[k]=a[k];if(typeof worn60==='function'&&Object.keys(worn60(a)).length)o.look60={...worn60(a),acc:o.accessory};
  if(a.kit22?.worn)o.kit22={worn:a.kit22.worn};
  if(a.front25)o.front25={dyed:a.front25.dyed,aka:a.front25.aka};
  if(a.eye23)o.eye23={stage:a.eye23.stage};
@@ -24882,7 +25432,8 @@ function commission48(c,n){
  if(old>=n)return;
  c.front25.army=n;const b=book48(c);
  if(old)b.promotions=(b.promotions||0)+1;
- line48(c,(old?'Promoted · ':'Enlisted · ')+['','Village army','Platoon captain','Commander','ANBU'][n])
+ line48(c,(old?'Promoted · ':'Enlisted · ')+['','Village army','Platoon captain','Commander','ANBU'][n]);
+ if(n===4)log('Eight porcelain masks wait in your Bag: Clothes · Accessories. Pick the animal you want to be.')
 }
 
 function fieldArt48(c,e){
@@ -26788,7 +27339,7 @@ const grown52=age=>age<4?.62+age*.05:age<13?.79+(age-4)*.02:age<16?.95:1;
 const looks52=new WeakMap();
 function look52(p,age){
  let m=looks52.get(p);if(!m)looks52.set(p,m=new Map());
- const k=[age,p.topIndex,p.hairIndex,p.accessory].join();if(!m.has(k)){if(m.size>14)m.clear();m.set(k,sprite(p,age,'three'))}return m.get(k)
+ const k=look29(p,age,'three');if(!m.has(k)){if(m.size>14)m.clear();m.set(k,sprite(p,age,'three'))}return m.get(k)
 }
 
 /* ---- Stage ---- */
@@ -28795,7 +29346,7 @@ function headband55(c){
   else{p.job='Student';remember(p,'Did not pass the final exam.')}
  }
  s.out='graduated';s.at=c.age;s.honours=!!r.honours;s.early=!!e.early;c.rank='Academy Graduate';
- if(!c.gear.includes('Cloth headband'))c.gear.push('Cloth headband');c.topIndex=c.coat23??12;c.bottomIndex=0;c.study+=r.honours?2:1;
+ if(!c.gear.includes('Cloth headband'))c.gear.push('Cloth headband');award60(c);c.topIndex=c.coat23??12;c.bottomIndex=0;c.study+=r.honours?2:1;
  const fame=r.honours?5:2;c.stats.Reputation=clamp(c.stats.Reputation+fame);
  certify20(c,'Academy graduation',academies55[c.home].name+' · '+(r.honours?'With honours · ':'')+'Final mark '+r.total+' · Rank '+s.rank+' of '+s.size);
  squad55(c);log('You graduated from the academy'+(r.honours?' with honours':'')+'. Reputation +'+fame+'.');
@@ -29995,11 +30546,11 @@ function donate56(c,it){
  drop56(c,it,'vault',{at:c.loc,who:'Given by '+c.name},'Given to '+sites[c.loc]+' by '+c.name+'.',2);const out=pay55(c,st);log('You give '+name+' to '+sites[c.loc]+'. '+out.join(' · '));saveCurrent();return {out,home}
 }
 const sets56Of=c=>c.arch.sets56??=[];
-function keepSet56(c,n){n=String(n||'').replace(/[<>&"]/g,'').trim().slice(0,18);if(!n)return false;const l=sets56Of(c),w=kitData22(c).worn,r={n,hand:c.empty22?null:tool11(c).art!=null?tool11(c).name:null,worn:{...w},top:c.topIndex,bottom:c.bottomIndex,acc:c.accessory},i=l.findIndex(x=>x.n===n);if(i>=0)l[i]=r;else if(l.length<8)l.push(r);else return false;saveCurrent();return true}
+function keepSet56(c,n){n=String(n||'').replace(/[<>&"]/g,'').trim().slice(0,18);if(!n)return false;const l=sets56Of(c),w=kitData22(c).worn,r={n,hand:c.empty22?null:tool11(c).art!=null?tool11(c).name:null,worn:{...w},top:c.topIndex,bottom:c.bottomIndex,acc:c.accessory,look:{...worn60(c)}},i=l.findIndex(x=>x.n===n);if(i>=0)l[i]=r;else if(l.length<8)l.push(r);else return false;saveCurrent();return true}
 function wearSet56(c,i){
  const r=sets56Of(c)[i];if(!r)return null;const miss=[],bag=kitData22(c),ok=n=>bag.owned.includes(n)&&!far56(c,n);bag.worn={};for(const [s,n] of Object.entries(r.worn))if(!n)bag.worn[s]=n;else if(ok(n))bag.worn[s]=n;else miss.push(n);
  if(r.hand&&c.tools.includes(r.hand)&&!far56(c,r.hand)){c.weapon11=r.hand;c.empty22=false}else if(r.hand)miss.push(r.hand);else{c.empty22=true}
- if(!c.front25?.aka&&c.outfits.includes(r.top)){c.topIndex=r.top;c.coat23=r.top}if(c.legs.includes(r.bottom))c.bottomIndex=r.bottom;if(c.gear.includes(r.acc)||everyday.includes(r.acc)||r.acc==='None')c.accessory=r.acc;saveCurrent();return miss
+ if(!c.front25?.aka&&c.outfits.includes(r.top)){c.topIndex=r.top;c.coat23=r.top}if(c.legs.includes(r.bottom))c.bottomIndex=r.bottom;if(r.look&&typeof r.look==='object')dressed60(c,r.look);else if(c.gear.includes(r.acc)||everyday.includes(r.acc)||r.acc==='None')c.accessory=r.acc;saveCurrent();return miss
 }
 /* ---- Collections ---- */
 const cols56=c=>c.arch.col56??=sets56.map(s=>s[3+1].map(()=>0));
@@ -30326,7 +30877,7 @@ function grad55(c,e){
   pick20('“I’ll be back.”',()=>{s.due=year25(c)+2;s.marks=Object.fromEntries(Object.entries(s.marks).map(([k,v])=>[k,Math.min(100,v+3)]));c.pending=c.arch.after55||null;c.arch.after55=null;startView();finish('You did not pass the final exam. You may try again in six months.',{Happiness:-8},0)},'Repeat · six months')+
   pick20('“Then I will do something else.”',()=>{c.pending=c.arch.after55||null;c.arch.after55=null;startView();quit55(c)},'Leave the academy');
  if(e.step===e.tasks.length)return stage20(c,t,q.honours?'With honours':'Passed',q.honours?'“'+q.total+'. I had to read it twice. Come up here.”':e.refused?'“'+q.total+'. Nobody has ever sat down in that room before. I do not know what to write. So I am writing: passed.”':'“'+q.total+'. Passed. Come up here before I start crying.”','classroom','Final mark '+q.total,'warm')+scores55(e)+
-  (e.early?'':note(q.passed.length+' of your classmates passed. '+(q.failed.length?q.failed.slice(0,3).map(i=>first55(c.people[i])).join(', ')+' did not.':'Everybody did.')))+pick20('Step forward',()=>{headband55(c);renderLife();const f=film55(c);if(!f)renderLife()},'The headband');
+  (e.early?'':note(q.passed.length+' of your classmates passed. '+(q.failed.length?q.failed.slice(0,3).map(i=>first55(c.people[i])).join(', ')+' did not.':'Everybody did.')))+'<div class="gear60 tie60" data-tie60></div>'+pick20('Step forward',()=>{headband55(c);renderLife();const f=film55(c);if(!f)renderLife()},'The headband');
  const u=c.unit22,boss=c.people[u.sensei],two=u.peers.map(i=>c.people[i]);
  return stage20(c,boss,'Team '+u.no,'“'+[c.name,...two.map(p=>p.name)].join('. ')+'. That is all of you? Fine. Tomorrow at dawn. Do not eat breakfast.”','training',boss.name+' · Jōnin')+two.map(p=>who55(c,p,(p.rival?'Rival · ':'')+roles55[p.skill]+' · '+esc(styles55[p.class55?.no||0]))).join('')+who55(c,boss,'Your sensei · '+esc(teachers55[boss.sensei55?.style||0][1]))+
   pick20('Meet the team',()=>{for(const p of [...two,boss])shift20(c,p,4,3);c.pending=c.arch.after55||null;c.arch.after55=null;startView();finish('Team '+u.no+' met on the roof. Your sensei will test you before your first mission.',{Happiness:4},0)},'Continue')
@@ -31361,6 +31912,62 @@ function gauntlet54(){
 $('#chronicleBtn54').onclick=()=>menu54();
 
 
+// views/wardrobe60.js
+// v0.60 The accessory shelf: try anything on, wear what you own, buy the rest on the spot. Used in the Bag and at the outfitter.
+Object.assign(sections10,{Look60:['Accessories','Headbands, masks, hats and everything else you can put on','#a8332c']});
+Object.assign(rooms27,{Look60:['Accessories','people']});
+glyphs27.Look60='M4 5h16v7a8 8 0 0 1-16 0V5zM7 10l4 1m6-1-4 1M9 16h6';
+const shelf60={slot:'band',try:null,kept:new Map()};
+function shelfPage60(){tab='Inventory';reset26('Inventory');bag26.page='Clothes';bag26.part='Accessories';selected=null;sub='';message='';screen('lifeScreen');renderLife()}
+function thumb60(c,g,look){ // a picture is drawn once per look and then used again
+ const {[g.slot]:_,...rest}=look,key=g.key+look29({...c,look60:{...rest,acc:c.accessory}},c.age),old=shelf60.kept.get(key);if(old&&!old.isConnected)return old;
+ const v=draw60(c,g,look);if(shelf60.kept.size>220)shelf60.kept.clear();shelf60.kept.set(key,v);return v
+}
+function draw60(c,g,look){
+ const v=document.createElement('canvas');v.width=v.height=72;const x=v.getContext('2d');x.imageSmoothingEnabled=false;
+ const m=sprite({...c,mantle28:0,look60:{...look,[g.slot]:g.id,...(g.slot==='band'?{at:look.at&&look.band?look.at:'brow',tone:look.band?look.tone:0}:{}),acc:c.accessory}},Math.max(10,c.age),'three'),body=['arms','legs','waist','back'].includes(g.slot)||g.slot==='band'&&['arm','waist'].includes(look.at);
+ const [sx,sy,sw,sh]=body?g.slot==='back'?[-2,18,58,62]:g.slot==='legs'?[8,50,36,30]:[4,38,44,42]:g.slot==='neck'?[8,26,36,32]:[5,2,42,42];
+ const k=72/Math.max(sw,sh);for(const q of [m.rear,m.body,m.head])x.drawImage(q,-sx*k+(72-sw*k)/2,-sy*k+(72-sh*k)/2,52*k,80*k);return v
+}
+function live60(box,model){const v=box.live60;if(!v)return box.live60=live59(model);return live59.again(v)}
+function paintGear60(box,c){
+ const base=worn60(c),t=shelf60.try,slot=shelf60.slot,look=t?{...base,...t}:base,model={...c,look60:{...look,acc:c.accessory}};
+ const list=gear60.filter(g=>g.slot===slot),eager=t&&t[slot]?byGear60.get(slot+':'+t[slot]):null,b=look.band;
+ const chip=(on,attr,label,extra='')=>'<button type="button" '+attr+' aria-pressed="'+!!on+'" '+extra+'>'+label+'</button>';
+ box.innerHTML='<div class="top60"><div class="mirror60"></div><div class="slots60" aria-label="Where to wear it">'+slots60.map(([k,n])=>chip(k===slot,'data-s60="'+k+'"',n+(base[k]?'<i aria-label="worn"></i>':''))).join('')+'</div></div>'+
+  (slot==='band'&&b?'<div class="ways60"><div>'+spots60.map(([k,n])=>chip(look.at===k,'data-at60="'+k+'"',n)).join('')+'</div><div class="tones60">'+tones60.map(([n,col],i)=>chip(look.tone===i,'data-tone60="'+i+'"','','title="'+n+'" aria-label="'+n+'" style="--c60:'+(col||(i?c.sash||'#752038':sprite(c,Math.max(10,c.age),'three').wear59.cloth))+'"')).join('')+(b!=='cloth'?chip(look.cut,'data-cut60','Rogue slash'):'')+'</div></div>':'')+
+  '<div class="grid60">'+'<button type="button" data-g60="" aria-pressed="'+!look[slot]+'"><span class="none60"></span><small>Nothing</small></button>'+list.map(g=>'<button type="button" data-g60="'+g.key+'" aria-pressed="'+(look[slot]===g.id)+'"><small>'+esc(g.name)+'</small>'+(has60(c,g.key)?'':'<em>'+(lock60(c,g.key)||g.price.toLocaleString()+' ryō')+'</em>')+'</button>').join('')+'</div><div class="deal60" role="status"></div>';
+ const mirror=box.querySelector('.mirror60'),front=sprite(model,Math.max(8,c.age),'full');front.className='front60';front.setAttribute('role','img');front.setAttribute('aria-label','Front view');
+ if(box.live60)box.live60.look=sprite(model,Math.max(8,c.age),'three');mirror.append(front,live60(box,model));
+ for(const e of box.querySelectorAll('[data-g60]'))if(e.dataset.g60)e.prepend(thumb60(c,byGear60.get(e.dataset.g60),look));
+ const deal=box.querySelector('.deal60');
+ if(eager&&!has60(c,eager.key)){const why=lock60(c,eager.key)||(c.loc>=5?'Only in a village':c.money<eager.price?'You have '+c.money.toLocaleString()+' ryō':'');deal.innerHTML='<span><b>'+esc(eager.name)+'</b><small>'+esc(why||'Trying it on')+'</small></span><button type="button" class="hot26" '+(why?'disabled':'')+'>Buy · '+eager.price.toLocaleString()+' ryō</button>';
+  deal.querySelector('button').onclick=()=>{const extra=t;if(buy60(c,eager.key,{at:extra.at,tone:extra.tone,cut:extra.cut})){shelf60.try=null;saveCurrent();toast(eager.name+' is yours');document.querySelectorAll('#sheet10 .numbers27 span:last-child b').forEach(m=>m.textContent=c.money.toLocaleString());again()}}}
+ const again=()=>{const a=box.closest('article'),y=a?.scrollTop,s=box.querySelector('.slots60')?.scrollLeft;paintGear60(box,c);if(a)a.scrollTop=y;const n=box.querySelector('.slots60');if(n)n.scrollLeft=s};
+ const change=o=>{if(t&&t.band)shelf60.try={...t,...o};else{set60(c,o);saveCurrent()}again()};
+ box.querySelectorAll('[data-s60]').forEach(e=>e.onclick=()=>{shelf60.slot=e.dataset.s60;shelf60.try=null;again()});
+ box.querySelectorAll('[data-at60]').forEach(e=>e.onclick=()=>change({at:e.dataset.at60}));
+ box.querySelectorAll('[data-tone60]').forEach(e=>e.onclick=()=>change({tone:+e.dataset.tone60}));
+ const cut=box.querySelector('[data-cut60]');if(cut)cut.onclick=()=>change({cut:!look.cut});
+ box.querySelectorAll('[data-g60]').forEach(e=>e.onclick=()=>{
+  const key=e.dataset.g60,g=byGear60.get(key);if(!key){shelf60.try=null;set60(c,{[slot]:''});saveCurrent();return again()}
+  if(has60(c,key)&&!lock60(c,key)){shelf60.try=null;wear60(c,key);saveCurrent()}else shelf60.try=t&&t[slot]===g.id?null:{[slot]:g.id,...(slot==='band'?{at:look.at||'brow',tone:look.tone??0,cut:!!look.cut}:{})};again()
+ })
+}
+// Graduation: nobody else ties it for you. Only a tap is remembered, looking changes nothing.
+function paintTie60(box,c){
+ const w=c.band60||{at:'brow',tone:0},model={...c,look60:{...worn60(c),band:plate60(c),at:w.at||'brow',tone:w.tone||0,cut:false,acc:c.accessory}},chip=(on,attr,label,extra='')=>'<button type="button" '+attr+' aria-pressed="'+on+'" '+extra+'>'+label+'</button>';
+ box.innerHTML='<b>How do you tie it?</b><div class="mirror60"></div><div class="ways60"><div>'+spots60.map(([k,n])=>chip(model.look60.at===k,'data-at60="'+k+'"',n)).join('')+'</div><div class="tones60">'+tones60.map(([n,col],i)=>chip(model.look60.tone===i,'data-tone60="'+i+'"','','title="'+n+'" aria-label="'+n+'" style="--c60:'+(col||(i?c.sash||'#752038':sprite(c,Math.max(10,c.age),'three').wear59.cloth))+'"')).join('')+'</div></div>';
+ const front=sprite(model,Math.max(8,c.age),'full');front.className='front60';if(box.live60)box.live60.look=sprite(model,Math.max(8,c.age),'three');box.querySelector('.mirror60').append(front,live60(box,model));
+ const tie=o=>{c.band60={at:w.at||'brow',tone:w.tone||0,...o};saveCurrent();const s=box.querySelector('.ways60>div').scrollLeft;paintTie60(box,c);box.querySelector('.ways60>div').scrollLeft=s};
+ box.querySelectorAll('[data-at60]').forEach(e=>e.onclick=()=>tie({at:e.dataset.at60}));box.querySelectorAll('[data-tone60]').forEach(e=>e.onclick=()=>tie({tone:+e.dataset.tone60}))
+}
+function mountGear60(c){
+ const box=document.querySelector('#sheet10 [data-gear60]'),tie=document.querySelector('#sheet10 [data-tie60],#desk20 [data-tie60]');
+ if(box)paintGear60(box,c);if(tie)paintTie60(tie,c)
+}
+
+
 // views/tidy58.js
 // v0.58 Clean menus. Every page opens in one frame: picture and title, a strip of numbers, the content, the same bar at the bottom.
 // Nothing here knows any rules. It moves finished elements with their handlers, so every button keeps doing what it did.
@@ -31464,7 +32071,7 @@ document.querySelector('.covermenu').insertAdjacentHTML('afterbegin','<button id
 header9(null);getSlots();resumeButton21();
 $('#credits29').onclick=()=>{
  const d=show24('Credits');
- d.querySelector('.inside24').innerHTML='<h2>ShinobiWORLD</h2><p>The Last Lantern · 0.59-Claude</p><p>A fan-made shinobi life simulator.</p><p>Original game score · Twilight patrol, Village lanterns, Storm front. Eight new regional and battle pieces created with OpenAI Sound. Effects synthesized in Web Audio.</p><p>Six places added in 0.56 were painted with Canva’s image tool.</p><p>Kiwi Soda by jeti · adapted under CC BY 4.0. Cormorant Garamond · SIL Open Font License.</p><button class="btn" type="button">Return to title</button>';
+ d.querySelector('.inside24').innerHTML='<h2>ShinobiWORLD</h2><p>The Last Lantern · 0.60-Claude</p><p>A fan-made shinobi life simulator.</p><p>Original game score · Twilight patrol, Village lanterns, Storm front. Eight new regional and battle pieces created with OpenAI Sound. Effects synthesized in Web Audio.</p><p>Six places added in 0.56 were painted with Canva’s image tool.</p><p>Kiwi Soda by jeti · adapted under CC BY 4.0. Cormorant Garamond · SIL Open Font License.</p><button class="btn" type="button">Return to title</button>';
  d.querySelector('.inside24 button').onclick=()=>d.close();d.showModal()
 };
 
