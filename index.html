@@ -20022,7 +20022,7 @@ function lure63(c,e){
 function seek63(c,e,i){
  const m=combat30(c,e),s=m.seek63;if(m.focus!=='mirage'||!s||auto11||timing||c.pending!==e||e.live31||e.result)return;
  const stage=$('#field8');if(stage?.burst63)return;const right=i===s.real;
- const done=()=>{if(stage)stage.burst63=null;if(c.pending===e&&m.focus==='mirage'&&m.seek63===s)settle30(c,e,right?'Perfect':'Miss','seek')};
+ const done=()=>{if(stage)stage.burst63=null;$('#battle11')?.classList.remove('found63');if(c.pending===e&&m.focus==='mirage'&&m.seek63===s)settle30(c,e,right?'Perfect':'Miss','seek')};
  cue46(right?'burst':'breath',right?'battle':'voice',{priority:5});
  if(!stage||quiet23()||saved9.skip)return done();
  stage.burst63={at:performance.now(),pick:i,right};$('#battle11')?.classList.add('found63');setTimeout(done,760)
@@ -20176,7 +20176,7 @@ function duelUI(c,e){
   btn(c.chronicle54?'Leave':e.mode==='test'||sandbox26?'Exit test':'Save & exit',()=>{if(timing)return;if(e.mode==='test')return exit18(false);auto11=false;clearTimeout(clock11);stopScene();stopMeter();$('#battle11')?.remove();saveCurrent();renderSlots();screen('saveScreen')})+'</div></section>'
 }
 function sync30(c,e,d){
- const m=combat30(c,e);d.classList.toggle('steps30',e.page30===6);d.classList.toggle('root30',e.page30==null&&!e.actor23&&!m.focus&&!e.result);d.classList.toggle('mind63',m.focus==='mirage'||!!e.dream63);
+ const m=combat30(c,e);d.classList.toggle('steps30',e.page30===6);d.classList.toggle('root30',e.page30==null&&!e.actor23&&!m.focus&&!e.result);d.classList.toggle('mind63',m.focus==='mirage'||!!e.dream63);d.classList.toggle('found63',!!d.querySelector('#field8')?.burst63); // locked only while the chosen figure is shown
  d.classList.toggle('result30',!!e.result);
  const moves=d.querySelector('#moves7');moves.scrollTop=0;
  const stage=d.querySelector('#field8');
