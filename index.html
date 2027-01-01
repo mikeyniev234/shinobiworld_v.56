@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ShinobiWORLD · The Last Lantern · v0.61-Claude</title><link rel="preload" as="image" href="./art/40a035252929-kurama.webp" fetchpriority="high"><link rel="preload" as="image" href="./art/471550d2ad1c-ink29.webp" fetchpriority="high"><link rel="preload" as="image" href="./art/a04e503e00b8-night28.webp" fetchpriority="high">
+<title>ShinobiWORLD · The Last Lantern · v0.62-Claude</title><link rel="preload" as="image" href="./art/40a035252929-kurama.webp" fetchpriority="high"><link rel="preload" as="image" href="./art/471550d2ad1c-ink29.webp" fetchpriority="high"><link rel="preload" as="image" href="./art/a04e503e00b8-night28.webp" fetchpriority="high">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#162b26">
 <meta name="shinobi-build" content="lantern50">
 <meta name="mobile-web-app-capable" content="yes">
@@ -5130,6 +5130,15 @@ html body #app #lifeScreen #battle11#battle11 #arena30 #moves7#moves7 .beast61{g
 .in61:not(.slim61) .say61{border-top:0;border-left:2px solid var(--b61,#c08a3e);display:flex;flex-direction:column;justify-content:center}
 }
 
+/* v0.62 The Long Night */
+.lamps62{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:8px 0 2px;text-align:center}
+.lamps62 small{display:block;font-size:9px;line-height:1.2;opacity:.85}
+.lamp62{display:inline-block;width:42px;height:51px;max-width:100%;background:url("./art/bd6df50d707b-lamps62.webp") calc(var(--k)*-42px) 0/252px 51px no-repeat;image-rendering:auto;filter:drop-shadow(0 0 7px #ffb84a88)}
+.lamp62.out62{filter:grayscale(1) brightness(.34)}
+.lamp62.safe62{filter:drop-shadow(0 0 9px #ffd873)}
+html body .bp61.wick62{background:url("./art/bd6df50d707b-lamps62.webp") 0 0/222px 45px no-repeat #10222b!important}
+.desk62 .in62{margin-bottom:10px}
+
 /* v0.58 Clean menus: one frame, one row, one bar, one colour world. Made by tools/css58.py */
 :is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58){display:flex!important;flex-direction:column!important;position:fixed!important;inset:0!important;margin:auto!important;height:calc(98dvh - var(--safeTop,0px) - var(--safeFoot,0px))!important;max-height:none!important;overflow:hidden!important}
 :is(#z#z#z#z#z#z#z#z#z#z#z#z#z,#sheet10.frame58) [hidden]{display:none!important}
@@ -5374,7 +5383,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 <div class="covermenu"><button id="titlePlay">Play</button><button id="titleLoad">Load game</button><button id="chronicleBtn54">Chronicle</button><button id="titleCredits">Settings</button></div>
 <div class="ribbon24"><button id="trialBtn18">Combat trial</button><button id="invite24">Share &amp; install</button><button id="credits29">Credits</button></div>
-</div><div class="version">v0.61-Claude</div></section>
+</div><div class="version">v0.62-Claude</div></section>
 <section class="screen" id="saveScreen" aria-labelledby="archiveHead32">
  <canvas id="bridge32" aria-hidden="true"></canvas>
  <div id="vault32">
@@ -7670,12 +7679,13 @@ if(portrait&&rec?.move==='Jutsu'){
  // Somebody with a beast in them is drawn aside first, then the chakra is laid around the finished figure.
  let spot61=null;
  function fighter(img,x,y,side,attack,hurt,guard,owner=null,primary=true){
+  if(e.night62&&side===-1&&!e.social13&&(owner?owner.id===e.id:target===e.id))return foe62(g,e,x,y,{t:time,attack,hurt});
   const foe=e.foe61,mine=side===1&&e.b61?.f&&c.jin61&&!e.social13&&(owner?owner===c:!actor||!x),theirs=side===-1&&foe?.f&&!e.social13&&(owner?owner.id===e.id:target===e.id);
   if(theirs&&foe.wild)return wild61(g,e,x,y,{t:time,attack,hurt});
-  const f=mine?{i:c.jin61.i,form:e.b61.f,tails:Math.max(1,e.b61.t)}:theirs?{i:foe.i,form:foe.f,tails:Math.max(1,foe.t||1)}:null;if(!f)return figure61b(img,x,y,side,attack,hurt,guard,owner,primary);
+  const f=mine?{i:c.jin61.i,form:e.b61.f,tails:Math.max(1,e.b61.t)}:theirs?{i:foe.i,form:foe.f,tails:Math.max(1,foe.t||1)}:null,lit62b=!f&&side===1&&e.light62>0&&!e.social13&&(owner?owner===c:!actor||!x);if(!f&&!lit62b)return figure61b(img,x,y,side,attack,hurt,guard,owner,primary);
   const S=2,cw=190,ch=170,cx=95,cy=140,cv=fighter.cv61??=document.createElement('canvas'),q=cv.getContext('2d'),live=g;if(cv.width!==cw*S){cv.width=cw*S;cv.height=ch*S}q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,cv.width,cv.height);q.imageSmoothingEnabled=false;q.setTransform(S,0,0,S,(cx-x)*S,(cy-y)*S);
   spot61=null;g=q;try{figure61b(img,x,y,side,attack,hurt,guard,owner,primary)}finally{g=live}
-  g.save();g.translate(x,y);cloak61(g,cv,S,cx*S,cy*S,spot61||[2,-21,1,side],{...f,t:time,key:'ft'+side,roar:attack?1:0,slam:attack?.5:0,lift:hurt?.5:0});g.restore()
+  g.save();g.translate(x,y);if(lit62b)light62Body(g,cv,S,cx*S,cy*S,time);else cloak61(g,cv,S,cx*S,cy*S,spot61||[2,-21,1,side],{...f,t:time,key:'ft'+side,roar:attack?1:0,slam:attack?.5:0,lift:hurt?.5:0});g.restore()
  }
  function figure61b(img,x,y,side,attack,hurt,guard,owner=null,primary=true){
  const champion=owner?owner.founder30:(side===1?c.founder30:c.people[target]?.founder30);
@@ -7862,6 +7872,7 @@ if(portrait&&rec?.move==='Jutsu'){
  g.restore()
  }
  function down31(img,x,y,side,k,p=1){
+  if(side===-1&&e.night62)return foe62(g,e,x,y,{t:time,hurt:true,fall:Math.min(1,p)});
   if(side===-1&&e.foe61?.wild)return wild61(g,e,x,y+Math.min(1,p)*10,{t:time,hurt:true,alpha:1-.45*Math.min(1,p)});
   // Collapse around the knees, then settle the shoulder on the floor.
   const v=clamp(p),fall=v<1&&window.gsap?sample45('drop',v,tracks45.drop):1-Math.pow(1-v,2),land=Math.sin(v*Math.PI);
@@ -8331,7 +8342,7 @@ function resolveMove(grade){
  }
  const multiplier={Cut:.78,Pierce:.87,Parry:.5,Surge:1.65,Trap:.6,Rush:1.44,Sweep:.72,Elbow:1.47,Flow:.66,Clinch:e.intent==='Heavy'?1.7:.78};
  value*=multiplier[move]??1;
- if(e.b61&&!e.actor23)value*=power61(c,e,cast,beast,art);
+ if(e.b61&&!e.actor23)value*=power61(c,e,cast,beast,art);if(e.light62>0&&!e.actor23)value*=1.42;
  if(cast&&art&&clean&&e.mode!=='test'&&c.arch){
   const scores=chron29(c).scores;
   value*=1+Math.min(8,Math.floor((scores[art]||0)/3))*.01;
@@ -8416,6 +8427,7 @@ function resolveMove(grade){
  if(god26(c)&&dealt>0)dealt*=5;
  e.relay23=false;
  if(hitWeak)dealt=Math.round(dealt*1.2);
+ if(e.night62&&dealt>0){const [v62,word62]=strike62(c,e,dealt,clean,hitWeak);dealt=v62;detail+=word62}
  e.enemy=Math.max(0,e.enemy-dealt);
  if(dealt>0&&!partner){hit56.land();detail+=hit56.say}
  e.bonus23=!!(hitWeak&&!wasExtra&&e.enemy>0);
@@ -8458,7 +8470,7 @@ function resolveMove(grade){
   }
  }
  if(e.goal54&&counter>0)counter=Math.round(counter*e.goal54.bite);
- if(e.b61&&!e.actor23)counter=guard61(c,e,counter);
+ if(e.b61&&!e.actor23)counter=guard61(c,e,counter);if(e.night62||e.light62>0)counter=guard62(c,e,counter,guard&&!miss||dodge||slip&&clean||['Perfect','Good'].includes(m.response));
  counter=cover31(unit31(e,e.actor23),counter);
  const label=move==='Aid'?'Field dressing':move==='Summon'?ally26(c).move:partner?partner.label:drawing?'Drew '+weapon.name:move==='Tool'&&weapon.art===0?'Throw kunai':art||moves11(c,e).find(row=>row[0]===id)?.[1]||move;
  if(e.mark24&&--e.mark24.turns<=0)delete e.mark24;
@@ -8499,7 +8511,7 @@ function finishTurn31(c,e,state,play=false){
  if(!e.bonus23){e.round++;rest53(e)}e.intent=e.phase21===1?'Block':state.seal?'Block':pick(['Strike','Strike','Heavy','Block']);
  if(e.phase21===1)e.phase21=2;
  if(typeof fallout48==='function')fallout48(c,e,state);
- if(!e.hp&&!e.actor23)save61(c,e);turn61(c,e);rise61(c,e);
+ if(!e.hp&&!e.actor23)save61(c,e);turn61(c,e);rise61(c,e);turn62(c,e);
  next23(e);
  goal54(c,e);
  if(!e.result&&(!e.enemy||!e.hp)){e.result=e.enemy?'loss':'win';e.round=Math.max(1,e.round-1);
@@ -8533,7 +8545,7 @@ function endDuel(result){
  if(won&&sight23(c))(c.eye23??={stage:0,focus:0,duels:0}).duels++;
  if(typeof remember46==='function'&&e.mode!=='test')remember46(c,(practice?'Spar':'Duel')+' · '+p.name,(won?'Victory':result==='loss'?'Defeat':'Withdrawal')+' · '+(e.report||'The exchange ended.'),p,'duel');
  afterDuel22(c,e,result);track49(c,result,p,e);after56(c,e,p,result);done61(c,e,p,result);
- if(e.mode==='beast61')return back61(c,e,result);
+ if(e.mode==='beast61')return back61(c,e,result);if(e.mode==='night62')return back62(c,e,result);
  if(['hunter49','warrant49'].includes(e.mode))return endCurrent49(c,e,p,result);
  if(e.op48)return back48(c,e,result);
  if(['grad55','field55','exam55'].includes(e.mode)&&c.arch.bout55)return back55(c,e,result);
@@ -8762,10 +8774,10 @@ function renderLife(){
  if(!c.arch.dead&&!c.pending&&tab==='Life'&&c.actions&&due&&!(due[0]==='Chunin'&&(c.arch.director29?.exam===c.year||c.arch.director29?.postpone===year25(c)))&&c.called13!==due[0]&&due[1].every(([,v,t])=>v>=t)){c.pending={type:'exam13',rank:due[0]};saveCurrent()}
  
  let h=c.pending&&c.pending.type!=='duel'?openScene20(c,c.pending):'';
- let menu=c.pending||tab==='Life'?'':({Host61:host61View,Nine61:nine61View,World52:atlas52,Acts55:free55,Items56:items56View,Look60:()=>'<div class="gear60" data-gear60></div>',Current49:current49,Art33:living33Collection,Roads26:log26,Ward25:ward25,Legends25:mentors25,Hall25:hall25,Pets25:pets26,Square25:square25,Codex23:index23,Teachers23:teachers23,Eyes23:eyes23,Signs23:signs23,Cast23:mentors25,Unit22:squad27,Combat22:radar22,Kit22:market26,Journey:square25,Menu21:menu27,Ending:c=>ending21(c,false),Archive:documents20,Workshop:workshop20,Contracts:contracts20,Home:household20,Practice:studyArts20,News:news17,ACTIVITIES:menu27,WORLD:c=>groupMenu15('WORLD'),PERSONAL:c=>groupMenu15('PERSONAL'),STORY:c=>link13('Journey')+groupMenu15('STORY')+endLink21(c),Chronicle:c=>storyShortcut20(c,0)+diary42(c)+chronicle14(c),Ledger:c=>storyShortcut20(c,1)+journal19(c),Inventory:inventory26,Field:field13,Path:c=>paths13(c,false),Study:academy27,Dojo:dojo11,Revenge:revenge11,Tools:armory11,All:menu10,Fun:outings10,Daily:daily27,People:peoplePanel,Map:travel,Train:train27,Goals:c=>link13('Path')+link13('Revenge')+career(c),Shops:market26,Jutsu:arts10})[tab](c);
+ let menu=c.pending||tab==='Life'?'':({Host61:host61View,Nine61:nine61View,Night62:night62View,World52:atlas52,Acts55:free55,Items56:items56View,Look60:()=>'<div class="gear60" data-gear60></div>',Current49:current49,Art33:living33Collection,Roads26:log26,Ward25:ward25,Legends25:mentors25,Hall25:hall25,Pets25:pets26,Square25:square25,Codex23:index23,Teachers23:teachers23,Eyes23:eyes23,Signs23:signs23,Cast23:mentors25,Unit22:squad27,Combat22:radar22,Kit22:market26,Journey:square25,Menu21:menu27,Ending:c=>ending21(c,false),Archive:documents20,Workshop:workshop20,Contracts:contracts20,Home:household20,Practice:studyArts20,News:news17,ACTIVITIES:menu27,WORLD:c=>groupMenu15('WORLD'),PERSONAL:c=>groupMenu15('PERSONAL'),STORY:c=>link13('Journey')+groupMenu15('STORY')+endLink21(c),Chronicle:c=>storyShortcut20(c,0)+diary42(c)+chronicle14(c),Ledger:c=>storyShortcut20(c,1)+journal19(c),Inventory:inventory26,Field:field13,Path:c=>paths13(c,false),Study:academy27,Dojo:dojo11,Revenge:revenge11,Tools:armory11,All:menu10,Fun:outings10,Daily:daily27,People:peoplePanel,Map:travel,Train:train27,Goals:c=>link13('Path')+link13('Revenge')+career(c),Shops:market26,Jutsu:arts10})[tab](c);
   renderArchive20(c,h);
  $$('[data-act]').forEach(b=>b.onclick=actions[+b.dataset.act]);
- open10(c,menu);frame58(c);home58(c);mountGear60(c);if(c.pending?.type==='duel')mount11(c,c.pending);$('#app .top').inert=false;bind20(c);if(c.pending?.type==='watch48')mount48(c,c.pending);mount55(c);mount61(c);reader42(c);living33Observe(c);queueBackground37();
+ open10(c,menu);frame58(c);home58(c);mountGear60(c);if(c.pending?.type==='duel')mount11(c,c.pending);$('#app .top').inert=false;bind20(c);if(c.pending?.type==='watch48')mount48(c,c.pending);mount55(c);mount61(c);mount62(c);reader42(c);living33Observe(c);queueBackground37();
 }
 
 $("#titlePlay").onclick=()=>{renderSlots();screen("saveScreen")};$("#titleLoad").onclick=()=>{renderSlots();screen("saveScreen")};$("#titleCredits").onclick=()=>$('#settingsBtn').click();
@@ -9643,7 +9655,7 @@ function life17(text){
    const all=[...e.party23,...e.foes23];
    if(new Set(all.map(p=>p.id)).size!==all.length||all.some(p=>!Number.isInteger(p.id)||!c.people[p.id]||!Number.isFinite(p.hp)||p.hp<0)||e.party23.some(p=>!Number.isFinite(p.cp)||!Number.isFinite(p.max))||e.foes23.some(p=>!Object.hasOwn(break23,p.intent))||!Object.hasOwn(break23,e.intent))throw Error()
   }
-  check55(c);checkActs55(c);check56(c);check61(c);
+  check55(c);checkActs55(c);check56(c);check61(c);check62(c);
   if((c.pending?.type==='episode29'||c.pending?.mode==='reel29')&&!c.arch?.reel29)throw Error();
   if(c.arch?.reel29){
    const r=c.arch.reel29;
@@ -10896,7 +10908,7 @@ function newYear20(c){
  if(c.age===7){c.topIndex=c.coat23??1;c.bottomIndex=1;c.rank='Academy Student';log('School begins. Your uniform is waiting by the door.');certify20(c,'Academy enrollment',villages[c.home]+' · Incoming class of '+c.year)}
  if(c.age===12&&schooling55(c))log(c.loc===c.home?'Your last school year is over. The final exam is today.':'The final exam is waiting for you at home.');
  if(c.age===12&&!schooling55(c)&&c.school55?.out!=='left'){c.rank='Academy Graduate';if(!c.gear.includes('Cloth headband'))c.gear.push('Cloth headband');award60(c);c.topIndex=c.coat23??12;c.bottomIndex=0;log('Your classroom years end. Earn study credits and mastery to take the Genin test.');certify20(c,'School record','Coursework finished · '+c.study+' credits. Genin certification requires a separate exam.')}
- const gone=c.people.filter(p=>p.alive);year7(c);school(c);term55(c);season55(c);season56(c);circuit55(c);world15(c);season61(c);tick13(c);census49(c);
+ const gone=c.people.filter(p=>p.alive);year7(c);school(c);term55(c);season55(c);season56(c);circuit55(c);world15(c);season61(c);season62(c);tick13(c);census49(c);
  let report=report20(c);if(typeof chronicleYear52==='function')chronicleYear52(c,report);report.results.push(...(register49(c).notes||[]).slice(0,2));ageWounds22(c,report);advanceField20(c,report);
  for(let p of gone.filter(p=>!p.alive)){
   if(p.unmet20&&!p.life49?.legend)continue;
@@ -11008,6 +11020,7 @@ function openScene20(c,e){
  if(['school55','grad55','field55','exam55','act55'].includes(e.type))return scene55(c,e);
  if(e.type==='item56')return scene56(c,e);
  if(e.type==='beast61')return scene61(c,e);
+ if(e.type==='night62')return scene62(c,e);
  if(e.type==='home28')return householdScene28(c,e);
  if(e.type==='road26')return incident26(c,e);
  if(e.type==='road54')return roadScene54(c,e);
@@ -12904,7 +12917,7 @@ function advance23(c){
  c.season=(c.season+1)%4;c.actions=2;c.social=2;c.stats.Stamina=clamp(c.stats.Stamina+16);
  const season=['Spring','Summer','Autumn','Winter'][c.season];
  log(season+' · '+(3*c.q23)+' months past your birthday. '+seasons8[c.season][1]);
- term55(c);season55(c);season56(c);year55(c);season61(c);
+ term55(c);season55(c);season56(c);year55(c);season61(c);season62(c);
  fieldSeason25(c);if(!c.pending&&!quiet28(c)&&!c.front25.queue.length&&!field55Start(c)&&!school55(c))seasonal23(c);startView();saveCurrent();renderLife()
 }
 function mode23(c,a){
@@ -13091,7 +13104,7 @@ function redScene23(c,e){
 }
 // Player-supplied sheets are sampled in the game, keeping save files art-free.
 const guardian23=new Image(),relicArt23=new Image();
-guardian23.fetchPriority='low';guardian23.decoding='async';guardian23.src='./art/3a6d096042a0-guardian.webp';relicArt23.fetchPriority='low';relicArt23.decoding='async';relicArt23.src='./art/eda0e153f9b6-relic.webp';
+guardian23.fetchPriority='low';guardian23.decoding='async';guardian23.src='./art/ef90b8ef4cfa-guardian62.webp';relicArt23.fetchPriority='low';relicArt23.decoding='async';relicArt23.src='./art/eda0e153f9b6-relic.webp';
 const relics23={'Temari’s fan':[211,6,82,73],'Fūma shuriken':[292,7,75,77],'Flying thunder kunai':[17,105,56,46],'Samehada':[74,137,98,102],'Executioner cleaver':[3,162,74,73],'Triple-bladed scythe':[168,145,82,88],'Mountain gunbai':[345,141,78,93],'Crimson gourd':[130,3,82,90],'Demon windmill':[292,7,75,77]};
 for(const [name,art,k] of [['Temari’s fan',8,3],['Samehada',14,4],['Kiba twin swords',4,3],['Hiramekarei',12,4],['Nuibari',10,3],['Shibuki',12,3],['Kabutowari',12,3],['Sword of Nunoboko',10,4],['Totsuka blade',10,4],['Chakra cannon',7,4],['Shinobi gauntlet',7,2],['Truth-seeking orbs',6,4],['Yata mirror',8,4],['Third Kazekage puppet',13,4],['Killer B’s swords',4,3]]){
  stock11.push({...stock11.find(x=>x.art===art),name,art,k,dmg:14+4*k,price:500*(k+1)})
@@ -17108,7 +17121,7 @@ function seedTest26(c){
  if(o.pets){friends26.forEach(t=>f.pets[t.name]=90);b.tamer=true}
  if(o.pet||o.pets){f.pet=o.pet||'Kibi';f.pets[f.pet]=90;b.petView='show'}
  if(o.war)warStart25(c,c.home,(c.home+1)%5);
- if(o.jin)grant61(c);
+ if(o.jin)grant61(c);if(o.night)grant62(c);
  c.events=['Dev Test · '+c.name+' · '+c.rank+' · Temporary life.'];boost26(c)
 }
 function testGate26(){
@@ -17150,7 +17163,7 @@ function controls26(d){
  numeric('Starting age','age',12,0,80)+numeric('Birth year','year',1,1,100)+sel('Rank','rank',lists.rank)+sel('Difficulty','diff',lists.diff,'Normal')+
  origins+sel('Hairstyle','hair',lists.hair)+sel('Active pet','pet',lists.pet,'Kibi')+
  numeric('Money','money',10000,0,9999999)+numeric('Mastery','mastery',20,0,100)+numeric('Stats · 0 for natural','boost',0,0,100)+'</div>'+
- [['eyes','Awaken eye to final stage'],['gear','Full equipment and wardrobe'],['arts','Learn the jutsu catalog'],['pets','All companions and Beast Tamer'],['war','Start during a war'],['jin','Carry a tailed beast, fully trained']].map(([k,l])=>flag(l,k,false)).join('')+
+ [['eyes','Awaken eye to final stage'],['gear','Full equipment and wardrobe'],['arts','Learn the jutsu catalog'],['pets','All companions and Beast Tamer'],['war','Start during a war'],['jin','Carry a tailed beast, fully trained'],['night','The evening before the Long Night']].map(([k,l])=>flag(l,k,false)).join('')+
  '<button>Start test life</button>';
  const hide=()=>{d.close();dial.close()};
  if(life)$('#lab46').onclick=()=>soundWorkshop46();
@@ -17268,8 +17281,8 @@ function open27(c,d,h,scroll){
 function menu27(c){
  const set=sub||'Life';
  const tabs=[['Life','Life'],['Ninja','Shinobi'],['World','World']];
- const groups={Life:['Acts55','Items56','Look60','Daily','People','Home','Unit22','Square25','Pets25','Shops','Inventory'],Ninja:[...(c.jin61?.know?['Host61']:[]),'Train','Jutsu','Study','Legends25','Contracts','Combat22','Dojo','Goals'],World:['Map','Roads26','Hall25','World52','Nine61','STORY','Archive','Field','Workshop','News']};
- const fallback={Acts55:['Free time','sun'],Items56:['Belongings','pouch'],Look60:['Accessories','people'],World52:['Shinobi world','map'],Host61:['The one inside','star'],Nine61:['The nine beasts','map'],Art33:['Living art archive','files'],Field:['Field work','map'],Dojo:['Dojo','sword'],Workshop:['Work','pouch'],News:['News','letter'],Roads26:['Field journal','page']};
+ const groups={Life:['Acts55','Items56','Look60','Daily','People','Home','Unit22','Square25','Pets25','Shops','Inventory'],Ninja:[...(c.jin61?.know?['Host61']:[]),'Train','Jutsu','Study','Legends25','Contracts','Combat22','Dojo','Goals'],World:['Map','Roads26','Hall25','World52','Nine61',...(c.world15?.n62?.s?['Night62']:[]),'STORY','Archive','Field','Workshop','News']};
+ const fallback={Acts55:['Free time','sun'],Items56:['Belongings','pouch'],Look60:['Accessories','people'],World52:['Shinobi world','map'],Host61:['The one inside','star'],Nine61:['The nine beasts','map'],Night62:['The Long Night','star'],Art33:['Living art archive','files'],Field:['Field work','map'],Dojo:['Dojo','sword'],Workshop:['Work','pouch'],News:['News','letter'],Roads26:['Field journal','page']};
  const choice=groups[set]||groups.Life;
  return '<div class="menuTitle36"><small>SHINOBI WORLD / DIRECTORY</small><b>'+esc(sites[c.loc])+'</b><span>Choose an activity · '+c.actions+' actions remaining</span></div>'+switch27(tabs,set)+'<label class="find40">Find an activity<input data-find40="activity" type="search" autocomplete="off" placeholder="Search this category"></label><p class="empty40" data-empty40="activity" hidden>No matching activities.</p><div class="grid27">'+choice.map(k=>{
   const item=desks20.find(a=>a[0]===k);
@@ -20072,6 +20085,7 @@ function angle53(c,e,canvas,rec,q,t,clock){
 const labels30=['Ninja tools','Jutsu','Attack','Tactics','Supplies','Escape'];
 function portrait30(p){
  if(p.beast61!=null){const u=faceUrl61(p.beast61);return '<img alt="" src="'+(u==='none'?face61(p.beast61,48).toDataURL():u.slice(4,-1))+'">'}
+ if(p.night62){const u=face62(p.night62);if(u)return '<img alt="" src="'+u+'">'}
  if(p.founder30==null)return face(p);
  const im=founder291(p.founder30,0,0),v=document.createElement('canvas');v.width=v.height=48;v.getContext('2d').drawImage?.(im,-18,-5);return '<img alt="" src="'+v.toDataURL()+'">' // head and shoulders, like every other portrait
 }
@@ -20131,7 +20145,7 @@ function duelUI(c,e){
    return '<div class="tabs30">'+back+'</div>'+body
   }
   if(e.b61?.crisis&&!auto11)return beastPage61(c,e,command);
-  return [beastBar61(c,e,tab),
+  return [lightBar62(c,e),beastBar61(c,e,tab),
    command('Attack','Taijutsu',10,()=>tab(2),'red30'),
    command('Jutsu',loadout11(c).filter(Boolean).length+' equipped',2,()=>tab(1),'violet30'),
    command('Ninja tools',tool11(c).name||'Empty hand',0,()=>tab(0),'gold30'),
@@ -20143,7 +20157,7 @@ function duelUI(c,e){
   ].join('')
  }
  const set=command23(c,e);
- const statuses=[e.b61?.f?forms61[c.jin61.i][e.b61.f-1]:'',e.foe61?.f&&!e.foe61.wild?forms61[e.foe61.i][e.foe61.f-1]:'',m.response?m.response==='Miss'?'Exposed':'Counter read':'',m.form?m.formArt+' ×'+m.form:'',e.prime?'Primed ×1.7':'',e.shield18?'Barrier':'',e.burn?'Burn ×'+e.burn:'',e.weak?'Weakened ×'+e.weak:'',e.chain18>1?'Chain ×'+e.chain18:'',rules53()&&e.habit53?.n>1?'Repeating · Change it up':'',fury53(e)?'Enraged':'',e.loose22?.hit?'Kunai lodged':'',...harm22(c).map(w=>w.label)].filter(Boolean);
+ const statuses=[...status62(e),e.light62>0?'Light ×'+e.light62:'',e.b61?.f?forms61[c.jin61.i][e.b61.f-1]:'',e.foe61?.f&&!e.foe61.wild?forms61[e.foe61.i][e.foe61.f-1]:'',m.response?m.response==='Miss'?'Exposed':'Counter read':'',m.form?m.formArt+' ×'+m.form:'',e.prime?'Primed ×1.7':'',e.shield18?'Barrier':'',e.burn?'Burn ×'+e.burn:'',e.weak?'Weakened ×'+e.weak:'',e.chain18>1?'Chain ×'+e.chain18:'',rules53()&&e.habit53?.n>1?'Repeating · Change it up':'',fury53(e)?'Enraged':'',e.loose22?.hit?'Kunai lodged':'',...harm22(c).map(w=>w.label)].filter(Boolean);
  return '<section id="arena30"><div class="ground30"></div>'+
   '<header class="round30"><strong>R '+String(e.round).padStart(2,'0')+'</strong><span>'+esc(objective30(c,e))+'</span><small>'+esc(terrain11(c,e))+'</small></header>'+
   '<div class="pair30">'+card(active,ally?ally.hp:e.hp,ally?ally.max:e.max,false)+card(p,e.enemy,e.cap,true)+'</div>'+
@@ -23889,6 +23903,60 @@ living33Assets['motion/rear_jutsu_cast']='./art/307df46c3cbf-f44_rear_jutsu_cast
 living33Assets['motion/rear_punch']='./art/160ad79c3b36-f44_rear_punch.webp';
 
 
+// content/places62.js
+// v0.62 Fight places with a painting of their own: number of the place, picture, where its floor begins, and where it ends if there is an edge in front.
+const places62={
+ 1:['./art/5800c1f11721-place62_1.webp',.85],
+ 3:['./art/288c39e741bc-place62_3.webp',.845,.92],
+ 14:['./art/6b247e8dd6cb-place62_14.webp',.78],
+ 17:['./art/4e919937cbe8-place62_17.webp',.745,.835],
+ 23:['./art/a7bb7b364d3d-place62_23.webp',.785,.865],
+ 32:['./art/c852265b347d-place62_32.webp',.8],
+ 33:['./art/74d4072a1a45-place62_33.webp',.765,.84],
+ 35:['./art/2ab5918b97f4-place62_35.webp',.84],
+ 37:['./art/1ef7855a83c5-place62_37.webp',.855,.94],
+ 40:['./art/27199d63de79-place62_40.webp',.82,.99],
+ 41:['./art/a4c72087c685-place62_41.webp',.8],
+ 42:['./art/8529bfdc0ba6-place62_42.webp',.87],
+ 43:['./art/1de0775f19a3-place62_43.webp',.8],
+ 47:['./art/1aa5578d9cbb-place62_47.webp',.83,.895],
+ 48:['./art/90a5bb7235ce-place62_48.webp',.78],
+ 50:['./art/61e049c00b08-place62_50.webp',.8],
+ 51:['./art/865d29d053f7-place62_51.webp',.79,.855],
+ 65:['./art/adc21951f288-place62_65.webp',.81,.92],
+ 66:['./art/6b5894066e09-place62_66.webp',.815,.925],
+ 67:['./art/f0b36d57f8c6-place62_67.webp',.79],
+ 69:['./art/d265b91f0db7-place62_69.webp',.78,.865],
+ 71:['./art/6318245d9eb6-place62_71.webp',.775,.855],
+ 73:['./art/98328a1f3a22-place62_73.webp',.76],
+ 74:['./art/ebe0540d8a37-place62_74.webp',.76],
+ 75:['./art/16d88acb4bf5-place62_75.webp',.8],
+ 76:['./art/f1c3153c7274-place62_76.webp',.77],
+ 79:['./art/de200ede7ee9-place62_79.webp',.75],
+ 80:['./art/9571d25f69da-place62_80.webp',.775,.94],
+ 81:['./art/2769ec2d7255-place62_81.webp',.765,.89],
+ 82:['./art/6f66f51daa83-place62_82.webp',.885,.97],
+ 83:['./art/264bb990a5a2-place62_83.webp',.8],
+ 85:['./art/820fa64624b2-place62_85.webp',.9],
+ 86:['./art/417e06c0fad2-place62_86.webp',.765,.86],
+ 90:['./art/71386630518b-place62_90.webp',.8],
+ 93:['./art/dc6a0e9e8f00-place62_93.webp',.82],
+ 94:['./art/4ac06e4e958b-place62_94.webp',.845,.915],
+ 95:['./art/9f55f5bbaa7d-place62_95.webp',.8],
+ 96:['./art/c45befc4aa87-place62_96.webp',.78],
+ 98:['./art/41220702ec1c-place62_98.webp',.775],
+ 99:['./art/497d31f89e4e-place62_99.webp',.79],
+ 101:['./art/f5fa265c9de0-place62_101.webp',.85],
+ 102:['./art/938555c4c9f5-place62_102.webp',.79,.84],
+ 107:['./art/36f40e2f0050-place62_107.webp',.845,.905],
+ 110:['./art/9d34c013c316-place62_110.webp',.8]
+};
+for(const n in places62)living33Assets['places/p'+n]=places62[n][0];
+['plain','hall','dawn','river'].forEach((k,n)=>living33Assets['night62/'+k]=['./art/18caa16b9aad-night62_0.webp','./art/418766d0e6aa-night62_1.webp','./art/cf2140eead8a-night62_2.webp','./art/3ce56fa3fa86-night62_3.webp'][n]);
+const edge62=key=>key.startsWith('places/p')?places62[key.slice(8)]?.[2]??1:1;
+const floor62=key=>key.startsWith('places/p')?places62[key.slice(8)]?.[1]:({'night62/plain':.77,'night62/hall':.8,'night62/dawn':.78,'night62/river':.8})[key];
+
+
 // views/world44.js
 // The original stage IDs and all actor / story indices stay in place.
 const country44=new Map(nations44.map(s=>[s.loc,s]));
@@ -23896,6 +23964,7 @@ for(const {key,name,ambient} of nations44)stageRegistry40.push([key.split('/')[1
 const district44=(loc)=>country44.get(loc)?.key||'';
 function place44(s){
  if(!s)return '';
+ if(places62[s.i])return 'places/p'+s.i;
  const areas=[/dango row|rain market/i,/gourd bazaar|wind tower post|scorpion cut/i,/water tower quay|jetty/i,/earth tower approach|terrace farms|platoon camp/i,/lightning tower balcony|high dojo/i];
  return areas[s.loc]?.test(s.name)?district44(s.loc):''
 }
@@ -24087,21 +24156,26 @@ function studioBrowser44(c,manifest){
 
 // Project the back edge of the walkable area just behind the rearmost
 // fighter. Reframe the sky and foreground independently on tall phones.
+// The painting keeps its width. Its floor line lies a little behind the furthest feet, and from there the floor comes towards you.
+const stageCv44=document.createElement('canvas');let stageStamp44='';
 function paintFloor44(g,im,key,w,h,t,pan,horizon){
- const s=nations44.find(p=>p.key===key);
- const seam=Math.min(h*.75,Math.max(h*.23,Math.round(horizon)));
- const iw=im.naturalWidth,ih=im.naturalHeight;
- const floor=Math.round(ih*(s?.ground[1]??.65));
- const m=Math.max((w+4)/iw,seam/floor,(h-seam)/Math.max(1,ih-floor));
- const sw=w/m,sy=seam/m;
- const x=Math.max(0,Math.min(iw-sw,(iw-sw)*.5+pan/m*.30+Math.sin(t*.54)*2));
- // Both slices share a single cover scale and meet at the authored floor.
- const fg=Math.min(ih-floor,(h-seam)/m);
- g.save();g.imageSmoothingEnabled=false;
- g.drawImage(im,x,Math.max(0,floor-sy),sw,sy,0,0,w,seam);
- g.drawImage(im,x,floor,sw,fg,0,seam,w,h-seam);
- const shadow=g.createLinearGradient(0,seam,0,h);shadow.addColorStop(0,'#18253b00');shadow.addColorStop(.50,'#17223922');shadow.addColorStop(1,'#090d20ad');
- g.fillStyle=shadow;g.fillRect(0,seam,w,h-seam);g.restore()
+ const s=nations44.find(p=>p.key===key),iw=im.naturalWidth,ih=im.naturalHeight,floor=Math.round(ih*(floor62(key)??s?.ground[1]??.65)),P=h>=300?2:1,tall=h>w;
+ const W=Math.ceil(w/P),H=Math.ceil(h/P),top=tall?Math.round(H*.1):0,y=Math.round(Math.min(h*.8,Math.max(h*.23,horizon+h*.055))/P);
+ const m=Math.max((W+4)/iw,(y-top)/floor),sw=W/m,room=Math.max(0,iw-sw),x=Math.max(0,Math.min(room,Math.round((room*.5+pan/P/m*.3+Math.sin(t*.54)*2)*m)/m));
+ const stamp=[key,W,H,y,Math.round(x*m)].join();
+ if(stamp!==stageStamp44){
+  stageStamp44=stamp;const cv=stageCv44;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const q=cv.getContext('2d');q.imageSmoothingEnabled=true;q.imageSmoothingQuality='medium';
+  const up=Math.min(floor,y/m),from=y-up*m;q.drawImage(im,x,floor-up,sw,up,0,from,W,up*m);
+  if(from>0){q.save();q.translate(0,from);q.scale(1,-1);q.drawImage(im,x,0,sw,from/m,0,0,W,from);q.restore()}
+  const rows=Math.round(ih*edge62(key))-floor-2,seen=Math.max(1,tall?Math.min(H-y,Math.round(H*.15)):H-y);let lo=0,hi=1.7;
+  for(let n=0;n<14;n++){const a=(lo+hi)/2;if(seen/(m*a)*Math.log(1+a)>rows)lo=a;else hi=a}
+  const near=seen/m>rows?hi:0;
+  for(let d=0,from=0;d<H-y;d+=2){const z=1+near*Math.min(1.3,d/seen),sh=2/(m*z);let u=from%(2*rows);if(u>rows)u=2*rows-u;q.drawImage(im,x+(sw-sw/z)/2,Math.min(floor+rows+2-sh,floor+u),sw/z,sh,0,y+d,W,2);from+=sh}
+ }
+ g.save();g.imageSmoothingEnabled=false;g.drawImage(stageCv44,0,0,W*P,H*P);
+ const shadow=g.createLinearGradient(0,y*P,0,h);shadow.addColorStop(0,'#18253b00');shadow.addColorStop(.50,'#17223922');shadow.addColorStop(1,'#090d20ad');
+ g.fillStyle=shadow;g.fillRect(0,y*P,w,h-y*P);g.restore()
 }
 
 
@@ -27423,7 +27497,7 @@ function air52(g,W,H,t,season,amount){
  }
 }
 function paint52(g,W,H,floorH,b,t,c){
- if(b.b61)return paint61(g,W,H,floorH,b,t,c);
+ if(b.b61)return paint61(g,W,H,floorH,b,t,c);if(b.n62)return paint62(g,W,H,floorH,b,t,c);
  const p=Math.min(1,t/b.sec),im=living33Image(b.plate),ease=p*p*(3-2*p);
  g.globalAlpha=1;g.fillStyle='#0c1220';g.fillRect(0,0,W,H);
  const still=b.pose==='none',zoom=still?1.03+.09*ease:1.02;
@@ -27754,9 +27828,9 @@ function inner61(g,W,H,i,o){
 // A figure as in every scene, with the chakra of its beast around it when it has one.
 const body61=document.createElement('canvas');
 function figure61(g,img,pose,x,y,scale,o={}){
- const f=o.form;if(!f?.form)return drawFigure52(g,img,pose,x,y,scale,o);
+ const f=o.form;if(!f?.form&&!o.light)return drawFigure52(g,img,pose,x,y,scale,o);
  const S=2;body61.width=136*S;body61.height=136*S;const q=body61.getContext('2d');q.imageSmoothingEnabled=false;const J=drawFigure52(q,img,pose,68*S,114*S,S,{...o,side:1});
- g.save();g.translate(Math.round(x),Math.round(y));g.scale((o.side||1)*scale,scale);cloak61(g,body61,S,68*S,114*S,[J.lean,J.hip,1,1],{...f,t:o.t||0,key:(o.key||'fig')});g.restore();return J
+ g.save();g.translate(Math.round(x),Math.round(y));g.scale((o.side||1)*scale,scale);if(!f?.form)light62Body(g,body61,S,68*S,114*S,o.t||0);else cloak61(g,body61,S,68*S,114*S,[J.lean,J.hip,1,1],{...f,t:o.t||0,key:(o.key||'fig')});g.restore();return J
 }
 // A place outside with you in it: the sealing court, the street afterwards, the road in the rain, the cave, the water.
 function stage61Scene(g,W,H,place,t,hero,size,pose){
@@ -27969,13 +28043,13 @@ function fx53(g,plan,d){
  const draw=shapes53[plan.shape];if(!draw)return false;
  g.save();draw(pen53(g),{...d,ink:plan.ink,c:inks53[plan.ink],s:d.s*plan.size,size:plan.size,n:plan.seed,big:plan.size>1.2});g.restore();return true
 }
-// The guardian painting, cut free of its backdrop: dark pixels become clear and the edges fade into the flame.
-const guard53=new Map();
+// The guardian: one painting in white light. Every eye gives it a colour of its own.
+const guard53=new Map(),guardInk53=[[255,138,60],[79,214,122],[90,124,255],[150,196,224],[192,124,255]];
 function guardian53(n){
  if(typeof guardian23==='undefined'||!guardian23.naturalWidth)return null;
  const i=[0,4,2,3,3,1][n%6];if(guard53.has(i))return guard53.get(i);
- const cv=document.createElement('canvas'),g=cv.getContext('2d');cv.width=120;cv.height=124;g.drawImage(guardian23,i*409+12,15,380,920,0,0,120,124);
- const im=g.getImageData(0,0,120,124),a=im.data;for(let y=0;y<124;y++)for(let x=0;x<120;x++){const o=(y*120+x)*4,l=Math.max(a[o],a[o+1],a[o+2]),e=Math.min(1,Math.min(x,119-x)/26,Math.min(y,123-y)/16);a[o+3]=Math.round(Math.max(0,Math.min(1,(l-46)/110))*e*255)}
+ const cv=document.createElement('canvas'),g=cv.getContext('2d'),ink=guardInk53[i];cv.width=120;cv.height=124;g.imageSmoothingQuality='medium';g.drawImage(guardian23,0,0,120,124);
+ const im=g.getImageData(0,0,120,124),a=im.data;for(let o=0;o<a.length;o+=4){if(!a[o+3])continue;const l=(a[o]+a[o+1]+a[o+2])/765,k=Math.max(0,l*1.7-.9);for(let c=0;c<3;c++)a[o+c]=Math.round(Math.min(255,ink[c]*Math.min(1,.16+l*1.1)*(1-k)+255*k));a[o+3]=a[o+3]<90?0:225}
  g.putImageData(im,0,0);guard53.set(i,cv);return cv
 }
 
@@ -32551,6 +32625,52 @@ sick|friend|known|home|They asked for you|Somebody in the next street is dying, 
 trial|elder|known|shrine|Who pays for the wall?|A wall fell in the market quarter on the night that you lost your temper. They have brought you the bill, and a crowd.|Pay it, and carry bricks>->vt+10 pay-240 rp+2 fe-4>By the third day somebody brings you water. By the fifth day it is soup.|Say that it was not your fault>Intelligence>vt-2 ld+2>They find a crack from the year of the flood. Nobody apologises.>vt-7 fe+4>The crowd goes very quiet.|Thank the crowd for coming>->rs+3 fe+7 vt-5>It laughs so hard that you have to sit down. Nobody else does.`.split('\n').map(r=>{const [id,who,when,kind,title,text,...o]=r.split('|');return {id,who,when:when.split(' '),kind,title,text,o:o.map(x=>{const [l,t,a,b,c,d]=x.split('>');return {l,t:t==='-'?'':t,a,b,c,d}})}});
 
 
+// content/night62.js
+// v0.62 The Long Night. A story that belongs to this game: six First Lanterns, the thing that eats light, and the names inside it.
+const akari62='Akarikui';
+const lamps62=[
+ {loc:0,n:'The Branch Lantern',at:'the Hidden Leaf',say:'It hangs in a tree that has grown around it.',dark:'Nobody in the Leaf can hum the lullaby any more. Everybody knows that there was one.',back:'In the Leaf a baker hums while he works. Halfway through he stops, and starts to cry, and goes on humming.'},
+ {loc:1,n:'The Clay Lantern',at:'the Hidden Sand',say:'It stands in a well, so that the water is never alone.',dark:'In the Sand people stand at the well with their buckets and cannot think of the word for what is in it.',back:'In the Sand somebody says “water” out loud, and then everybody says it.'},
+ {loc:2,n:'The Float Lantern',at:'the Hidden Mist',say:'It swims at the mouth of the harbour and has never been tied to anything.',dark:'In the Mist eleven boats came home. Nobody on the quay could say whose they were.',back:'In the Mist the boats have their names back. Three of them turn out to be called Hana.'},
+ {loc:3,n:'The Deep Lantern',at:'the Hidden Stone',say:'It hangs at the bottom of the oldest shaft. You can see it from the top as a star.',dark:'In the Stone they counted the miners at the gate, and did not know how many there should be.',back:'In the Stone the gatekeeper counts to forty-one, and it is right.'},
+ {loc:4,n:'The Storm Lantern',at:'the Hidden Cloud',say:'Lightning lights it. It has to be held still for that, and somebody always does.',dark:'In the Cloud a whole class forgot the name of its teacher. So did the teacher.',back:'In the Cloud a class stands up and says good morning, with the name.'},
+ {loc:7,n:'The Ferry Lantern',at:'Ferry Port',say:'It hangs on a hook at the last ferry. Whoever is late can see it.',dark:'The night ferry still runs. Nobody remembers where to.',back:'The night ferry has passengers again. One of them has been waiting for eleven days and is not even angry.'}
+];
+// What old people tell you, if you sit down and have time. Every one of these is a light it cannot eat.
+const tales62=[
+ ['Sato, who mended nets','She talked to the nets. “They listen better than you,” she told her husband, every day for forty years. He tells it with his hand on a net.'],
+ ['Old Genba','He lost his left shoe in every war that he was in. In his daughter’s house there is a box with three right shoes.'],
+ ['Mina, aged six','When she was grown up she wanted to be a bridge. Not to build one. To be one.'],
+ ['The cook of the third company','Nobody had ever asked for his name. That was the point of the story, said the man who told it, and then he could not go on.'],
+ ['Ryo and Ryo','Two men with the same name who loved the same woman. She married the baker. They were best friends until the end.'],
+ ['Grandmother Ito','She kept one chair free at her table for anybody who came late. Years after, people still came late on purpose.'],
+ ['Tetsu, who carried stones','He built the wall behind the school. One stone is upside down. He said that this one was his.'],
+ ['Hana, who rang the bell','She rang it on the wrong day. Everybody came out to complain. An hour later the river came in, and there was nobody at home.']
+];
+const truth62=[
+ 'It eats light. That is all that anybody can tell you.',
+ 'Long ago people hung up a lantern for everybody who died, and said the name to it every evening.',
+ 'After the first great war there were too many names. So somebody built one lantern that was large enough for all of them. They called it Akari. It means light.',
+ 'For a hundred years people told it the names. Then fewer. Then the last one who knew the list was very old, and then it was evening and nobody came.',
+ 'It got up and went looking for them. It is not hungry for light. It thinks that they are still in there.'
+];
+const walkers62={name:'Snuffer',say:'Six thin legs, and a moon for a face. It came for the lamp.'};
+// The three parts of the last night. cap: how much it can take. bite: how hard it hits.
+const phases62=[
+ {k:'legs',t:'The legs',goal:'Break its plates',cap:.95,bite:.7,pose:0,line:'Clean hits crack the black plates. Break all four of them.',warn:'It lifts both front legs. Guard, or move.'},
+ {k:'ribs',t:'The ribs',goal:'Free the lights',cap:1.05,bite:.76,pose:1,line:'Every clean hit frees a stolen light. As long as it has them, it heals.',warn:'It breathes in.'},
+ {k:'mask',t:'The mask',goal:'Keep your name',cap:1,bite:.8,pose:2,line:'It wants your name. Every name that you were told holds it off once.',warn:'It leans down, as if you had whispered something.'}
+];
+const ends62={
+ broken:['The night was broken','The mask split from top to bottom, and everything that was inside went home.'],
+ kept:['The night was told to sleep','Somebody sat down in front of it and said the names, until it was a lantern again.'],
+ carried:['The night has somebody who carries it','The last flame went into two hands, and has not gone out since.'],
+ lost:['The night went on','It went over the mountains at sunrise and took what it had. People lit the lamps again with matches.'],
+ others:['The night was broken by others','It took forty people and nine hours. Most of the names of the forty are known.']
+};
+const wick62=12; // how often the Last Light can burn
+
+
 // engine/beast61.js
 // v0.61 Rules of the nine. World: c.world15.b61 (one record per beast, kept across lives). Player: c.jin61 (only while you carry one).
 // A beast follows the chronicle until somebody in this world changes its road; from then on its years are its own.
@@ -32806,6 +32926,100 @@ function check61(c){
 function grant61(c){
  if(c.jin61)return;file20(c);universe17(c);const i=rand(9);host61(c,i,'offer',{tr:60});Object.assign(c.jin61,{know:2,tr:70,ti:72,rs:70,sy:82,ct:82,bp:100,tails:i+1,forms:[2,3,4,5,6],bomb:1,past:3,flags:{met:1,kept:1,past:1,stood:1,mirror:1,gate:1}});c.jin61.seal.l=0;c.jin61.seal.f=4
 }
+
+
+// engine/night62.js
+// v0.62 The Long Night: how it begins, what it takes from people, the three parts of the last fight, and how it can end. Nothing is drawn here.
+const night62=c=>{const w=universe17(c);return w.n62??={s:0,y:0,t:0,z:0,n:0,at:-1,lit:[1,1,1,1,1,1],gone:[],end:'',by:''}};
+const self62=c=>c.n62??={tales:[],allies:[],form:0,wick:0,used:0,log:[],seen:{}};
+const lit62=c=>night62(c).lit.filter(Boolean).length,truth62At=c=>Math.min(truth62.length-1,Math.floor((self62(c).tales.length+1)/2));
+const queue62=(c,o)=>c.front25&&c.front25.queue.push({type:'night62',...o});
+const note62=(c,t)=>{const s=self62(c);s.log.unshift([c.age,t]);s.log.length=Math.min(24,s.log.length)};
+const waiting62=c=>c.pending?.type==='night62'||!!c.arch?.fight62||!!c.front25?.queue.some(q=>q.type==='night62');
+/* ---- Once a season ---- */
+function season62(c){
+ if(!c.arch||c.arch.dead||c.founder30!=null||!c.front25)return;const n=night62(c),now=year25(c),s=c.n62;
+ if(s?.form&&s.wick<wick62&&now-s.used>3&&rand(4)===0)s.wick++;
+ if(!n.s){if(c.age>=18&&(c.year>=46||c.age>=27)&&rand(100)<22)begin62(c);return}
+ if(n.s===4){if(c.age>5&&c.year>n.z&&n.end!=='lost'&&c.year-(self62(c).seen.names||0)>4&&rand(100)<14&&!waiting62(c)){self62(c).seen.names=c.year;queue62(c,{n:'names'})}return}
+ if(c.age<16)return others62(c); // whoever began this is gone, and you are a child
+ if(waiting62(c)||now<=n.t)return;
+ if(n.s===1)return queue62(c,{n:'keeper'});
+ const left=[0,1,2,3,4,5].filter(k=>n.lit[k]===1);
+ if(n.s===2&&left.length&&n.lit.filter(v=>!v).length<3){n.at=left[roll17(c.world15,left.length)];return queue62(c,{n:'letter',k:n.at})}
+ if(n.s===2){n.s=3;n.t=now}queue62(c,{n:'eve'})
+}
+function begin62(c){const n=night62(c);if(n.s)return;n.s=1;n.y=c.year;n.t=year25(c);queue62(c,{n:'omen'})}
+function others62(c){const n=night62(c);n.s=4;n.z=c.year;n.end='others';n.by='forty people';light62All(c);bulletin17(c,ends62.others.join('. '))}
+/* ---- A First Lantern holds, or goes out ---- */
+function lamp62(c,k,ok){
+ const n=night62(c),L=lamps62[k];n.lit[k]=ok?2:0;n.n++;n.at=-1;n.t=year25(c);
+ if(ok){note62(c,L.n+' is still burning.');return}
+ note62(c,L.n+' went out.');bulletin17(c,L.dark);
+ // People there lose the thread. They know that they know you.
+ for(const p of c.people.filter(p=>p.alive&&p.place===L.loc&&p.beast61==null&&p.night62==null&&!p.unmet20&&p.bond>15&&p.bond<85).sort((a,b)=>b.bond-a.bond).slice(0,4)){const v=Math.min(14,Math.round(p.bond*.3));p.bond-=v;n.gone.push([p.id,v]);remember(p,'Could not think of your name.')}
+}
+function light62All(c){const n=night62(c);for(const [id,v] of n.gone){const p=c.people[id];if(p?.alive){p.bond=clamp(p.bond+v+4);remember(p,'Remembered your name, all at once.')}}n.gone=[];n.lit=[1,1,1,1,1,1]}
+function finish62(c,end){
+ const n=night62(c),s=self62(c);n.s=4;n.z=c.year;n.end=end;n.by=c.name;if(end==='lost')n.lit=n.lit.map(v=>v?1:0);else light62All(c);if(end==='carried'){s.form=1;s.wick=wick62}
+ bulletin17(c,ends62[end].join('. '),true);note62(c,ends62[end][0]+'.');certify20(c,'The Long Night',ends62[end][1]);delete c.arch.fight62;delete c.arch.bout55
+}
+/* ---- Who comes along ---- */
+const friends62=c=>c.people.filter(p=>p.alive&&p.age>13&&p.age<80&&p.beast61==null&&p.night62==null&&!p.unmet20&&p.bond>=40&&!self62(c).allies.includes(p.id)).sort((a,b)=>b.bond-a.bond);
+function ally62(c,p){const s=self62(c);if(!p||s.allies.length>=6||s.allies.includes(p.id))return false;s.allies.push(p.id);note62(c,p.name+' will stand next to you.');return true}
+const beastAlly62=c=>c.jin61&&c.jin61.know>1&&!c.jin61.part&&stage61(c.jin61)>=3?c.jin61.i:-1;
+const band62=c=>self62(c).allies.filter(id=>c.people[id]?.alive);
+function tale62(c){const s=self62(c),left=tales62.map((_,k)=>k).filter(k=>!s.tales.includes(k));if(!left.length)return -1;const k=left[rand(left.length)];s.tales.push(k);note62(c,'You were told about '+tales62[k][0]+'.');return k}
+/* ---- The fights ---- */
+function level62(c){const v=['Strength','Speed','Intelligence','Stamina'].map(k=>c.stats[k]||0).sort((a,b)=>b-a);return Math.max(38,Math.min(84,Math.round((v[0]+v[1]+v[2])/3)))}
+function body62(c,k){
+ const big=k==='akari';let p=c.people.find(p=>p.night62===k);if(!p){p=kin(c,big?'The Lantern Eater':walkers62.name,c.loc);p.night62=k;p.unmet20=true}
+ forgeFoe49(c,p,level62(c)+(big?1:-7),big?3:2);p.role=p.job=big?'The Lantern Eater':'Nobody knows';p.name=big?akari62:walkers62.name;p.age=40;p.alive=true;p.place=c.loc;return p
+}
+function battle62(c,k,ph,ctx,o={}){
+ const f=ph?phases62[ph-1]:null,hold=structuredClone(c.pending);c.pending=null;c.arch.fight62={...ctx,hold};
+ c.arch.bout55={plate:o.plate||(ph?'night62/plain':''),place:o.place||(ph?'The plain before the mountains':sites[c.loc]),mode:'night62',line:f?f.goal:'Drive it off'};
+ const spare=c.actions;c.actions=Math.max(1,c.actions);beginDuel(body62(c,k),'night62');c.actions=spare;const e=c.pending;
+ if(e?.type!=='duel'){c.pending=hold;delete c.arch.fight62;delete c.arch.bout55;return false}
+ e.noLethal49=true;e.night62={k,ph:ph||0,plates:ph===1?4:0,crack:0,lights:ph===2?6:0,lost:0,shield:ph===3?self62(c).tales.length:0,said:0,warn:0,safe:0,help:ph?band62(c):[],beast:ph?beastAlly62(c):-1};
+ e.enemy=e.cap=Math.round(e.cap*(f?f.cap+(6-lit62(c))*.035:.85));if(o.hp)e.hp=Math.max(1,Math.min(e.max,Math.round(e.max*o.hp)));e.report=f?f.line:walkers62.say;saveCurrent();renderLife();return true
+}
+function back62(c,e,result){
+ const f=c.arch.fight62||{},p=c.people[e.id],hp=Math.max(0,e.hp)/e.max;delete c.arch.fight62;delete c.arch.bout55;c.pending=f.hold||null;p.history=c.year;p.place=-1;p.alive=false;
+ c.stats.Stamina=clamp(c.stats.Stamina-5);c.stats.Health=clamp(c.stats.Health-(result==='loss'?8:Math.round((1-hp)*5)));startView();if(c.pending)Object.assign(c.pending,{n:f.next||c.pending.n,won:result==='win',hp,...(f.ph?{ph:f.ph,fell:f.fell||0}:{})});saveCurrent();renderLife()
+}
+// What your blow does to it. Returns the damage and a word about it.
+function strike62(c,e,v,clean,weak){
+ const n=e.night62;let t='';
+ if(n.ph===1){v*=[1.25,1.06,.96,.86,.76][n.plates];if(n.plates&&(weak||clean&&n.crack)){n.plates--;n.crack=0;t=' · A plate breaks'+(n.plates?', '+n.plates+' left':'. It is bare now')}else if(n.plates&&clean){n.crack=1;t=' · A crack runs through the lacquer'}}
+ if(n.ph===2){if(n.lights&&clean){n.lights--;e.hp=Math.min(e.max,e.hp+Math.round(e.max*.045));t=n.lights?' · A light gets out':' · The last light is out. It is cold in there now'}else if(!n.lights)v*=1.25}
+ if(n.ph===3)v*=1-.07*n.lost;
+ return [Math.max(1,Math.round(v)),t]
+}
+function guard62(c,e,hit,safe){
+ const n=e.night62;let v=hit;if(e.light62>0)v*=.6;if(n){n.safe=safe?1:0;if(n.ph)v*=phases62[n.ph-1].bite}return v>0?Math.max(1,Math.round(v)):0
+}
+function turn62(c,e){
+ if(e.light62>0&&!e.result){e.hp=e.hp>0?Math.min(e.max,e.hp+Math.round(e.max*.05)):0;if(!--e.light62)e.report+=' · The flame in your hands goes small again'}
+ const n=e.night62;if(!n||e.enemy<=0||e.hp<=0)return;const f=phases62[n.ph-1],say=t=>{e.report+=' · '+t};
+ if(n.ph===1){if(n.warn){n.warn=0;if(n.safe)say('The ground jumps, and you are not on it');else{const d=Math.round(5+e.scale*.2);e.hp=Math.max(0,e.hp-d);say('It stamps, and the ground hits you −'+d)}}else if(e.round%3===0){n.warn=1;say(f.warn)}}
+ if(n.ph===2&&n.lights&&e.round%2===0){const d=Math.round(e.cap*(.012+.005*n.lights));e.enemy=Math.min(e.cap,e.enemy+d);say('It warms itself on '+(n.lights>1?n.lights+' lights':'one light')+' +'+d)}
+ if(n.ph===3&&e.round%2===0){if(n.shield>0){const k=self62(c).tales[n.said++];n.shield--;e.weak=Math.max(e.weak||0,1);say('You say it out loud: “'+(tales62[k]||tales62[0])[0]+'.” It stops to listen')}else if(n.lost<4){n.lost++;say(['It takes the name of your street','It takes the name of your first teacher','It takes the word for what you are holding','It takes your name. You still know what you came for'][n.lost-1])}}
+ if(e.enemy>1&&n.help.length&&rand(100)<16+n.help.length*8){const p=c.people[n.help[rand(n.help.length)]];if(p?.alive){const d=Math.min(e.enemy-1,Math.round(e.cap*.022)+rand(4));e.enemy-=d;say(p.name.split(' ')[0]+' is there −'+d)}}
+ if(e.enemy>1&&n.beast>=0&&e.round%3===1){const d=Math.min(e.enemy-1,Math.round(e.cap*.05));e.enemy-=d;say(nick61(n.beast)+' lends you one arm −'+d)}
+}
+/* ---- The Last Light: a flame that burns what you have left ---- */
+const can62=(c,e)=>!!(c.n62?.form&&c.n62.wick>0&&e&&e.mode!=='test'&&!e.social13&&c.founder30==null&&!e.lit62&&!e.result);
+function ignite62(c,e){if(!can62(c,e))return false;const s=self62(c);s.wick--;s.used=year25(c);e.lit62=1;e.light62=4;e.hp=Math.min(e.max,e.hp+Math.round(e.max*.25));c.stats.Health=Math.max(5,c.stats.Health-2);e.report='You open your hands. It was waiting for that.';return true}
+/* ---- Files from outside ---- */
+function check62(c){
+ const bad=x=>{if(x)throw Error()},n=c.world15?.n62,s=c.n62,int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+ if(n!=null)bad(typeof n!=='object'||!int(n.s,0,4)||!Array.isArray(n.lit)||n.lit.length!==6||n.lit.some(v=>!int(v,0,2))||!Array.isArray(n.gone)||n.gone.some(g=>!Array.isArray(g)||!int(g[0],0,1e6)||!Number.isFinite(g[1]))||n.end&&!Object.hasOwn(ends62,n.end)||typeof n.by!=='string'||n.by.length>80);
+ if(s!=null)bad(typeof s!=='object'||!Array.isArray(s.tales)||s.tales.some(k=>!int(k,0,tales62.length-1))||!Array.isArray(s.allies)||s.allies.length>6||s.allies.some(k=>!int(k,0,1e6))||!int(s.wick,0,wick62)||!Array.isArray(s.log)||!s.seen||typeof s.seen!=='object');
+ const e=c.pending;if(e?.type==='night62')bad(!Object.hasOwn(nodes62,e.n)||e.k!=null&&!int(e.k,0,7));if(e?.night62)bad(!int(e.night62.ph,0,3)||!int(e.night62.plates,0,4)||!int(e.night62.lights,0,6)||!int(e.night62.lost,0,4)||!Array.isArray(e.night62.help));if(e?.light62!=null)bad(!int(e.light62,0,4))
+}
+// The test panel: the evening before.
+function grant62(c){file20(c);universe17(c);const n=night62(c),s=self62(c);Object.assign(n,{s:3,y:c.year,t:-9,n:5,lit:[2,0,2,2,0,2],end:''});s.tales=[0,2,4,5,7];for(const p of friends62(c).slice(0,4))ally62(c,p);c.pending??={type:'night62',n:'eve'}}
 
 
 // views/host61.js
@@ -33201,7 +33415,7 @@ document.querySelector('.covermenu').insertAdjacentHTML('afterbegin','<button id
 header9(null);getSlots();resumeButton21();
 $('#credits29').onclick=()=>{
  const d=show24('Credits');
- d.querySelector('.inside24').innerHTML='<h2>ShinobiWORLD</h2><p>The Last Lantern · 0.61-Claude</p><p>A fan-made shinobi life simulator.</p><p>Original game score · Twilight patrol, Village lanterns, Storm front. Eight new regional and battle pieces created with OpenAI Sound. Effects synthesized in Web Audio.</p><p>Six places added in 0.56 were painted with Canva’s image tool.</p><p>Kiwi Soda by jeti · adapted under CC BY 4.0. Cormorant Garamond · SIL Open Font License.</p><button class="btn" type="button">Return to title</button>';
+ d.querySelector('.inside24').innerHTML='<h2>ShinobiWORLD</h2><p>The Last Lantern · 0.62-Claude</p><p>A fan-made shinobi life simulator.</p><p>Original game score · Twilight patrol, Village lanterns, Storm front. Eight new regional and battle pieces created with OpenAI Sound. Effects synthesized in Web Audio.</p><p>Six places added in 0.56 were painted with Canva’s image tool.</p><p>Kiwi Soda by jeti · adapted under CC BY 4.0. Cormorant Garamond · SIL Open Font License.</p><button class="btn" type="button">Return to title</button>';
  d.querySelector('.inside24 button').onclick=()=>d.close();d.showModal()
 };
 
@@ -33254,6 +33468,224 @@ window.addEventListener('pagehide',checkpoint21);
  })
 })();
 begin56();
+
+
+// views/night62.js
+// v0.62 The Long Night, as you see it: Akarikui and its Snuffers, the scenes, the page, the last flame, and the films.
+Object.assign(rooms27,{Night62:['The Long Night','star']});
+glyphs27.Night62='M9 3h6M8 6h8l2 4-2 8H8l-2-8zM12 9v6M10 21h4M12 18v3';
+sections10.Night62=['The Long Night','Six lanterns, and what comes for them','#1d4a52'];menuTips40.Night62='The First Lanterns, the names, who stands next to you';
+/* ---- The two creatures. Painted for this game; here they breathe, glow and lose their lights ---- */
+const sheets62={akari:{src:'./art/b15e37bee69c-akari62.webp',w:600,h:558,n:3,cx:.6,chest:[[.68,.432],[.685,.477],[.66,.491]],flame:[[.04,.238],[.097,.219],[.032,.35]],face:[58,48,92]},walker:{src:'./art/4249f1a416da-walker62.webp',w:480,h:400,n:2,cx:.55,chest:[[.52,.35],[.56,.36]],flame:null,face:[30,0,92]}},sheetPics62={},unitCv62=document.createElement('canvas');
+function sheetPic62(k){let m=sheetPics62[k];if(!m){m=sheetPics62[k]=new Image();m.decoding='async';m.src=sheets62[k].src}return m}
+const scenePics62={},lampPic62=new Image();lampPic62.decoding='async';
+function scenePic62(k){let m=scenePics62[k];if(!m){m=scenePics62[k]=new Image();m.decoding='async';m.src=living33Assets['night62/'+k]}if(!lampPic62.src)lampPic62.src='./art/bd6df50d707b-lamps62.webp';return m}
+// x,y is where it stands. tall is its height in the units of the picture it is drawn into.
+function drawNight62(g,k,x,y,tall,o={}){
+ const s=sheets62[k],im=sheetPic62(k);if(!im.complete||!im.naturalWidth)return;
+ const r=o.res||1.5,H=Math.max(10,Math.round(tall*r)),W=Math.round(H*s.w/s.h),pad=6,pose=Math.min(s.n-1,o.pose||0),still=quiet23(),t=still?0:o.t||0,cv=unitCv62,q=cv.getContext('2d');
+ if(cv.width<W||cv.height<H+pad){cv.width=Math.max(cv.width,W);cv.height=Math.max(cv.height,H+pad)}q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.globalAlpha=1;q.clearRect(0,0,cv.width,cv.height);q.imageSmoothingEnabled=true;q.imageSmoothingQuality='medium';
+ // it breathes: only the part above the knees moves, the feet stay on the ground
+ const b=Math.sin(t*1.4)*Math.max(1,H*.012),cut=.56;q.drawImage(im,pose*s.w,0,s.w,s.h*cut,0,pad-b,W,H*cut+b);q.drawImage(im,pose*s.w,s.h*cut,s.w,s.h*(1-cut),0,pad+H*cut,W,H*(1-cut));
+ const [lx,ly]=s.chest[pose];q.globalCompositeOperation='source-atop';
+ if(o.lights!=null&&pose<2){q.globalAlpha=(1-o.lights/6)*.78;q.fillStyle='#04070c';q.beginPath();q.ellipse(lx*W,ly*H+pad,W*.17,H*.135,0,0,7);q.fill()}
+ if(o.hurt){q.globalAlpha=.34+.2*Math.sin((o.t||0)*40);q.fillStyle='#ffe9b0';q.fillRect(0,0,W,H+pad)}
+ if(o.dark){q.globalAlpha=o.dark;q.fillStyle='#05060c';q.fillRect(0,0,W,H+pad)}
+ q.globalCompositeOperation='lighter';
+ if(!o.dark){const glow=(px,py,rad,c,a)=>{const l=q.createRadialGradient(px,py,1,px,py,rad);l.addColorStop(0,c);l.addColorStop(1,'#0000');q.globalAlpha=a;q.fillStyle=l;q.fillRect(px-rad,py-rad,rad*2,rad*2)};
+  const f=.5+.5*Math.sin(t*7+Math.sin(t*3.1)*2);glow(lx*W,ly*H+pad,W*.2,'#ffb84a',(.14+.1*f)*((o.lights??6)/6));
+  if(s.flame){const [fx,fy]=s.flame[pose];glow(fx*W,fy*H+pad,W*(pose===1?.13:.08),'#4ff0e0',.35+.3*f);if(!still)for(let n=0;n<5;n++){const u=(t*.8+n/5)%1;q.globalAlpha=(1-u)*.8;q.fillStyle='#a8fff4';q.fillRect(Math.round(fx*W+Math.sin(n*9+t*3)*4),Math.round(fy*H+pad-u*H*.13),1,1)}}}
+ q.globalCompositeOperation='source-over';q.globalAlpha=1;
+ const w=tall*s.w/s.h,sx=o.hurt&&!still?Math.sin((o.t||0)*50)*1.2:0;g.save();g.imageSmoothingEnabled=false;g.globalAlpha*=o.alpha??1;g.translate(x+sx,y);
+ if(o.shade!==0){g.fillStyle='#04060c99';g.beginPath();g.ellipse(w*.04,0,w*.36,tall*.045,0,0,7);g.fill()}
+ if(o.side===1)g.scale(-1,1);g.drawImage(cv,0,0,W,H+pad,-w*s.cx,-tall-pad/r,w,tall+pad/r);g.restore()
+}
+function face62(k,n=48){ // the blank mask for the small frame beside the health bar
+ const im=sheetPic62(k),s=sheets62[k];if(!im.complete||!im.naturalWidth){if(!im.wait62){im.wait62=1;im.addEventListener('load',()=>{const c=character,e=c?.pending;if(e?.type==='duel'&&$('#battle11')&&!timing&&!playing)update18(c,e,false)},{once:true})}return ''}
+ if(s.url)return s.url;const cv=document.createElement('canvas'),g=cv.getContext('2d');cv.width=cv.height=n;g.fillStyle='#0b1420';g.fillRect(0,0,n,n);g.drawImage(im,s.face[0],s.face[1],s.face[2],s.face[2],0,0,n,n);return s.url=cv.toDataURL()
+}
+// In a fight it stands where an enemy stands, and is almost twice as tall.
+function foe62(g,e,x,y,o){
+ const n=e.night62,low=e.enemy/e.cap<.34,big=n.k==='akari',p=o.fall||0;
+ drawNight62(g,n.k,x+(big?-6:5),y+4+p*5,big?86:62,{t:o.t,res:1.6,pose:big?(o.attack||n.warn?1:n.ph===3||low||o.fall?2:0):o.attack?1:0,hurt:o.hurt&&!o.fall,lights:big?(n.ph===2?n.lights:n.ph===3?1:6):6,alpha:o.fall?1-.75*Math.min(1,p):1})
+}
+/* ---- The Last Light around a body: gold in the cracks, six small lanterns, a flame in each hand ---- */
+function lamp62At(g,k,x,y,s,a=1){if(!lampPic62.complete||!lampPic62.naturalWidth)return;g.globalAlpha=a;g.drawImage(lampPic62,k*112,0,112,136,x-s*.41,y-s*.5,s*.82,s)}
+function light62Ring(g,t,front,z=1){
+ const q=quiet23()?0:t;for(let k=0;k<6;k++){const a=q*.9+k*1.047,d=Math.sin(a);if(d>0!==front)continue;const x=Math.cos(a)*27*z,y=(-25+d*6)*z;const l=g.createRadialGradient(x,y,0,x,y,9*z);l.addColorStop(0,'#ffcf6a66');l.addColorStop(1,'#ffcf6a00');g.globalAlpha=1;g.fillStyle=l;g.fillRect(x-9*z,y-9*z,18*z,18*z);lamp62At(g,k,x,y,(front?11:9)*z,front?1:.85)}g.globalAlpha=1
+}
+function light62Body(g,cv,S,cx,cy,t,z=1){ // cv: the finished figure, cx,cy its feet in pixels
+ const still=quiet23(),q=still?0:t;g.save();g.imageSmoothingEnabled=false;
+ const l=g.createRadialGradient(0,-24*z,2,0,-24*z,46*z);l.addColorStop(0,'#ffe9a888');l.addColorStop(.5,'#4fe0d238');l.addColorStop(1,'#4fe0d200');g.fillStyle=l;g.fillRect(-46*z,-70*z,92*z,92*z);
+ light62Ring(g,t,false,z);
+ const gold=light62Body.cv??=document.createElement('canvas'),d=gold.getContext('2d');if(gold.width!==cv.width||gold.height!==cv.height){gold.width=cv.width;gold.height=cv.height}
+ d.setTransform(1,0,0,1,0,0);d.globalCompositeOperation='copy';d.drawImage(cv,0,0);d.globalCompositeOperation='source-in';d.fillStyle='#ffd873';d.fillRect(0,0,gold.width,gold.height);
+ for(const [dx,dy] of [[1,0],[-1,0],[0,-1]]){g.globalAlpha=.75+.2*Math.sin(q*6+dx);g.drawImage(gold,-cx/S+dx,-cy/S+dy,cv.width/S,cv.height/S)}
+ g.globalAlpha=1;g.drawImage(cv,-cx/S,-cy/S,cv.width/S,cv.height/S);
+ // the cracks
+ const k=light62Body.k??=document.createElement('canvas'),h=k.getContext('2d');if(k.width!==cv.width||k.height!==cv.height){k.width=cv.width;k.height=cv.height}h.setTransform(1,0,0,1,0,0);h.clearRect(0,0,k.width,k.height);h.setTransform(S*z,0,0,S*z,cx,cy);h.strokeStyle='#ffe89c';h.lineWidth=.9;h.beginPath();
+ for(const a of [[-6,-30,-2,-26,-5,-21,0,-17],[6,-29,3,-24,7,-20],[-4,-13,-7,-8,-5,-3],[5,-12,8,-7,6,-2],[-7,-40,-4,-37,-6,-34]]){h.moveTo(a[0],a[1]);for(let n=2;n<a.length;n+=2)h.lineTo(a[n],a[n+1])}h.stroke();h.globalCompositeOperation='destination-in';h.setTransform(1,0,0,1,0,0);h.drawImage(cv,0,0);h.globalCompositeOperation='source-over';
+ g.globalAlpha=.7+.3*Math.sin(q*4);g.drawImage(k,-cx/S,-cy/S,cv.width/S,cv.height/S);g.globalAlpha=1;
+ light62Ring(g,t,true,z);
+ for(const s of [-1,1])for(let n=0;n<8;n++){const u=still?n/8:(q*1.5+n/8+s*.1)%1;g.globalAlpha=(1-u)*.95;g.fillStyle=u<.3?'#fffbe0':u<.6?'#ffd060':'#54ecd8';const w=(1-u)*3.4*z;g.fillRect(s*9*z+Math.sin(n*5+q*9)*1.4*z-w/2,-20*z-u*13*z,w,w)}
+ g.globalAlpha=1;g.restore()
+}
+/* ---- Pictures inside a scene or a page ---- */
+function stage62(g,W,H,o,t,hero,crew=[]){
+ const im=scenePic62(o.bg||'plain');g.globalAlpha=1;g.fillStyle='#070912';g.fillRect(0,0,W,H);g.imageSmoothingEnabled=true;
+ if(im.complete&&im.naturalWidth){const k=Math.max(W/im.naturalWidth,H/im.naturalHeight)*(o.zoom||1),w=W/k,h=H/k,x=(im.naturalWidth-w)*(o.pan??.5)+Math.sin(t*.2)*4;g.drawImage(im,Math.max(0,Math.min(im.naturalWidth-w,x)),(im.naturalHeight-h)*(o.tilt??1),w,h,0,0,W,H)}
+ g.imageSmoothingEnabled=false;if(o.dim){g.fillStyle='rgba(4,6,14,'+o.dim+')';g.fillRect(0,0,W,H)}
+ const u=H/190,still=quiet23(),q=still?0:t;
+ if(o.kind)drawNight62(g,o.kind,W*(o.cx??.66),H*(o.cy??.95),H*(o.tall??.86),{t,pose:o.pose||0,lights:o.lights,res:1.1/Math.max(1,u),side:o.side||-1,alpha:o.alpha,dark:o.shade});
+ crew.forEach((p,n)=>{g.fillStyle='#05070e88';g.beginPath();g.ellipse(W*(.33+n*.085),H*(.9-n%2*.025),9*u,2.4*u,0,0,7);g.fill();figure61(g,look52(p,p.age),pose52('stand',t+n),W*(.33+n*.085),H*(.9-n%2*.025),u*.86*grown52(p.age),{t,key:'nc'+n,clear:true})});
+ if(hero)figure61(g,hero,pose61(o.hero||'stand',t),W*(o.hx??.17),H*.955,u*1.05*(o.grown||1),{t,key:'nh',clear:true,mood:o.mood,light:o.light});
+ if(o.bg==='plain'||o.bg==='dawn'||o.sparks)for(let n=0;n<(still?0:o.sparks||14);n++){const v=(q*(.05+n%3*.02)+n*.173)%1;g.globalAlpha=Math.sin(v*Math.PI)*.8;g.fillStyle=o.bg==='plain'?n%4?'#58d8cf':'#ffcf78':'#ffdf9a';g.fillRect((n*61%100)/100*W+Math.sin(q+n)*5,H*(1-v*.85),1.6*u,1.6*u)}
+ g.globalAlpha=1
+}
+const live62=new WeakSet();
+function mount62(c){
+ document.querySelectorAll('canvas[data-night62]').forEach(cv=>{
+  if(live62.has(cv))return;live62.add(cv);let o;try{o=JSON.parse(cv.dataset.night62)}catch{return}
+  const g=cv.getContext('2d'),hero=o.hero===0?null:look52(c,c.age),crew=(o.crew||[]).map(id=>c.people[id]).filter(Boolean),t0=performance.now();o.grown=grown52(c.age);let last=-1;
+  const loop=now=>{if(!cv.isConnected)return;requestAnimationFrame(loop);if(document.hidden||$('#battle11')||$('#age52'))return;const n=Math.floor((now-t0)/1000*(saved9.perf==='Battery saver'?8:16));if(n===last||quiet23()&&last>40)return;last=n;try{stage62(g,cv.width,cv.height,o,(now-t0)/1000+1,hero,crew)}catch(err){console.warn('Night',err);last=1e9}};requestAnimationFrame(loop)
+ })
+}
+function view62(o,kicker,title,line,tail=''){return '<section class="in61 in62" style="--b61:'+(o.warm?'#ffcf78':'#4fd8cc')+'"><canvas width="250" height="190" data-night62="'+esc(JSON.stringify(o))+'" role="img" aria-label="'+esc(title)+'"></canvas><div class="say61"><small>'+esc(kicker)+'</small><b>'+esc(title)+'</b><p>'+esc(line)+'</p>'+tail+'</div></section>'}
+const lampTag62=(k,v,size='')=>'<i class="lamp62 '+size+(v?v===2?' safe62':'':' out62')+'" style="--k:'+k+'" aria-hidden="true"></i>';
+const lamps62Row=n=>'<div class="lamps62">'+lamps62.map((L,k)=>'<div>'+lampTag62(k,n.lit[k])+'<small>'+esc(L.at.replace('the ','').replace('Hidden ',''))+'</small></div>').join('')+'</div>';
+/* ---- The scenes ---- */
+const go62=(c,n,o={})=>{c.pending={type:'night62',n,...o};startView();saveCurrent();renderLife()};
+const step62=(c,e,o)=>{if(c.pending!==e)return;c.pending={...e,...o};saveCurrent();renderLife()};
+const keeper62=c=>stranger56(c,'keeper of the first lantern',{set:{name:'Oto Hinohara',age:83,role:'Keeper of the Branch Lantern',hairColor:'#e4e0d6',eyes:'Sharp',mouth:'Smile'}});
+const teller62=(c,k)=>stranger56(c,'somebody old '+k,{set:{age:68+k*2,role:'Somebody who was there',hairColor:['#d9d5cb','#c8c4bc','#ece8de'][k%3]}});
+const say62=(c,title,line,text='',p=null)=>end61(c,title,line,text,p);
+const ask62=k=>{const r=tales62[k][0],wrong=tales62.map((t,i)=>i).filter(i=>i!==k);return {q:['Who talked to the nets?','Who lost the left shoe, every time?','Who wanted to be a bridge?','Whose name did nobody ask for?','Who were best friends until the end?','Who kept a chair free?','Whose stone is upside down?','Who rang on the wrong day?'][k],r,wrong}};
+const nodes62={
+ omen(c,e){
+  const p=who61(c,'neighbor'),n=p.name.split(' ')[0];return stage20(c,p,'One lantern is missing','Your street has eleven lanterns. Tonight there are ten, and you cannot say which one is gone. '+n+' is standing in the door. “I know you,” '+n+' says. “I do. Give me a moment.”','village','Evening','worried')+
+   pick20('Say your name, and wait',()=>say62(c,'One lantern is missing',n+' says it back slowly, as if it had a taste. Then it is all there again, and both of you laugh, and neither of you thinks that it was funny.','hh+1 pp+7',c.people.includes(p)?p:null),'It costs nothing')+
+   pick20('Light a new one',()=>play55('balance',{title:'A flame in the wind',tag:'LAMP',level:.35},v=>{if(c.pending?.n!=='omen')return;say62(c,'One lantern is missing',v>=.5?'It burns. Half of the night somebody stands at a window and looks at it.':'The wind takes it three times. You go to bed in the dark, and dream about a door.',v>=.5?'hh+4 rp+2':'hh-2')}),'A steady hand')+
+   pick20('Follow the dark',()=>go62(c,'trace'),'It has only just left')
+ },
+ trace(c,e){
+  if(e.won!=null)return view62({bg:'plain',kind:e.won?undefined:'walker',pose:0,tall:.6,dim:.05,hero:e.won?'stand':'sit'},'A rice field, at night',e.won?'Paper and splinters':'The way home',e.won?'It folds up its six legs, and is a heap of paper and black lacquer. A small blue light hangs in the air where it stood. Then it goes back to your street, all by itself.':'You wake up in the mud. The farmer’s lamp is out. You have to think for quite a while before you know where you live.')+pick20(e.won?'Walk behind it':'Get up',()=>say62(c,'A moon in the rice field',e.won?'It is the lantern from the corner. Of course it is. You used to jump for it when you were six.':'On the way you say your own name, quietly, every few steps.',e.won?'hh+4 rp+3':'hp-4 hh-2'),'');
+  return view62({bg:'plain',kind:'walker',tall:.66,cx:.64},'A rice field, at night','A moon among the rice','It stands in the water on six legs. It has a moon for a face, and it is lowering the face over a farmer’s lamp, very gently, the way one closes a book.')+
+   pick20('Drive it off',()=>battle62(c,'walker',0,{next:'trace'},{place:'A rice field'}),'Somebody has to')+
+   pick20('Keep still, and look',()=>{self62(c).seen.look=1;say62(c,'A moon among the rice','Behind its ribs there are small lights. One of them is blue, like the lantern on the corner of your street. It has not been put out. It has been put away.','hh-1')},'You will remember how it moves')
+ },
+ keeper(c,e){
+  const s=e.s||0,asked=e.a||0,lines=['“There are six of these. Every lamp in the world was lit at one of them, or at a lamp that was. Something is putting them out. It sends its little ones first.”','“Akarikui. The Lantern Eater. My grandmother used it to get us into bed. I have to apologise to her now.”','“Because you counted your lanterns. Do you know how few people count their lanterns?”'];
+  return view62({bg:'hall',crew:[],warm:1,hx:.2},'The hall of the Branch Lantern','Oto Hinohara, keeper, 83',lines[s])+
+   (asked&1?'':pick20('“What is it?”',()=>step62(c,e,{s:1,a:asked|1}),''))+(asked&2?'':pick20('“Why are you telling me?”',()=>step62(c,e,{s:2,a:asked|2}),''))+
+   pick20('“Tell me where I am needed.”',()=>{const n=night62(c);n.s=2;n.t=year25(c);note62(c,'Oto Hinohara asked you to look after six lanterns.');say62(c,'The hall of the Branch Lantern','“People will write to you,” she says. “And sit down with the old ones, when you have an hour. Let them talk. I can’t tell you why. I only know that it does not like it.”','rp+4 hh+2')},'New in the menu: World · The Long Night')
+ },
+ letter(c,e){
+  const k=e.k,L=lamps62[k],band=band62(c),done=(ok,line,x='')=>{lamp62(c,k,ok);say62(c,L.n,line+(ok?'':' '+L.dark),ok?'rp+5 hh+4 '+x:'hh-4 '+x)};
+  if(e.won!=null)return view62({bg:e.won?'hall':'plain',warm:e.won?1:0,hero:e.won?'stand':'sit',dim:e.won?0:.1},L.at,L.n,e.won?'It is burning. Somebody has put a blanket around you, and nobody will say who it was.':'It was very fast at the end. There is a thin thread of smoke, and everybody is looking at it.')+pick20(e.won?'Sit with it until morning':'Hold the cold lantern',()=>done(e.won,e.won?'In the morning the children are allowed to touch it once, each of them, with one finger.':'You carry the news home yourself.',e.won?'':'hp-3'),'');
+  return view62({bg:'hall',warm:1,dim:.25,kind:'walker',tall:.55,cx:.8,shade:.82,hero:'stand'},'A letter from '+L.at,L.n,L.say+' For three nights it has been flickering. Somebody is sitting next to it and does not dare to blink.',lamps62Row(night62(c)))+
+   pick20('Go there',()=>battle62(c,'walker',0,{next:'letter'},{plate:'night62/hall',place:L.n}),'A Snuffer is already on the roof')+
+   pick20('Keep the flame in your hands until morning',()=>play55('hold',{title:'Until morning',tag:'FIRST LANTERN',serious:true,level:.42+night62(c).n*.05},v=>{if(c.pending?.n!=='letter')return;done(v>=.5,v>=.5?'You have two burns and no eyebrows. It has never burned so straight.':'You close your eyes for one breath. One.','st-8')}),'Patience instead of fists')+
+   (band.length?pick20('Send the people you trust',()=>{const ok=rand(100)<42+band.length*11;done(ok,ok?c.people[band[0]].name.split(' ')[0]+' writes back one line: “Still on. We ate all your biscuits.”':c.people[band[0]].name.split(' ')[0]+' comes back without a word, and sits down in your kitchen.')},band.length+' of them would go'):'')+
+   pick20('You cannot be everywhere',()=>{const ok=rand(100)<30;done(ok,ok?'An old man threw his soup at it. It has not come back.':'You read the second letter twice.')},'It may hold without you')
+ },
+ eve(c,e){
+  const n=night62(c),s=self62(c),L=lit62(c),band=band62(c),s0=e.s||0,pic={bg:'plain',crew:band.slice(0,5),kind:'akari',tall:.42,cx:.84,cy:.72,shade:.9,hero:'stand'};
+  if(!s0)return view62(pic,'The evening before',L+' of six are burning','In the north the windows on the mountain go dark, one hut after the other, at the speed of somebody walking. '+(band.length?'Behind you they have stopped talking.':'You are standing here alone. That was not the plan.'),lamps62Row(n))+
+   (band.length?pick20('Say something to them',()=>step62(c,e,{s:1}),band.length+(band.length>1?' people are':' person is')+' looking at you'):'')+
+   pick20('Go out to meet it',()=>{const q=c.pending;c.pending=null;show62(c,film62(c,'come'));c.pending=q;battle62(c,'akari',1,{next:'rest',ph:1,fell:0},{hp:e.hp||1})},'Three parts. There is no bed in between')+
+   ((e.late||0)<1&&!s.seen.late?pick20('“Not tonight.”',()=>{s.seen.late=1;const k=n.lit.findIndex(Boolean);if(k>=0)lamp62(c,k,false);n.s=3;n.t=year25(c);say62(c,'The evening before','It stops at the river, and waits, as if somebody had asked it to. In the morning '+(k>=0?lamps62[k].n+' is cold.':'nothing is different.'),'hh-3')},'One more season. It will cost a lantern'):'');
+  const talk=(line,x)=>{for(const id of band)shift20(c,c.people[id],4,3);step62(c,e,{s:2,line,hp:1.0});if(x)c.stats.Happiness=clamp(c.stats.Happiness+x)};
+  if(s0===1)return view62(pic,'The evening before','They are waiting','Somebody coughs. Somebody is holding a pan instead of a weapon, and has noticed it only now.')+pick20('“I’m scared too.”',()=>talk('Nobody says anything for a moment. Then somebody says: “Good.” And somebody else laughs, and then everybody stands a little closer.',3),'The truth')+pick20('“Tomorrow we have breakfast. All of us. I’m cooking.”',()=>talk('“Then I would rather die here,” says somebody, and it goes along the whole line like a wave.',4),'Joking')+pick20('“Remember one name. Just one. Hold on to it.”',()=>talk('You can see their lips move. Nobody moves the lips for the same name.',2),'Quiet');
+  return view62(pic,'The evening before','It is time',e.line||'')+pick20('Go out to meet it',()=>{const q=c.pending;c.pending=null;show62(c,film62(c,'come'));c.pending=q;battle62(c,'akari',1,{next:'rest',ph:1,fell:0},{hp:1})},'Three parts. There is no bed in between')
+ },
+ rest(c,e){ // between the parts
+  const ph=e.ph||1,band=band62(c),s=self62(c);
+  if(!e.won){
+   if(!e.fell&&(band.length||beastAlly62(c)>=0)){const p=band.length?c.people[band[band.length-1]]:null,nm=p?p.name.split(' ')[0]:nick61(beastAlly62(c));return view62({bg:'plain',hero:'sit',crew:p?[p.id]:[],kind:'akari',pose:1,tall:.8,cx:.76,dim:.1},phases62[ph-1].t,'Somebody has you by the collar',nm+' pulls you out from under it, and swears the whole time, and does not let go until you are standing again.')+pick20('“I’m up. I’m up!”',()=>{if(p){s.allies=s.allies.filter(id=>id!==p.id);shift20(c,p,6,8,2);note62(c,p.name+' pulled you out, and could not go on.')}battle62(c,'akari',ph,{next:'rest',ph,fell:1},{hp:.7})},p?nm+' has to stay behind':'Once. Not twice')}
+   return view62({bg:'plain',hero:'sit',kind:'akari',pose:0,tall:.95,cx:.6,dim:.2},phases62[ph-1].t,'It steps over you','Very carefully, one leg after the other, as one steps over a sleeping child. And then it goes on, and the dark goes with it.')+pick20('Close your eyes',()=>{finish62(c,'lost');say62(c,'The night went on','You wake up in the sun. There are six lanterns in the world, and you go to every one of them that is cold, for years, with matches. Some things people never get back. They live with it. So do you.','hp-12 hh-8 rp+2')},'')
+  }
+  if(ph===3)return nodes62.last(c,e);
+  const next=ph+1,f=phases62[next-1],hp=Math.min(1,(e.hp||.3)),pic=ph===1?{bg:'plain',kind:'akari',pose:0,tall:.92,cx:.66,crew:band.slice(0,3)}:{bg:'plain',kind:'akari',pose:2,tall:.9,cx:.66,lights:0,crew:band.slice(0,3)};
+  const on=(h,o={})=>battle62(c,'akari',next,{next:'rest',ph:next,fell:e.fell||0},{hp:h,...o});
+  return view62(pic,'Part '+next+' of 3 · '+f.goal,ph===1?'Bare wood':'It is cold in there now',ph===1?'The lacquer is lying in the grass, and the gold in it is still warm. For the first time you can see into it. There are lights in there, and some of them are moving as if they were waving.':'They are flying home over your heads, hundreds of them, and people catch them in their hands. What is left is a tall, thin, old thing, and a face that is looking for you.')+
+   pick20('Drink something. Breathe.',()=>on(Math.min(1,hp+.5)),'Health back to '+Math.round(Math.min(1,hp+.5)*100)+' %')+
+   (ph===1?pick20('Do not give it a moment',()=>{on(Math.min(1,hp+.25));const q=c.pending;if(q?.night62){q.night62.lights=Math.max(1,q.night62.lights-2);saveCurrent();renderLife()}},'Two lights get out at once · Health '+Math.round(Math.min(1,hp+.25)*100)+' %'):'')+
+   (ph===2&&s.tales.length>=6?pick20('Put your weapon on the ground',()=>go62(c,'tell',{q:[],fight:1,hp:Math.min(1,hp+.4)}),'You know now what it is'):'')
+ },
+ last(c,e){
+  const s=self62(c),n=s.tales.length;return view62({bg:'plain',kind:'akari',pose:2,tall:.92,cx:.64,lights:0,sparks:20,hero:'stand'},'The end of the night','It has lain down','The mask has a crack from top to bottom. Behind it there is no face. There is only one small flame, and a great many voices that are all asking the same thing.')+
+   pick20('Break the mask',()=>{const q=c.pending;c.pending=null;show62(c,film62(c,'break'));c.pending=q;finish62(c,'broken');say62(c,'The night was broken','It goes very fast. The light goes home, all of it, to every window. The names go with it, and nobody hears them. You look for the smallest splinter and put it into your pocket.','rp+16 hh+8')},'The light comes back. The names are gone')+
+   pick20('Hold out your hands',()=>{const q=c.pending;c.pending=null;show62(c,film62(c,'carry'));c.pending=q;finish62(c,'carried');say62(c,'Somebody carries it now','It climbs into your hands like a small animal that has been out in the rain for a hundred years. It is heavier than you thought. It is not too heavy.','rp+14 hh+6')},'The Last Light becomes yours. It burns what you have left')+
+   pick20('Sit down, and tell it the names',()=>go62(c,'tell',{q:[]}),n<3?'You know only '+n+' of them':'You know '+n+' of them',n<3)
+ },
+ tell(c,e){ // it asks. Who was listening?
+  const s=self62(c),q=e.q||[],right=q.filter(Boolean).length,miss=q.length-right;
+  if(right>=3)return view62({bg:'plain',kind:'akari',pose:2,tall:.86,cx:.64,sparks:30,hero:'sit'},'The end of the night','It is listening','You tell it about the nets, and the shoes, and the chair. Somebody behind you begins as well, with a name that you have never heard. And then somebody else. It takes until morning.')+pick20('Stay until the last name',()=>{const p=c.pending;c.pending=null;show62(c,film62(c,'sleep'));c.pending=p;finish62(c,'kept');say62(c,'It is a lantern again','When the sun comes up there is no giant on the plain. There is one old paper lantern, in the grass, and it is on. They hang it at the river. Every evening somebody goes there and says one name. They have made a list. It is a very long list, and everybody wants a turn.','rp+20 hh+16')},'');
+  const left=s.tales.filter(k=>!(e.used||[]).includes(k));
+  if(miss>=2||!left.length)return view62({bg:'plain',kind:'akari',pose:1,tall:.95,cx:.62},'The end of the night',miss>=2?'That was not the name':'You do not know another one',miss>=2?'It lifts its head. It had believed you.':'It waits for quite a while, to be sure. Then it lifts its head.')+pick20(e.fight?'Pick up your weapon':'Break the mask',()=>e.fight?battle62(c,'akari',3,{next:'rest',ph:3,fell:0},{hp:e.hp||.8}):nodes62.broke(c),e.fight?'The third part':'There is no other way left');
+  const k=e.k??left[(c.age*7+q.length*3)%left.length],a=ask62(k),opts=[a.r,...a.wrong.slice((k*3)%5,(k*3)%5+2).map(i=>tales62[i][0])],turn=(k+q.length)%3;for(let n=0;n<turn;n++)opts.push(opts.shift());
+  return view62({bg:'plain',kind:'akari',pose:2,tall:.9,cx:.62,hero:'sit',sparks:10+right*8},'It asks · '+right+' of 3','“'+a.q+'”','It has no mouth that could ask. You hear it in the paper.')+opts.map(t=>pick20(t,()=>step62(c,e,{k:undefined,q:[...q,t===a.r?1:0],used:[...(e.used||[]),k]}),'')).join('')
+ },
+ broke(c){const q=c.pending;c.pending=null;show62(c,film62(c,'break'));c.pending=q;finish62(c,'broken');say62(c,'The night was broken','The light goes home, all of it, to every window. You would have liked to remember one more name.','rp+14 hh+4')},
+ tale(c,e){
+  const k=e.k,t=tales62[k],p=teller62(c,k);return stage20(c,p,t[0],t[1],'home','Somebody who was there','warm')+pick20('Say the name once, so that you keep it',()=>say62(c,t[0],'“'+t[0].split(',')[0]+',” you say. '+p.name.split(' ')[0]+' nods, and pours you tea, and looks out of the window for a while.','hh+3'),'It is one that it cannot have')
+ },
+ names(c,e){
+  const n=night62(c),dead=c.people.filter(p=>!p.alive&&p.beast61==null&&p.night62==null&&!p.unmet20&&(p.bond>=45||relative20(p))).sort((a,b)=>b.bond-a.bond).slice(0,2),kept=n.end==='kept';
+  return view62({bg:'river',warm:1,hero:'stand',pan:.55},'Once a year','The Night of Names',kept?'The old lantern hangs at the river. People stand in line to tell it about somebody. The line goes around the corner, and nobody is in a hurry.':'People put small boats on the river, with a light in each of them, and say a name when they let go.')+
+   dead.map(p=>pick20('A boat for '+p.name,()=>{remember(p,'A boat on the Night of Names, year '+c.year+'.');say62(c,'The Night of Names','You tell the water something that '+p.name.split(' ')[0]+' once said. Somebody next to you laughs, who never knew them.','hh+9')},p.role||'')).join('')+
+   (self62(c).tales.length?pick20('A boat for '+tales62[self62(c).tales[0]][0],()=>say62(c,'The Night of Names','It goes under the bridge and does not go out. Somebody asks who that was. You tell them.','hh+6'),'Somebody you never met'):'')+
+   pick20('Watch the others',()=>say62(c,'The Night of Names','There is a child on the bridge, counting. It gets to two hundred and twelve, and begins again, because it is so beautiful.','hh+5'),'')
+ }
+};
+function scene62(c,e){
+ if(!Object.hasOwn(nodes62,e.n)||e.n==='broke'){c.pending=null;return ''}
+ if(night62(c).s===4&&!['names','tale'].includes(e.n)){c.pending=null;return ''}
+ sheetPic62('akari');sheetPic62('walker');return nodes62[e.n](c,e)
+}
+/* ---- The page ---- */
+function night62View(c){
+ const n=night62(c),s=self62(c),band=band62(c),over=n.s===4,busy=!!c.pending||c.actions<1,friends=friends62(c).slice(0,4),i=beastAlly62(c);
+ const act=fn=>()=>{if(c.pending||c.actions<1)return toast('No actions left this season.');c.actions--;fn()};
+ const top=over?view62({bg:n.end==='lost'?'plain':'dawn',warm:n.end!=='lost',hero:'stand'},'Year '+n.z+(n.by?' · '+n.by:''),ends62[n.end][0],ends62[n.end][1],lamps62Row(n)):view62({bg:'plain',kind:'akari',tall:.4,cx:.82,cy:.7,shade:.88,crew:band.slice(0,5)},'Since year '+n.y,n.s===3?'It is close':'Something eats light',truth62[truth62At(c)],lamps62Row(n));
+ return '<div class="desk61 desk62">'+top+
+  (s.form?'<h3>The Last Light</h3>'+meter61('Wick',s.wick/wick62*100,s.wick+' of '+wick62,s.wick<4?'lo55':'hi55')+tell55('In a fight it lasts four rounds: you hit much harder, take much less, and get up again. Every time costs a little of your health. If you leave it alone for a year it grows back.'):'')+
+  (over?'':'<h3>This season</h3><div class="acts55">'+
+   row61b('Sit down with somebody old',s.tales.length<tales62.length?'Every name you are told is one it cannot take · '+s.tales.length+' of '+tales62.length:'You have heard all of them','1 action',act(()=>{const k=tale62(c);if(k>=0)go62(c,'tale',{k})}),busy||s.tales.length>=tales62.length)+
+   friends.map(p=>row61b('Ask '+p.name,p.bond>=60?'Will come':p.bond>=50?'Will probably come':'May say no','1 action',act(()=>{const ok=p.bond>=60||rand(100)<p.bond+18;if(ok)ally62(c,p);else shift20(c,p,-1);toast(ok?p.name.split(' ')[0]+' is coming.':p.name.split(' ')[0]+' cannot. Not this time.');saveCurrent();renderLife()}),busy||s.allies.length>=6)).join('')+'</div>'+
+   '<h3>Who will stand next to you</h3>'+(band.length||i>=0?'<div class="log61">'+band.map(id=>'<p><b>'+esc(c.people[id].name)+'</b>'+esc(c.people[id].role)+'</p>').join('')+(i>=0?'<p><b>'+esc(nick61(i))+'</b>It says that it happens to be there anyway.</p>':'')+'</div>':tell55('Nobody yet. People come if they like you, and if you ask.')))+
+  (s.tales.length?'<h3>Names you were told</h3><div class="log61">'+s.tales.map(k=>'<p><b>'+esc(tales62[k][0])+'</b>'+esc(tales62[k][1])+'</p>').join('')+'</div>':'')+
+  (s.log.length?'<h3>What happened</h3><div class="log61">'+s.log.map(([a,t])=>'<p><b>'+a+'</b>'+esc(t)+'</p>').join('')+'</div>':'')+'</div>'
+}
+/* ---- In a fight ---- */
+function lightBar62(c,e){
+ if(e.light62>0)return '<div class="tips30 say61b"><b>The Last Light</b> burns for '+e.light62+(e.light62>1?' more rounds.':' more round.')+'</div>';if(!can62(c,e))return '';
+ return btn('<i class="bp61 wick62"></i><span><b>The Last Light</b><small>Four rounds · '+c.n62.wick+' of '+wick62+' left</small></span><u style="--v:'+c.n62.wick/wick62*100+'%"></u>',()=>{if(!ignite62(c,e))return;checkpoint23(c);update18(c,e,false);if(!self62(c).seen.lit){self62(c).seen.lit=1;show62(c,film62(c,'light'))}else if(typeof sound46==='function')sound46('light62')},auto11,'choice30 beast61 gold30')
+}
+function status62(e){const n=e.night62;if(!n)return [];return [[n.warn?'IT STAMPS · GUARD!':n.plates?'Plates '+n.plates+' of 4':'Plates broken'],[n.lights?'Stolen lights '+n.lights:'No lights left'],['Names '+n.shield,n.lost?'Taken '+n.lost:'']][n.ph-1]?.filter(Boolean)||[]}
+/* ---- Films ---- */
+const show62=(c,beats)=>{if(beats.length&&typeof mode52==='function'&&mode52()!=='Off')play52(c,beats)},filmCv62=document.createElement('canvas');
+function paint62(g,W,H,floorH,b,t,c){
+ const k=b.n62.kind,p=Math.min(1,t/b.sec),ease=p*p*(3-2*p),z=Math.max(2,Math.round(Math.max(W/260,floorH/230))),w=Math.ceil(W/z),h=Math.ceil(floorH/z),q=filmCv62.getContext('2d'),still=quiet23();if(filmCv62.width!==w||filmCv62.height!==h){filmCv62.width=w;filmCv62.height=h}
+ q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;const age=c.age,hero=look52(c,age),gr=grown52(age),S=Math.min(h/150,w/92),gy=h*.9,wide=Math.min(w/112,h/150),dim=(col,a)=>{if(a<=0)return;q.globalAlpha=Math.min(1,a);q.fillStyle=col;q.fillRect(-4,0,w+8,h);q.globalAlpha=1},ground=(x,r)=>{q.fillStyle='#0009';q.beginPath();q.ellipse(x,gy,r,r*.2,0,0,7);q.fill()};
+ const fly=(n,x,y,spread,speed)=>{for(let i=0;i<n;i++){const u=(t*speed+i*.137)%1,a=i*2.4;q.globalAlpha=Math.sin(u*Math.PI);q.fillStyle=i%3?'#ffd877':'#7ff2e6';const s=i%4?2:3;q.fillRect(Math.round(x+Math.cos(a)*u*spread),Math.round(y-u*h*.7-Math.sin(a*2)*6),s,s)}q.globalAlpha=1};
+ if(k==='come'){stage62(q,w,h,{bg:'plain',tilt:1},t,null);const x=w*(1.12-.5*ease),step=still?0:Math.abs(Math.sin(t*2.1))*2;drawNight62(q,'akari',x,gy+step,110*wide,{t,pose:p>.72?1:0,res:1,shade:1});dim('#03040a',.34*(1-ease));for(let i=0;i<7;i++){const on=p<.14+i*.11;q.globalAlpha=on?1:.25;q.fillStyle=on?'#ffc861':'#2a3440';q.fillRect(Math.round(w*(.06+i*.055)),Math.round(h*.735),3,3)}q.globalAlpha=1;ground(w*.2,12*S*gr);figure61(q,hero,pose52('stand',t),w*.2,gy,S*.62*gr,{t,key:'n1',clear:true})}
+ else if(k==='part'){stage62(q,w,h,{bg:'plain'},t,null);drawNight62(q,'akari',w*.58,gy,128*wide,{t,pose:1,res:1,lights:6});dim('#fff',(p-.9)*6)}
+ else if(k==='break'){const open=Math.max(0,(p-.42)/.58);stage62(q,w,h,{bg:p>.5?'dawn':'plain'},t,null);if(p<.56)drawNight62(q,'akari',w*.6,gy,122*wide,{t,pose:2,res:1,lights:0,hurt:p>.3});if(!still&&p>.3&&p<.55)q.translate(Math.round(Math.sin(t*44)*1.6),0);fly(70,w*.52,h*.62,w*(.2+open*.7),.35);dim('#fff6d8',p>.44&&p<.62?1-Math.abs(p-.52)*9:0);ground(w*.2,12*S*gr);figure61(q,hero,pose61(p<.5?'power':'stand',t),w*.2,gy,S*.72*gr,{t,key:'n1',clear:true})}
+ else if(k==='carry'||k==='light'){stage62(q,w,h,{bg:k==='carry'&&p>.7?'dawn':'plain',dim:k==='light'?.3:.1},t,null);if(k==='carry'&&p<.6)drawNight62(q,'akari',w*.7,gy,112*wide,{t,pose:2,res:1,lights:0,alpha:1-p*1.5});const x=w*.5,lit=p>.34;q.globalAlpha=1;ground(x,16*S*gr);if(!lit){const u=p/.34;q.fillStyle='#8ff6ea';const fx=w*.78+(x+4-w*.78)*u,fy=h*.5+(gy-30*S*gr-h*.5)*u-Math.sin(u*3.1)*14;for(let i=0;i<14;i++){q.globalAlpha=1-i/14;q.fillRect(Math.round(fx+i*1.6),Math.round(fy+Math.sin(i+t*9)),3,3)}q.globalAlpha=1}figure61(q,hero,pose61(lit?'power':'seal',t),x,gy,S*1.15*gr,{t,key:'n1',clear:true,light:lit});if(Math.abs(p-.34)<.03)dim('#fff3c8',.8);if(lit)fly(40,x,gy-10,w*.5,.4)}
+ else{stage62(q,w,h,{bg:p>.62?'dawn':'plain',sparks:30},t,null);const a=Math.max(0,1-Math.max(0,p-.35)*2.6);if(a>0)drawNight62(q,'akari',w*.62,gy,112*wide,{t,pose:2,res:1,lights:Math.min(6,p*12),alpha:a});if(p>.5){q.imageSmoothingEnabled=false;const v=Math.min(1,(p-.5)*3),l=q.createRadialGradient(w*.6,gy-12,1,w*.6,gy-12,46);l.addColorStop(0,'#ffdf8a');l.addColorStop(1,'#ffdf8a00');q.globalAlpha=v*.8;q.fillStyle=l;q.fillRect(w*.6-46,gy-58,92,92);lamp62At(q,0,w*.6,gy-14,30*Math.min(1.4,S),v);q.globalAlpha=1}fly(50,w*.5,h*.8,w*.8,.16);ground(w*.24,12*S*gr);figure61(q,hero,pose61('sit',t),w*.24,gy,S*.8*gr,{t,key:'n1',clear:true})}
+ q.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.imageSmoothingEnabled=false;g.fillStyle='#0c1220';g.fillRect(0,0,W,H);g.drawImage(filmCv62,0,0,w*z,h*z);g.fillStyle='#0c1220';g.fillRect(0,floorH,W,H-floorH);
+ const fade=g.createLinearGradient(0,floorH-90,0,floorH);fade.addColorStop(0,'#0c122000');fade.addColorStop(1,'#0c1220');g.fillStyle=fade;g.fillRect(0,floorH-90,W,91);const cut=Math.max(0,1-t*4,(t-b.sec+.22)*4);if(cut>0){g.globalAlpha=Math.min(1,cut);g.fillStyle='#0c1220';g.fillRect(0,0,W,H);g.globalAlpha=1}
+}
+function film62(c,kind){
+ scenePic62('plain');scenePic62('dawn');sheetPic62('akari');const B=(k,title,text,sec,cue)=>({id:'n62'+k,plate:'events/memorial_shrine',pose:'none',kicker:'The Long Night',title,text,sec,cue,n62:{kind:k}});
+ return ({come:()=>[B('come','It comes on foot','It does not roar. It walks, and the windows go out.',7,'toll62')],
+  break:()=>[B('break','From top to bottom','And everything that was inside went home.',7,'glass62')],
+  carry:()=>[B('carry','Two hands','Somebody has to hold it while it is so small.',7,'light62')],
+  light:()=>[B('light','You open your hands','It was waiting for that.',4.4,'light62')],
+  sleep:()=>[B('sleep','The last name on the list','And then it was a lantern, and it was morning.',8,'bell61')]})[kind]()
+}
+Object.assign(soundKit46,{toll62:[['sine',74,70,2.2,.3,0],['sine',148,146,1.8,.12,.01],['triangle',222,219,1.1,.05,.02],['sine',58,50,1.4,.22,1.5]],glass62:[['sine',1320,1310,.9,.07,0],['sine',1760,1740,.8,.06,.08],['air',3000,900,.9,.1,0],['sine',880,1760,1.4,.06,.3]],light62:[['sine',330,660,1.2,.13,0],['sine',495,990,1.3,.08,.1],['air',600,2600,1.1,.05,.05]]});
 
 registerPack45([]);
 </script></body></html>
