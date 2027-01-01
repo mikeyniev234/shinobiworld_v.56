@@ -27593,9 +27593,9 @@ const shapes61=new Map();
 function cel61(g,color,d,edge='',w=1.6){let p=shapes61.get(d);if(!p){p=new Path2D(d);shapes61.set(d,p)}if(edge){g.strokeStyle=edge;g.lineWidth=w;g.lineJoin='round';g.stroke(p)}g.fillStyle=color;g.fill(p)}
 // In each cell: where the tails grow (r), where the eye glows (e), its size (z). Shukaku's tail and the shell of Chōmei have a second root (q).
 const cels61=[
- {r:[[505,388],[581,328]],e:[[107,148],[112,127]],z:20},{r:[[536,290],[552,286]],e:[[108,150],[106,161]],z:16},{r:[[548,382],[552,372]],e:[[108,199],[109,178]],z:22},
- {r:[[540,402],[500,344]],e:[[181,142],[178,142]],z:15},{r:[[551,232],[538,284]],e:[[118,139],[127,254]],z:15},{r:[[505,440],[520,402]],e:[[167,80],[270,94]],z:13},
- {r:[[380,238],[400,226]],q:[[579,264],[570,316]],e:[[109,264],[120,314]],z:24},{r:[[440,446],[494,462]],e:[[156,186],[155,190]],z:14}];
+ {r:[[505,388],[581,328]],e:[[107,148],[112,127]],z:15},{r:[[536,290],[552,286]],e:[[108,150],[106,161]],z:12},{r:[[548,382],[552,372]],e:[[108,199],[109,178]],z:18},
+ {r:[[540,402],[500,344]],e:[[181,142],[178,142]],z:8},{r:[[551,232],[538,284]],e:[[118,139],[127,254]],z:8},{r:[[505,440],[520,402]],e:[[167,80],[270,94]],z:9},
+ {r:[[380,238],[400,226]],q:[[579,264],[570,316]],e:[[109,264],[120,314]],z:18},{r:[[440,446],[494,462]],e:[[156,186],[155,190]],z:9}];
 const unit61=.342; // beast units per painted pixel
 // views/kurama.js is the approved fox of the title and stays as it is. When Kurama is calm, the same painting with a closed jaw is handed
 // to it instead, and the light on the open fangs is left out.
